@@ -42,10 +42,10 @@ try {
   await click('charla.pptx', 'span')
   check('PowerPoint preview', await until(`document.body.innerText.includes('Primera diapositiva')`, 8000))
 
-  // The answer depends on the network and on what is published: what matters is that there is one.
+  // Against the real releases: this build may be the published one or a newer one.
   await click('Ayuda', 'button'); await click('Buscar actualizaciones…', 'button')
-  const said = await until(`/Tenés la última versión|Actualización disponible|No se pudo actualizar/.exec(document.body.innerText)?.[0]`, 20000)
-  check('looking for updates says how it went', said, said)
+  const said = await until(`/Tenés la última versión|Actualización disponible|No se pudo actualizar.*/.exec(document.body.innerText)?.[0]`, 20000)
+  check('looks for updates', said && !said.startsWith('No se pudo'), said)
   await app.shot('shot-update.png')
 } catch (err) { check('script finished', false, err.message); await app.shot('shot-fail-office.png').catch(() => {}) }
 finally { app.stop(); summary(app) }

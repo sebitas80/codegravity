@@ -1,6 +1,6 @@
 [package]
 name = "codegravity"
-version = "0.2.2"
+version = "0.2.3"
 description = "A fast, open-source code editor with a multi-provider AI agent"
 authors = ["CodeGravity"]
 license = "AGPL-3.0-only"

@@ -20,6 +20,8 @@ pub struct Progress {
 async fn check(app: &AppHandle) -> tauri_plugin_updater::Result<Option<Update>> {
     let handle = app.clone();
     app.updater_builder()
+        // The updater asks for JSON by default, and GitHub answers 404 to that when it serves a release's file.
+        .header("Accept", "*/*")?
         // Installing ends this process at once: the shells it started must not outlive it.
         .on_before_exit(move || crate::terminal::kill_all(&handle))
         .build()?
@@ -46,16 +48,18 @@ pub async fn update_install(found: State<'_, Found>, on_progress: Channel<Progre
     let Some(update) = found.0.lock().unwrap().clone() else {
         return Ok(json!({ "success": false, "error": "No update" }));
     };
-    let mut downloaded = 0;
-    let result = update
-        .download_and_install(
+    let mut received = 0;
+    let downloaded = update
+        .download(
             |chunk, total| {
-                downloaded += chunk as u64;
-                let _ = on_progress.send(Progress { downloaded, total });
+                received += chunk as u64;
+                let _ = on_progress.send(Progress { downloaded: received, total });
             },
             || {},
         )
         .await;
+    // A development build isn't an installed copy: it stops here, once the signature has been checked.
+    let result = downloaded.and_then(|installer| if cfg!(debug_assertions) { Ok(()) } else { update.install(installer) });
     Ok(match result {
         Ok(()) => json!({ "success": true }),
         Err(err) => json!({ "success": false, "error": err.to_string() }),

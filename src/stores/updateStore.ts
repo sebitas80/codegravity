@@ -50,7 +50,7 @@ export const useUpdateStore = create<UpdateState>((set, get) => ({
     const res = await window.codegravity.updateInstall((downloaded, total) => {
       if (total) set({ percent: Math.round(downloaded / total * 100) })
     })
-    if (!res.success) set({ status: 'failed', error: res.error ?? '' })
+    set(res.success ? { status: 'idle' } : { status: 'failed', error: res.error ?? '' })
   },
 
   openDialog: () => set(s => ({ dialogOpen: true, status: s.status === 'downloading' ? s.status : 'idle' })),

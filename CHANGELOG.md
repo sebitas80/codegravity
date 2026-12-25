@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.3 — 2026-12-25
+
+### Fixed
+- Looking for updates always failed in 0.2.2. That version has to be replaced by hand, this one updates itself.
+
 ## 0.2.2 — 2026-12-25
 
 ### Added

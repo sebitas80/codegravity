@@ -112,7 +112,7 @@ Bahasa Indonesia.
 
 ## Getting started
 
-1. Download `CodeGravity-Setup-0.2.2.exe` from the
+1. Download `CodeGravity-Setup-0.2.3.exe` from the
    [latest release](https://github.com/sebitas80/codegravity/releases/latest) and run it. It installs
    for your user only, so it doesn't ask for administrator rights.
 2. The installer isn't signed, so Windows may show "Windows protected your PC". Choose **More info**,
