@@ -103,14 +103,24 @@ CodeGravity pasa solo al más nuevo de la misma familia.
 - Vista previa de imágenes, video, audio, PDF, Word, Excel y PowerPoint.
 - Lee bien los archivos Windows-1252: los acentos de los archivos viejos no se rompen.
 
-### Temas y snippets
+### Extensiones
 
 El panel Extensiones busca en [Open VSX](https://open-vsx.org), el registro abierto de extensiones de VS Code,
-e instala sus temas y snippets. Un tema colorea el código, la terminal y toda la ventana.
+y las instala. Un tema colorea el código, la terminal y toda la ventana; un tema de iconos cambia los del
+explorador; los snippets aparecen mientras escribís.
 
 ![Un tema de Open VSX en uso](docs/images/themes.png)
 
-Las extensiones que necesitan ejecutar código no funcionan acá. Su código ni siquiera se guarda en tu disco.
+Las extensiones con código propio también funcionan. Claude Code y Codex se abren al lado del agente, y Pixel Agents
+muestra a tus agentes trabajando en una oficina:
+
+![Pixel Agents funcionando debajo del editor](docs/images/extensions.png)
+
+- Pueden agregar paneles, pestañas, comandos, atajos, terminales y elementos en la barra de estado.
+- Corren con tus mismos permisos, así que CodeGravity pregunta antes de instalar una. Cada una tiene un interruptor,
+  su configuración y su registro.
+- Necesitan Node.js 20 o más nuevo. Si no lo tenés, CodeGravity ofrece descargarlo de nodejs.org.
+- La mayoría de las que agregan un lenguaje de programación o un depurador todavía no funcionan.
 
 ### Control de versiones
 
@@ -135,7 +145,7 @@ La interfaz, la documentación de la app y la lista de atajos están en 14 idiom
 
 ## Primeros pasos
 
-1. Descargá `CodeGravity-Setup-0.4.0.exe` de la
+1. Descargá `CodeGravity-Setup-0.5.0.exe` de la
    [última versión](https://github.com/sebitas80/codegravity/releases/latest) y ejecutalo. Se instala solo
    para tu usuario, sin pedir permisos de administrador.
 2. El instalador no está firmado, así que Windows puede mostrar "Windows protegió su PC". Elegí **Más
@@ -180,8 +190,9 @@ La lista completa está en **Ayuda → Atajos de teclado**.
   leerlas.
 - **Tu código** va únicamente al proveedor de IA que elijas, y solo cuando usás el agente.
 - **Sin telemetría.** Aparte de tu proveedor, la app solo consulta models.dev, por la lista de modelos,
-  GitHub, por si hay una versión nueva (se apaga en **Configuración**), y open-vsx.org, cuando abrís el panel
-  Extensiones. No envía claves ni datos personales.
+  GitHub, por si hay una versión nueva (se apaga en **Configuración**), open-vsx.org, cuando abrís el panel
+  Extensiones, y nodejs.org, solo si elegís descargar Node.js ahí. No envía claves ni datos personales.
+- **Las extensiones con código propio** se conectan por su cuenta a lo que necesiten: mirá la política de cada una.
 - La configuración está en `~/.codegravity`. **Configuración → Cerrar sesión** la borra.
 
 ## Compilarlo vos

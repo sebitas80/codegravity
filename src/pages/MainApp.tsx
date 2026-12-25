@@ -20,6 +20,9 @@ import ShortcutsPanel from '@/components/ShortcutsPanel'
 import ResizeHandle from '@/components/ResizeHandle'
 import MenuBar from '@/components/MenuBar'
 import InputDialog from '@/components/InputDialog'
+import ExtensionTerminal from '@/components/ExtensionTerminal'
+import { ContainerStack, PanelTabs, useContainers } from '@/components/ExtensionViews'
+import { useHostsStore } from '@/extensions/host'
 
 function LeftSidebar({ panel }: { panel: string }) {
   switch (panel) {
@@ -30,6 +33,45 @@ function LeftSidebar({ panel }: { panel: string }) {
     case 'extensions': return <ExtensionsPanel />
     default:           return null
   }
+}
+
+/** The terminal and, next to it, what extensions add below: their panels and the terminals they open. */
+function BottomPanel() {
+  const t = useT()
+  const containers = useContainers('bottom')
+  const terminals  = useHostsStore(s => s.terminals)
+  const wanted     = useEditorStore(s => s.bottomView)
+  const show = (bottomView: string) => useEditorStore.setState({ bottomView })
+  const tabs = [
+    { key: '', label: t('terminal.title') },
+    ...terminals.map(s => ({ key: `terminal:${s.id}`, label: s.name, onClose: () => window.codegravity.terminalDispose(s.id) })),
+    ...containers.map(c => ({ key: c.key, label: c.title }))
+  ]
+  const active = tabs.some(tab => tab.key === wanted) ? wanted : ''
+  const session = terminals.find(s => `terminal:${s.id}` === active)
+  return (
+    <div className="flex flex-col h-full min-h-0">
+      {tabs.length > 1 && <PanelTabs tabs={tabs} active={active} onPick={show} />}
+      <div className="flex-1 min-h-0" hidden={active !== ''}><Terminal /></div>
+      {session && <ExtensionTerminal key={session.id} session={session} />}
+      <div className="flex-1 min-h-0" hidden={!active || !!session}><ContainerStack containers={containers} active={active} /></div>
+    </div>
+  )
+}
+
+/** The agent and, next to it, the panels that extensions add at the right. */
+function RightPanel({ username }: { username: string }) {
+  const t = useT()
+  const containers = useContainers('right')
+  const wanted     = useEditorStore(s => s.rightView)
+  const active = containers.some(c => c.key === wanted) ? wanted : ''
+  return (
+    <>
+      {containers.length > 0 && <PanelTabs tabs={[{ key: '', label: t('activity.agentPanel') }, ...containers.map(c => ({ key: c.key, label: c.title }))]} active={active} onPick={rightView => useEditorStore.setState({ rightView })} />}
+      <div className="flex flex-col flex-1 min-h-0" hidden={active !== ''} style={{ display: active ? 'none' : undefined }}><AgentPanel username={username} /></div>
+      <div className="flex-1 min-h-0" hidden={!active}><ContainerStack containers={containers} active={active} /></div>
+    </>
+  )
 }
 
 /**
@@ -84,7 +126,7 @@ function CenterArea() {
         className="min-w-0 min-h-0 overflow-hidden"
         hidden={!terminalVisible}
       >
-        <Terminal />
+        <BottomPanel />
       </div>
     </div>
   )
@@ -96,6 +138,7 @@ export default function MainApp() {
   const workspacePath = useSettingsStore(s => s.workspacePath)
   const provider      = useSettingsStore(s => s.provider)
 
+  const leftViews        = useContainers('left')
   const leftPanel        = useEditorStore(s => s.leftPanel)
   const agentPanelOpen   = useEditorStore(s => s.agentPanelOpen)
   const settingsOpen     = useEditorStore(s => s.settingsOpen)
@@ -152,32 +195,25 @@ export default function MainApp() {
         <ActivityBar />
 
         {/* LEFT sidebar: Explorer / Search / Git / Extensions */}
-        {leftPanel && (
-          <>
-            <div
-              style={{ width: sidebarWidth }}
-              className="shrink-0 bg-bg-secondary overflow-hidden flex flex-col"
-            >
-              <LeftSidebar panel={leftPanel} />
-            </div>
-            <ResizeHandle direction="horizontal" onResize={resizeSidebar} />
-          </>
-        )}
+        <div
+          style={{ width: sidebarWidth, display: leftPanel ? undefined : 'none' }}
+          className="shrink-0 bg-bg-secondary overflow-hidden flex flex-col"
+        >
+          {leftPanel && <LeftSidebar panel={leftPanel} />}
+          <ContainerStack containers={leftViews} active={leftPanel?.startsWith('view:') ? leftPanel.slice(5) : ''} />
+        </div>
+        {leftPanel && <ResizeHandle direction="horizontal" onResize={resizeSidebar} />}
 
         <CenterArea />
 
         {/* RIGHT: Agent panel */}
-        {agentPanelOpen && (
-          <>
-            <ResizeHandle direction="horizontal" onResize={resizeAgentPanel} />
-            <div
-              style={{ width: agentPanelWidth }}
-              className="shrink-0 bg-bg-secondary overflow-hidden flex flex-col"
-            >
-              <AgentPanel username={username} />
-            </div>
-          </>
-        )}
+        {agentPanelOpen && <ResizeHandle direction="horizontal" onResize={resizeAgentPanel} />}
+        <div
+          style={{ width: agentPanelWidth, display: agentPanelOpen ? undefined : 'none' }}
+          className="shrink-0 bg-bg-secondary overflow-hidden flex flex-col"
+        >
+          <RightPanel username={username} />
+        </div>
 
       </div>
 

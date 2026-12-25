@@ -9,6 +9,8 @@ import { useUpdateStore } from '@/stores/updateStore'
 import { relativeTo } from '@/utils/path'
 import type { LLMProvider } from '@/types'
 import LanguageStatus from './LanguageStatus'
+import { IconText } from './ExtensionViews'
+import { runCommand, useHostsStore } from '@/extensions/host'
 import ContextMenu, { type ContextMenuEntry } from './ContextMenu'
 
 interface StatusBarProps {
@@ -48,6 +50,15 @@ function LiveServerToggle({ workspacePath }: { workspacePath: string }) {
       <span>{running ? `${t('statusbar.port')} ${port}` : t('statusbar.goLive')}</span>
     </button>
   )
+}
+
+function ExtensionItems({ side }: { side: number }) {
+  const items = useHostsStore(s => s.statusItems)
+  return <>{items.filter(i => i.alignment === side).map(i => (
+    <button key={i.key} onClick={() => runCommand(i.host, i.command)} title={i.tooltip} className={`flex items-center gap-1 max-w-[220px] truncate hover:opacity-80 ${i.warning ? 'text-error' : ''}`}>
+      <IconText text={i.text} />
+    </button>
+  ))}</>
 }
 
 export default function StatusBar({ workspacePath, provider, username }: StatusBarProps) {
@@ -111,6 +122,7 @@ export default function StatusBar({ workspacePath, provider, username }: StatusB
           </button>
         )}
         <LiveServerToggle workspacePath={workspacePath} />
+        <ExtensionItems side={1} />
       </div>
       <div className="flex items-center gap-4">
         {newVersion && (
@@ -122,6 +134,7 @@ export default function StatusBar({ workspacePath, provider, username }: StatusB
             <span>{updating === null ? `${t('update.available')} ${newVersion}` : `${t('update.downloading')} ${updating}%`}</span>
           </button>
         )}
+        <ExtensionItems side={2} />
         <LanguageStatus />
         <span style={{ color: color }} className="font-medium">
           ● {provider.toUpperCase()}

@@ -27,6 +27,8 @@ interface SettingsState {
   theme: Theme
   /** "extension id|file" of the colour theme in use; empty for the app's own. */
   extensionTheme: string
+  iconTheme: string
+  disabledExtensions: string[]
   language: Language
   /** Look for new versions of the app in the background. */
   autoUpdate: boolean
@@ -109,6 +111,8 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
   modelStatus: {},
   theme: 'dark',
   extensionTheme: '',
+  iconTheme: '',
+  disabledExtensions: [],
   // First run: follow the OS language when we have a translation for it.
   language: detectSystemLanguage(),
   autoUpdate: true,
@@ -157,6 +161,8 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
     modelStatus: config.modelStatus ?? {},
     theme: config.theme ?? 'dark',
     extensionTheme: config.extensionTheme ?? '',
+    iconTheme: config.iconTheme ?? '',
+    disabledExtensions: config.disabledExtensions ?? [],
     language: config.language ?? detectSystemLanguage(),
     autoUpdate: config.autoUpdate ?? true,
     agentAsk: { ...DEFAULT_ASK, ...config.agentAsk },
@@ -188,6 +194,8 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
     modelStatus: get().modelStatus,
     theme: get().theme,
     extensionTheme: get().extensionTheme,
+    iconTheme: get().iconTheme,
+    disabledExtensions: get().disabledExtensions,
     language: get().language,
     autoUpdate: get().autoUpdate,
     agentAsk: get().agentAsk,

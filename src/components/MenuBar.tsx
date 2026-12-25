@@ -26,6 +26,8 @@ function activePath() {
   return st.activePane === 'split' ? st.splitActiveFilePath : st.activeFilePath
 }
 
+const openPalette = () => useEditorStore.setState({ paletteOpen: true })
+
 function saveActive() {
   const path = activePath()
   if (path) void useEditorStore.getState().saveFile(path)
@@ -105,7 +107,7 @@ export default function MenuBar() {
         return undefined
       }
       if (!ctrl || e.altKey) return undefined
-      if (e.shiftKey) return key === 'p' ? () => editorAction('editor.action.quickCommand') : undefined
+      if (e.shiftKey) return key === 'p' ? openPalette : undefined
       // Not consumed: Monaco has its own Ctrl+K combinations (comment, format…).
       if (key === 'k') { chordUntil = Date.now() + 3000; return undefined }
       if (key === 'n') return () => useExplorerStore.getState().setNewItemMode('file')
@@ -176,7 +178,7 @@ export default function MenuBar() {
     {
       label: t('menu.view'),
       items: [
-        { label: t('menu.commandPalette'), shortcut: 'Ctrl+Shift+P', onClick: () => editorAction('editor.action.quickCommand') },
+        { label: t('menu.commandPalette'), shortcut: 'Ctrl+Shift+P', onClick: openPalette },
         { separator: true },
         { label: t('activity.explorer'),       onClick: () => ed().setLeftPanel('explorer') },
         { label: t('activity.search'),         onClick: () => ed().setLeftPanel('search') },

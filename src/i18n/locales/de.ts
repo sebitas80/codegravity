@@ -301,9 +301,27 @@ const de: Locale = {
     'extensions.remove': 'Deinstallieren',
     'extensions.fromFile': 'Aus einer .vsix-Datei installieren',
     'extensions.none': 'Nichts gefunden',
-    'extensions.about': 'Themes und Snippets für VS Code aus Open VSX, dem offenen Verzeichnis. Erweiterungen, die Code ausführen müssen, funktionieren hier nicht.',
-    'extensions.unsupported': 'Diese Erweiterung enthält keine hier nutzbaren Themes oder Snippets.',
-    'extensions.offline': 'open-vsx.org ist nicht erreichbar. Prüfe deine Verbindung.'
+    'extensions.about': 'Für VS Code gemacht, aus Open VSX, dem offenen Verzeichnis. Erweiterungen mit Bereichen, Befehlen und Terminals funktionieren; solche für eine Programmiersprache oder einen Debugger meist noch nicht.',
+    'extensions.unsupported': 'Diese Erweiterung enthält nichts, was hier nutzbar ist.',
+    'extensions.offline': 'open-vsx.org ist nicht erreichbar. Prüfe deine Verbindung.',
+    'extensions.all': 'Alle',
+    'extensions.featured': 'Empfohlen',
+    'extensions.running': 'Läuft',
+    'extensions.starting': 'Wird gestartet…',
+    'extensions.waiting': 'Startet bei Verwendung',
+    'extensions.off': 'Deaktiviert',
+    'extensions.enable': 'Aktivieren',
+    'extensions.disable': 'Deaktivieren',
+    'extensions.log': 'Protokoll',
+    'extensions.update': 'Aktualisieren auf',
+    'extensions.unpacking': 'Wird entpackt…',
+    'extensions.stopped': 'Die Erweiterung wurde beendet. Deaktiviere und aktiviere sie, um sie neu zu starten.',
+    'extensions.needsNode': 'Erweiterungen mit Code benötigen Node.js 20 oder neuer, ein kostenloses Programm, das auf diesem Computer fehlt.',
+    'extensions.getNode': 'Von nodejs.org herunterladen',
+    'extensions.nodeByHand': 'Installiere Node.js von nodejs.org und starte die App neu.',
+    'extensions.codeWarning': 'Diese Erweiterung führt eigenen Code aus, der auf diesem Computer alles tun kann, was du kannst: Dateien lesen und ändern, Programme starten und das Internet nutzen. CodeGravity hat sie nicht geprüft. Installiere sie nur, wenn du dem Hersteller vertraust.',
+    'extensions.icons': 'Symbole',
+    'extensions.onlyThemes': 'Nur die Themes'
   },
   docs: {
     title: 'Dokumentation',
@@ -397,9 +415,9 @@ const de: Locale = {
         'Wenn eine Änderung eine .html-Datei betraf, öffnet eine Schaltfläche „Live-Vorschau" einen vollständigen Vorher/Nachher-Vergleich nebeneinander, wobei jede Hälfte von einem echten lokalen Server bereitgestellt wird — klicken Sie auf Links in einem der beiden Bereiche, um zu anderen Seiten des Projekts zu navigieren und zu sehen, wie sich die gesamte Website verändert hat, nicht nur diese eine Datei.'
       ]},
       { heading: 'Erweiterungen', body: [
-        'Der Bereich Erweiterungen durchsucht Open VSX, das offene Verzeichnis für VS-Code-Erweiterungen, und installiert deren Themes und Snippets. Die Ordner-Schaltfläche installiert eine vorhandene .vsix-Datei.',
-        'Klicke auf ein Theme, um es zu verwenden: Es färbt den Code, das Terminal und das ganze Fenster. Klicke erneut darauf oder wähle in den Einstellungen Dunkel oder Hell, um zurückzukehren.',
-        'Snippets erscheinen beim Tippen in den Vorschlägen. Erweiterungen, die Code ausführen müssen, funktionieren hier nicht: Nur ihre Themes und Snippets werden gespeichert.'
+        'Der Bereich Erweiterungen durchsucht Open VSX, das offene Verzeichnis für VS-Code-Erweiterungen. Die Ordner-Schaltfläche installiert eine vorhandene .vsix-Datei.',
+        'Klicke auf ein Theme, um es zu verwenden: Es färbt den Code, das Terminal und das ganze Fenster. Klicke erneut darauf oder wähle in den Einstellungen Dunkel oder Hell, um zurückzukehren. Symbol-Themes ändern die Symbole von Dateien und Ordnern.',
+        'Snippets erscheinen beim Tippen in den Vorschlägen. Erweiterungen mit eigenem Code, wie Claude Code, Codex oder Pixel Agents (deine Agenten in einem Büro), fügen Bereiche links, rechts neben dem Agenten oder unten neben dem Terminal hinzu und ihre Befehle zur Befehlspalette. Sie laufen mit deinen Rechten, deshalb wirst du vor der Installation gefragt, und brauchen Node.js, das die App herunterladen kann. Jede hat im Bereich einen Schalter, ihre Einstellungen und ihr Protokoll. Die meisten, die eine Sprache oder einen Debugger hinzufügen, funktionieren noch nicht.'
       ]},
       { heading: 'Einstellungen', body: [
         'Wechseln Sie zwischen dunklem und hellem Design und ändern Sie die Sprache der Oberfläche.',

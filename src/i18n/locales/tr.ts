@@ -301,9 +301,27 @@ const tr: Locale = {
     'extensions.remove': 'Kaldır',
     'extensions.fromFile': '.vsix dosyasından yükle',
     'extensions.none': 'Hiçbir şey bulunamadı',
-    'extensions.about': 'VS Code için yapılmış temalar ve kod parçacıkları, açık kayıt defteri Open VSX\'ten. Kod çalıştırması gereken uzantılar burada çalışmaz.',
-    'extensions.unsupported': 'Bu uzantıda burada kullanılabilecek tema veya kod parçacığı yok.',
-    'extensions.offline': 'open-vsx.org\'a ulaşılamadı. Bağlantınızı denetleyin.'
+    'extensions.about': 'VS Code için yapılmış, açık kayıt defteri Open VSX\'ten. Panel, komut ve terminal içeren uzantılar çalışır; programlama dili veya hata ayıklayıcı ekleyenlerin çoğu henüz çalışmaz.',
+    'extensions.unsupported': 'Bu uzantıda burada kullanılabilecek bir şey yok.',
+    'extensions.offline': 'open-vsx.org\'a ulaşılamadı. Bağlantınızı denetleyin.',
+    'extensions.all': 'Tümü',
+    'extensions.featured': 'Öne çıkanlar',
+    'extensions.running': 'Çalışıyor',
+    'extensions.starting': 'Başlatılıyor…',
+    'extensions.waiting': 'Kullandığınızda başlar',
+    'extensions.off': 'Kapalı',
+    'extensions.enable': 'Aç',
+    'extensions.disable': 'Kapat',
+    'extensions.log': 'Günlük',
+    'extensions.update': 'Güncelle:',
+    'extensions.unpacking': 'Paket açılıyor…',
+    'extensions.stopped': 'Uzantı durdu. Yeniden başlatmak için kapatıp açın.',
+    'extensions.needsNode': 'Kod çalıştıran uzantılar, bu bilgisayarda bulunmayan ücretsiz Node.js 20 veya daha yeni bir sürümü gerektirir.',
+    'extensions.getNode': 'nodejs.org\'dan indir',
+    'extensions.nodeByHand': 'Node.js\'i nodejs.org\'dan yükleyip uygulamayı yeniden başlatın.',
+    'extensions.codeWarning': 'Bu uzantı kendi kodunu çalıştırır ve bu bilgisayarda sizin yapabildiğiniz her şeyi yapabilir: dosyaları okuyup değiştirmek, program başlatmak ve internet kullanmak. CodeGravity onu incelemedi. Yalnızca yapanına güveniyorsanız yükleyin.',
+    'extensions.icons': 'simgeler',
+    'extensions.onlyThemes': 'Yalnızca temalar'
   },
   docs: {
     title: 'Belgeler',
@@ -397,9 +415,9 @@ const tr: Locale = {
         'Değişiklik bir .html dosyasını içeriyorsa, "Canlı önizleme" düğmesi önce/sonra karşılaştırmasını yan yana açar ve her iki yarı da gerçek bir yerel sunucuyla çalışır — projenin diğer sayfalarını gezmek ve tüm sitenin nasıl değiştiğini görmek için iki bölmedeki bağlantılara tıklayın.'
       ]},
       { heading: 'Uzantılar', body: [
-        'Uzantılar paneli, VS Code uzantılarının açık kayıt defteri Open VSX\'te arama yapar ve temalarını ve kod parçacıklarını yükler. Klasör düğmesi, elinizdeki bir .vsix dosyasını yükler.',
-        'Kullanmak için bir temaya tıklayın: kodu, terminali ve tüm pencereyi renklendirir. Geri dönmek için yeniden tıklayın ya da Ayarlar\'da Koyu veya Açık\'ı seçin.',
-        'Kod parçacıkları yazarken önerilerde görünür. Kod çalıştırması gereken uzantılar burada çalışmaz: diske yalnızca temaları ve kod parçacıkları kaydedilir.'
+        'Uzantılar paneli, VS Code uzantılarının açık kayıt defteri Open VSX\'te arama yapar. Klasör düğmesi, elinizdeki bir .vsix dosyasını yükler.',
+        'Kullanmak için bir temaya tıklayın: kodu, terminali ve tüm pencereyi renklendirir. Geri dönmek için yeniden tıklayın ya da Ayarlar\'da Koyu veya Açık\'ı seçin. Simge temaları dosya ve klasörlerin simgelerini değiştirir.',
+        'Kod parçacıkları yazarken önerilerde görünür. Claude Code, Codex veya Pixel Agents (ajanlarınız bir ofiste) gibi kendi kodu olan uzantılar sola, sağda ajanın yanına veya altta terminalin yanına paneller, komut paletine de komutlarını ekler. Sizin izinlerinizle çalışırlar, bu yüzden yüklemeden önce size sorulur; uygulamanın indirebildiği Node.js\'e ihtiyaç duyarlar. Panelde her birinin bir anahtarı, ayarları ve günlüğü vardır. Dil veya hata ayıklayıcı ekleyenlerin çoğu henüz çalışmaz.'
       ]},
       { heading: 'Ayarlar', body: [
         'Koyu ve açık tema arasında geçiş yapın ve arayüz dilini değiştirin.',

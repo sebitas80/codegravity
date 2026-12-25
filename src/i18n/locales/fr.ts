@@ -301,9 +301,27 @@ const fr: Locale = {
     'extensions.remove': 'Désinstaller',
     'extensions.fromFile': 'Installer depuis un fichier .vsix',
     'extensions.none': 'Aucun résultat',
-    'extensions.about': 'Thèmes et snippets conçus pour VS Code, depuis Open VSX, son registre ouvert. Les extensions qui doivent exécuter du code ne fonctionnent pas ici.',
-    'extensions.unsupported': 'Cette extension ne contient ni thème ni snippet utilisable ici.',
-    'extensions.offline': 'Impossible de joindre open-vsx.org. Vérifiez votre connexion.'
+    'extensions.about': 'Conçues pour VS Code, depuis Open VSX, son registre ouvert. Les extensions avec panneaux, commandes et terminaux fonctionnent ; celles qui ajoutent un langage ou un débogueur, pour la plupart, pas encore.',
+    'extensions.unsupported': 'Cette extension ne contient rien d\'utilisable ici.',
+    'extensions.offline': 'Impossible de joindre open-vsx.org. Vérifiez votre connexion.',
+    'extensions.all': 'Toutes',
+    'extensions.featured': 'À la une',
+    'extensions.running': 'En cours d\'exécution',
+    'extensions.starting': 'Démarrage…',
+    'extensions.waiting': 'Démarre à l\'utilisation',
+    'extensions.off': 'Désactivée',
+    'extensions.enable': 'Activer',
+    'extensions.disable': 'Désactiver',
+    'extensions.log': 'Journal',
+    'extensions.update': 'Mettre à jour vers',
+    'extensions.unpacking': 'Décompression…',
+    'extensions.stopped': 'L\'extension s\'est arrêtée. Désactivez-la puis réactivez-la pour la relancer.',
+    'extensions.needsNode': 'Les extensions qui exécutent du code ont besoin de Node.js 20 ou plus récent, un programme gratuit absent de cet ordinateur.',
+    'extensions.getNode': 'Le télécharger depuis nodejs.org',
+    'extensions.nodeByHand': 'Installez Node.js depuis nodejs.org et relancez l\'application.',
+    'extensions.codeWarning': 'Cette extension exécute son propre code, qui peut faire tout ce que vous pouvez faire sur cet ordinateur : lire et modifier des fichiers, lancer des programmes et utiliser internet. CodeGravity ne l\'a pas vérifiée. Installez-la seulement si vous faites confiance à son auteur.',
+    'extensions.icons': 'icônes',
+    'extensions.onlyThemes': 'Seulement ses thèmes'
   },
   docs: {
     title: 'Documentation',
@@ -397,9 +415,9 @@ const fr: Locale = {
         "Si la modification a touché un fichier .html, un bouton « Aperçu en direct » ouvre une comparaison avant/après complète côte à côte, chaque moitié adossée à un vrai serveur local — cliquez sur les liens dans l'un ou l'autre panneau pour naviguer vers d'autres pages du projet et voir comment tout le site a changé, pas seulement ce fichier."
       ]},
       { heading: 'Extensions', body: [
-        'Le panneau Extensions cherche dans Open VSX, le registre ouvert d\'extensions pour VS Code, et installe leurs thèmes et snippets. Le bouton dossier installe un fichier .vsix que vous avez déjà.',
-        'Cliquez sur un thème pour l\'utiliser : il colore le code, le terminal et toute la fenêtre. Cliquez de nouveau, ou choisissez Sombre ou Clair dans les paramètres, pour revenir.',
-        'Les snippets apparaissent parmi les suggestions pendant la saisie. Les extensions qui doivent exécuter du code ne fonctionnent pas ici : seuls leurs thèmes et snippets sont enregistrés sur le disque.'
+        'Le panneau Extensions cherche dans Open VSX, le registre ouvert d\'extensions pour VS Code. Le bouton dossier installe un fichier .vsix que vous avez déjà.',
+        'Cliquez sur un thème pour l\'utiliser : il colore le code, le terminal et toute la fenêtre. Cliquez de nouveau, ou choisissez Sombre ou Clair dans les paramètres, pour revenir. Les thèmes d’icônes changent les icônes des fichiers et des dossiers.',
+        'Les snippets apparaissent parmi les suggestions pendant la saisie. Les extensions avec leur propre code, comme Claude Code, Codex ou Pixel Agents (vos agents dans un bureau), ajoutent des panneaux à gauche, à droite près de l\'agent ou en bas près du terminal, et leurs commandes à la palette. Elles s\'exécutent avec vos propres droits : une confirmation est donc demandée avant l\'installation. Elles ont besoin de Node.js, que l\'application peut télécharger. Chacune a dans le panneau un interrupteur, ses paramètres et son journal. La plupart de celles qui ajoutent un langage ou un débogueur ne fonctionnent pas encore.'
       ]},
       { heading: 'Paramètres', body: [
         'Basculez entre thème sombre et clair, et changez la langue de l\'interface.',

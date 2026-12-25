@@ -301,9 +301,27 @@ const id: Locale = {
     'extensions.remove': 'Copot',
     'extensions.fromFile': 'Pasang dari berkas .vsix',
     'extensions.none': 'Tidak ada yang ditemukan',
-    'extensions.about': 'Tema dan cuplikan yang dibuat untuk VS Code, dari Open VSX, registri terbukanya. Ekstensi yang perlu menjalankan kode tidak berfungsi di sini.',
-    'extensions.unsupported': 'Ekstensi ini tidak memiliki tema atau cuplikan yang bisa dipakai di sini.',
-    'extensions.offline': 'Tidak dapat menjangkau open-vsx.org. Periksa koneksi Anda.'
+    'extensions.about': 'Dibuat untuk VS Code, dari Open VSX, registri terbukanya. Ekstensi dengan panel, perintah, dan terminal berfungsi; yang menambah bahasa pemrograman atau debugger sebagian besar belum.',
+    'extensions.unsupported': 'Ekstensi ini tidak punya apa pun yang bisa dipakai di sini.',
+    'extensions.offline': 'Tidak dapat menjangkau open-vsx.org. Periksa koneksi Anda.',
+    'extensions.all': 'Semua',
+    'extensions.featured': 'Pilihan',
+    'extensions.running': 'Berjalan',
+    'extensions.starting': 'Memulai…',
+    'extensions.waiting': 'Dimulai saat digunakan',
+    'extensions.off': 'Nonaktif',
+    'extensions.enable': 'Aktifkan',
+    'extensions.disable': 'Nonaktifkan',
+    'extensions.log': 'Log',
+    'extensions.update': 'Perbarui ke',
+    'extensions.unpacking': 'Mengekstrak…',
+    'extensions.stopped': 'Ekstensi berhenti. Nonaktifkan lalu aktifkan lagi untuk memulai ulang.',
+    'extensions.needsNode': 'Ekstensi yang menjalankan kode membutuhkan Node.js 20 atau lebih baru, program gratis yang belum ada di komputer ini.',
+    'extensions.getNode': 'Unduh dari nodejs.org',
+    'extensions.nodeByHand': 'Pasang Node.js dari nodejs.org lalu mulai ulang aplikasi.',
+    'extensions.codeWarning': 'Ekstensi ini menjalankan kodenya sendiri, yang bisa melakukan apa pun yang bisa Anda lakukan di komputer ini: membaca dan mengubah berkas, menjalankan program, dan memakai internet. CodeGravity belum memeriksanya. Pasang hanya jika Anda memercayai pembuatnya.',
+    'extensions.icons': 'ikon',
+    'extensions.onlyThemes': 'Hanya temanya'
   },
   docs: {
     title: 'Dokumentasi',
@@ -397,9 +415,9 @@ const id: Locale = {
         'Jika perubahan menyentuh file .html, tombol "Pratinjau langsung" membuka perbandingan sebelum/sesudah berdampingan, masing-masing dijalankan oleh server lokal sungguhan — klik tautan di salah satu panel untuk menjelajahi halaman lain proyek dan melihat bagaimana seluruh situs berubah.'
       ]},
       { heading: 'Ekstensi', body: [
-        'Panel Ekstensi mencari di Open VSX, registri terbuka ekstensi untuk VS Code, lalu memasang tema dan cuplikannya. Tombol folder memasang berkas .vsix yang sudah Anda miliki.',
-        'Klik tema untuk memakainya: tema mewarnai kode, terminal, dan seluruh jendela. Untuk kembali, klik lagi, atau pilih Gelap atau Terang di Pengaturan.',
-        'Cuplikan muncul di antara saran saat Anda mengetik. Ekstensi yang perlu menjalankan kode tidak berfungsi di sini: hanya tema dan cuplikannya yang disimpan ke disk.'
+        'Panel Ekstensi mencari di Open VSX, registri terbuka ekstensi untuk VS Code. Tombol folder memasang berkas .vsix yang sudah Anda miliki.',
+        'Klik tema untuk memakainya: tema mewarnai kode, terminal, dan seluruh jendela. Untuk kembali, klik lagi, atau pilih Gelap atau Terang di Pengaturan. Tema ikon mengubah ikon berkas dan folder.',
+        'Cuplikan muncul di antara saran saat Anda mengetik. Ekstensi dengan kode sendiri, seperti Claude Code, Codex, atau Pixel Agents (agen Anda di sebuah kantor), menambah panel di kiri, di kanan di samping agen, atau di bawah di samping terminal, serta perintahnya ke Palet Perintah. Ekstensi berjalan dengan izin Anda, jadi Anda ditanya sebelum memasangnya, dan membutuhkan Node.js, yang bisa diunduh aplikasi. Masing-masing punya sakelar, pengaturan, dan log di panel. Sebagian besar yang menambah bahasa atau debugger belum berfungsi.'
       ]},
       { heading: 'Pengaturan', body: [
         'Beralih antara tema gelap dan terang, dan ubah bahasa antarmuka.',

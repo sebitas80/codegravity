@@ -4,7 +4,7 @@ import fs from 'fs'
 import http from 'http'
 import path from 'path'
 import { fileURLToPath } from 'url'
-import { launch, sleep, git } from './lib.mjs'
+import { launch, sleep, git, freshDir } from './lib.mjs'
 
 process.env.PROMPT = 'weather-app$G '
 const images = fileURLToPath(new URL('../../docs/images/', import.meta.url))
@@ -157,6 +157,7 @@ try {
   await button('Extensions'); await until(`!!document.querySelector('button[title="Install"]')`, 15000)
   await js(`document.querySelector('input[placeholder^="Search ext"]').focus()`); await type('catppuccin'); await sleep(2500)
   await js(`document.querySelector('[title="Catppuccin.catppuccin-vsc"] button').click()`)
+  await until(`document.body.innerText.includes('Only its themes')`, 20000); await click('Only its themes', 'button')
   await until(`document.body.innerText.includes('Catppuccin Mocha')`, 20000); await click('Catppuccin Mocha', 'span'); await sleep(1000)
   await shot('themes')
 
@@ -171,6 +172,21 @@ try {
   await app.click('styles', 'span'); await sleep(300); await app.click('theme.css', 'span'); await sleep(900)
   await app.js(`[...document.querySelectorAll('button')].find(b => /OPUS/i.test(b.innerText)).click()`); await sleep(700)
   await app.shot(path.join(images, 'models-light.png'))
+  app.stop()
+
+  // Pixel Agents writes in the home folder: it gets an empty one.
+  const home = path.normalize(freshDir('screenshots-home'))
+  Object.assign(process.env, { USERPROFILE: home, APPDATA: path.join(home, 'AppData', 'Roaming'), LOCALAPPDATA: path.join(home, 'AppData', 'Local') })
+  for (const name of ['APPDATA', 'LOCALAPPDATA']) fs.mkdirSync(process.env[name], { recursive: true })
+  app = await launch('screenshots-extensions', 9343, settings)
+  await app.until(`document.body.innerText.includes('package.json')`, 15000)
+  await app.click('src', 'span'); await app.click('forecast.ts', 'span'); await sleep(900)
+  await app.js(`document.querySelector('button[title="Extensions"]').click()`)
+  await app.until(`!!document.querySelector('[title="pablodelucca.pixel-agents"] button')`, 15000)
+  await app.js(`document.querySelector('[title="pablodelucca.pixel-agents"] button').click()`)
+  await app.until(`document.body.innerText.includes('runs its own code')`, 20000); await app.click('Install', 'button')
+  await app.until(`document.body.innerText.includes('Running')`, 40000); await app.click('Pixel Agents', '[role=tab]'); await sleep(6000)
+  await app.shot(path.join(images, 'extensions.png'))
   console.log(fs.readdirSync(images).join(', '))
 } catch (err) { console.error(err); await app?.shot(path.join(images, '..', '..', 'tests', 'e2e', '.run', 'failed.png')).catch(() => {}); process.exitCode = 1 }
 finally {

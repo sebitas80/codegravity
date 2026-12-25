@@ -32,6 +32,10 @@ const { js, until, key, type, click } = app
 const api = (fn, ...a) => js(`return await window.codegravity.${fn}(${a.map(x => JSON.stringify(x)).join(',')})`)
 try {
   await until(`document.body.innerText.includes('code.js')`, 15000)
+  const saves = await js(`const base = (await window.codegravity.loadConfig()).config; let bad = 0
+    for (let r = 0; r < 50; r++) { const all = await Promise.all([1, 2, 3].map(n => window.codegravity.saveConfig({ ...base, nickname: r + '-' + n }))); if (all.some(a => !a.success) || (await window.codegravity.loadConfig()).config.nickname !== r + '-3') bad++ }
+    await window.codegravity.saveConfig(base); return bad`)
+  check('saving several times at once keeps the last one', saves === 0, saves)
 
   // --- git ---
   let r = await api('gitStage', ws, 'app/both.txt')

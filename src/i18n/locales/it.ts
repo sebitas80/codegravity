@@ -301,9 +301,27 @@ const it: Locale = {
     'extensions.remove': 'Disinstalla',
     'extensions.fromFile': 'Installa da un file .vsix',
     'extensions.none': 'Nessun risultato',
-    'extensions.about': 'Temi e snippet creati per VS Code, da Open VSX, il suo registro aperto. Le estensioni che devono eseguire codice qui non funzionano.',
-    'extensions.unsupported': 'Questa estensione non ha temi o snippet utilizzabili qui.',
-    'extensions.offline': 'Impossibile raggiungere open-vsx.org. Controlla la connessione.'
+    'extensions.about': 'Create per VS Code, da Open VSX, il suo registro aperto. Funzionano quelle con pannelli, comandi e terminali; quelle che aggiungono un linguaggio o un debugger, per lo più, non ancora.',
+    'extensions.unsupported': 'Questa estensione non ha nulla di utilizzabile qui.',
+    'extensions.offline': 'Impossibile raggiungere open-vsx.org. Controlla la connessione.',
+    'extensions.all': 'Tutte',
+    'extensions.featured': 'In evidenza',
+    'extensions.running': 'In esecuzione',
+    'extensions.starting': 'Avvio…',
+    'extensions.waiting': 'Si avvia quando la usi',
+    'extensions.off': 'Disattivata',
+    'extensions.enable': 'Attiva',
+    'extensions.disable': 'Disattiva',
+    'extensions.log': 'Registro',
+    'extensions.update': 'Aggiorna a',
+    'extensions.unpacking': 'Estrazione…',
+    'extensions.stopped': 'L\'estensione si è fermata. Disattivala e riattivala per riavviarla.',
+    'extensions.needsNode': 'Le estensioni con codice richiedono Node.js 20 o più recente, un programma gratuito che non è su questo computer.',
+    'extensions.getNode': 'Scaricalo da nodejs.org',
+    'extensions.nodeByHand': 'Installa Node.js da nodejs.org e riavvia l\'app.',
+    'extensions.codeWarning': 'Questa estensione esegue codice proprio, che può fare tutto ciò che puoi fare tu su questo computer: leggere e modificare file, avviare programmi e usare internet. CodeGravity non l\'ha controllata. Installala solo se ti fidi di chi la realizza.',
+    'extensions.icons': 'icone',
+    'extensions.onlyThemes': 'Solo i temi'
   },
   docs: {
     title: 'Documentazione',
@@ -397,9 +415,9 @@ const it: Locale = {
         'Se una modifica riguarda un file .html, il pulsante "Anteprima live" apre un confronto completo prima/dopo affiancato, con ogni metà servita da un vero server locale — fai clic sui link in entrambi i riquadri per visitare altre pagine del progetto e vedere come è cambiato l\'intero sito.'
       ]},
       { heading: 'Estensioni', body: [
-        'Il pannello Estensioni cerca in Open VSX, il registro aperto di estensioni per VS Code, e ne installa temi e snippet. Il pulsante della cartella installa un file .vsix che hai già.',
-        'Fai clic su un tema per usarlo: colora il codice, il terminale e tutta la finestra. Per tornare indietro fai di nuovo clic, oppure scegli Scuro o Chiaro nelle impostazioni.',
-        'Gli snippet compaiono tra i suggerimenti mentre scrivi. Le estensioni che devono eseguire codice qui non funzionano: su disco vengono salvati solo i loro temi e snippet.'
+        'Il pannello Estensioni cerca in Open VSX, il registro aperto di estensioni per VS Code. Il pulsante della cartella installa un file .vsix che hai già.',
+        'Fai clic su un tema per usarlo: colora il codice, il terminale e tutta la finestra. Per tornare indietro fai di nuovo clic, oppure scegli Scuro o Chiaro nelle impostazioni. I temi di icone cambiano le icone di file e cartelle.',
+        'Gli snippet compaiono tra i suggerimenti mentre scrivi. Le estensioni con codice proprio, come Claude Code, Codex o Pixel Agents (i tuoi agenti in un ufficio), aggiungono pannelli a sinistra, a destra accanto all\'agente o in basso accanto al terminale, e i loro comandi alla Palette dei comandi. Girano con i tuoi stessi permessi, perciò ti viene chiesto prima di installarne una, e richiedono Node.js, che l\'app può scaricare. Ognuna ha nel pannello un interruttore, le impostazioni e il registro. La maggior parte di quelle che aggiungono un linguaggio o un debugger non funziona ancora.'
       ]},
       { heading: 'Impostazioni', body: [
         'Passa dal tema scuro a quello chiaro e cambia la lingua dell\'interfaccia.',

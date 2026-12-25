@@ -1,13 +1,16 @@
 import { useState, useEffect, Suspense, lazy } from 'react'
 import { X, MoreHorizontal, SplitSquareHorizontal } from 'lucide-react'
-import { Icon } from '@iconify/react'
 import { useEditorStore, type OpenFile, type EditorPane as PaneId } from '@/stores/editorStore'
 import { useSettingsStore } from '@/stores/settingsStore'
-import { getFileIconName } from '@/utils/fileIcon'
+import FileIcon from './FileIcon'
 import { useT } from '@/i18n/useT'
 import { loadMonacoPane } from '@/lib/loadMonaco'
 import ContextMenu, { type ContextMenuEntry } from './ContextMenu'
 import ResizeHandle from './ResizeHandle'
+import { CommandButton, WebviewTab } from './ExtensionViews'
+import { menuOf } from '@/extensions/contributions'
+import { useContextStore } from '@/extensions/when'
+import { useExtensionsStore } from '@/stores/extensionsStore'
 
 // Each of these pulls in a heavy parser (pdfjs-dist/mammoth/xlsx/jszip) that's only
 // ever needed when a file of that exact kind is opened — lazy so the main bundle
@@ -33,6 +36,14 @@ function saveActiveFile() {
   const st = useEditorStore.getState()
   const path = st.activePane === 'split' ? st.splitActiveFilePath : st.activeFilePath
   if (path) void st.saveFile(path)
+}
+
+/** The buttons that extensions add to the tab bar for what is open now. */
+function TitleButtons() {
+  const installed = useExtensionsStore(s => s.installed)
+  const off = useSettingsStore(s => s.disabledExtensions)
+  useContextStore()
+  return <>{installed.filter(e => e.code && !off.includes(e.id)).flatMap(e => menuOf(e, 'editor/title')).filter(m => m.group === 'navigation').map(m => <CommandButton key={m.command.id} command={m.command} />)}</>
 }
 
 function FileContent({ file, pane }: { file: OpenFile; pane: PaneId }) {
@@ -72,7 +83,7 @@ function FileContent({ file, pane }: { file: OpenFile; pane: PaneId }) {
   if (file.kind === 'binary') {
     return (
       <div className="h-full flex flex-col items-center justify-center gap-4 bg-bg-primary select-none px-6 text-center">
-        <Icon icon={getFileIconName(file.diffOf ?? file.name)} width={92} height={92} />
+        <FileIcon name={file.diffOf ?? file.name} size={92} />
         <div>
           <p className="text-base text-fg-primary font-medium break-all">{file.name}</p>
           <p className="text-xs text-fg-muted mt-1.5">{t('editor.cannotOpen')}</p>
@@ -153,6 +164,7 @@ function PaneView({ pane }: { pane: PaneId }) {
           })}
         </div>
         <div className="flex items-center gap-0.5 px-1 shrink-0 border-l border-border-color">
+          <TitleButtons />
           <button
             onClick={e => {
               setActivePane(pane)
@@ -176,7 +188,9 @@ function PaneView({ pane }: { pane: PaneId }) {
 
       {/* Content */}
       <div className="flex-1 overflow-hidden bg-bg-primary">
-        {activeFile ? <FileContent file={activeFile} pane={pane} /> : (
+        {/* All of them, the ones behind hidden: taken out of the window, their pages would start again. */}
+        {files.filter(f => f.kind === 'webview').map(f => <WebviewTab key={f.path} file={f} visible={f === activeFile} />)}
+        {activeFile ? activeFile.kind !== 'webview' && <FileContent file={activeFile} pane={pane} /> : (
           <div className="h-full flex items-center justify-center bg-bg-primary select-none">
             <div className="text-center">
               <p className="text-6xl font-bold font-mono text-fg-faint mb-3 tracking-tight">CG</p>

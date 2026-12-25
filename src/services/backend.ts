@@ -17,7 +17,7 @@ function subscribe<T>(listeners: Set<T>, listener: T) {
   return () => { listeners.delete(listener) }
 }
 
-async function terminalCreate(opts: { cwd?: string; cols?: number; rows?: number }) {
+async function terminalCreate(opts: Parameters<BackendAPI['terminalCreate']>[0]) {
   const onEvent = new Channel<TerminalEvent>()
   // The shell may print before the caller knows its id: hold that until it can be recognised.
   let id: string | null = null
@@ -28,12 +28,12 @@ async function terminalCreate(opts: { cwd?: string; cols?: number; rows?: number
     else for (const listener of exitListeners) listener({ id, exitCode: event.exitCode })
   }
   onEvent.onmessage = deliver
-  const created = await invoke<string>('terminal_create', { ...opts, onEvent })
+  const created = await invoke<{ id: string; pid: number | null }>('terminal_create', { ...opts, onEvent })
   setTimeout(() => {
-    id = created
+    id = created.id
     early.forEach(deliver)
   })
-  return { success: true, id: created }
+  return { success: true, ...created }
 }
 
 /** Alphabetical the way the user's language does it, folders first. */
@@ -50,14 +50,23 @@ function send(command: string, args?: Record<string, unknown>) {
   invoke(command, args).catch(err => console.error(command, err))
 }
 
+function progress<T>(listener: (value: T) => void) {
+  const channel = new Channel<T>()
+  channel.onmessage = listener
+  return channel
+}
+
 /** Keystrokes must reach the shell in the order they were typed, and simultaneous calls don't guarantee one. */
 let lastWrite: Promise<unknown> = Promise.resolve()
 
 /** Language servers count on it too: an edit that overtakes another leaves them with a different text. */
 let lastMessage: Promise<unknown> = Promise.resolve()
 
+let lastSave: Promise<unknown> = Promise.resolve()
+
 const api: BackendAPI = {
-  saveConfig: config => invoke('config_save', { config }),
+  // One at a time and in order: otherwise two at once can leave the older one on disk.
+  saveConfig: config => (lastSave = lastSave.catch(() => {}).then(() => invoke('config_save', { config }))) as Promise<any>,
   loadConfig: () => invoke('config_load'),
   clearConfig: () => invoke('config_clear'),
   selectFolder: () => invoke('select_folder'),
@@ -126,11 +135,18 @@ const api: BackendAPI = {
   lspStop: id => send('lsp_stop', { id }),
 
   extSearch: (query, category) => invoke('ext_search', { query, category }),
-  extInstall: id => invoke('ext_install', { id }),
-  extInstallFile: path => invoke('ext_install_file', { path }),
+  extDetails: id => invoke('ext_details', { id }),
+  extDetailsFile: path => invoke('ext_details_file', { path }),
+  extInstall: (id, code, listener) => invoke('ext_install', { id, code, onProgress: progress(listener) }),
+  extInstallFile: (path, code, listener) => invoke('ext_install_file', { path, code, onProgress: progress(listener) }),
   extPickFile: () => invoke('ext_pick_file'),
   extList: () => invoke('ext_list'),
   extRead: (id, path) => invoke('ext_read', { id, path }),
+  extIcon: (id, path) => invoke('ext_icon', { id, path }),
+  hostStart: (key, id, cwd, listener) => invoke('host_start', { key, id, cwd: cwd || null, onMessage: progress(listener) }),
+  hostSecret: (value, open) => invoke('host_secret', { value, open }),
+  hostDialog: options => invoke('host_dialog', options),
+  nodeInstall: listener => invoke('node_install', { onProgress: progress(listener) }),
   extRemove: id => invoke('ext_remove', { id }),
 
   updateCheck: () => invoke('update_check'),

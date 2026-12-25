@@ -2,6 +2,8 @@ import { Files, Search, History, GitBranch, Puzzle, Bot, TerminalSquare, Setting
 import { useEditorStore, type LeftPanel } from '@/stores/editorStore'
 import { useT } from '@/i18n/useT'
 import type { TranslationKey } from '@/i18n/translations'
+import { useHostsStore } from '@/extensions/host'
+import { ExtensionIcon, useContainers } from './ExtensionViews'
 
 const TOP_ITEMS: { id: LeftPanel; icon: React.ElementType; labelKey: TranslationKey }[] = [
   { id: 'explorer',    icon: Files,     labelKey: 'activity.explorer'      },
@@ -41,6 +43,8 @@ function BarBtn({
 
 export default function ActivityBar() {
   const t = useT()
+  const containers      = useContainers('left')
+  const badges          = useHostsStore(s => s.badges)
   const leftPanel       = useEditorStore(s => s.leftPanel)
   const agentPanelOpen  = useEditorStore(s => s.agentPanelOpen)
   const terminalVisible = useEditorStore(s => s.terminalVisible)
@@ -53,7 +57,7 @@ export default function ActivityBar() {
   return (
     <div className="w-12 shrink-0 bg-bg-secondary border-r border-border-color flex flex-col items-center py-1">
       {/* Top: left-panel toggles */}
-      <div className="flex flex-col items-center gap-0.5 flex-1 pt-1">
+      <div className="flex flex-col items-center gap-0.5 flex-1 min-h-0 overflow-y-auto pt-1">
         {TOP_ITEMS.map(({ id, icon: Icon, labelKey }) => (
           <BarBtn
             key={id}
@@ -64,6 +68,15 @@ export default function ActivityBar() {
             <Icon size={20} strokeWidth={1.5} />
           </BarBtn>
         ))}
+        {containers.map(c => {
+          const badge = c.views.map(v => badges[v.id]?.value).find(Boolean)
+          return (
+            <BarBtn key={c.key} active={leftPanel === `view:${c.key}`} onClick={() => setLeftPanel(leftPanel === `view:${c.key}` ? null : `view:${c.key}`)} title={c.title}>
+              <ExtensionIcon id={c.extension.id} icon={c.icon} size={20} />
+              {badge && <span className="absolute right-0.5 bottom-0.5 min-w-[14px] px-0.5 rounded-full bg-accent-blue text-white text-[9px] leading-[14px]">{badge}</span>}
+            </BarBtn>
+          )
+        })}
       </div>
 
       {/* Bottom: terminal + agent toggles, settings below */}

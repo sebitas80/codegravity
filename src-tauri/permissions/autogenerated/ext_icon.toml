@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-ext-icon"
+description = "Enables the ext_icon command without any pre-configured scope."
+commands.allow = ["ext_icon"]
+
+[[permission]]
+identifier = "deny-ext-icon"
+description = "Denies the ext_icon command without any pre-configured scope."
+commands.deny = ["ext_icon"]

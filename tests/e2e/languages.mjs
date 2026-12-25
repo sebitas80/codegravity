@@ -79,7 +79,7 @@ try {
   await app.shot(path.join(RUN, 'shot-lsp-missing.png'))
   await click('Cancel', 'button')
 
-  const res = await js(`return window.codegravity.extInstallFile(${JSON.stringify(vsix)})`)
+  const res = await js(`return window.codegravity.extInstallFile(${JSON.stringify(vsix)}, false, () => {})`)
   check('install a .vsix', res.success && res.id === 'prueba.tema', res)
   const folder = path.join(app.cfg, 'extensions', 'prueba.tema')
   check('its code is left out', fs.existsSync(path.join(folder, 'themes', 'noche.json')) && !fs.existsSync(path.join(folder, 'main.js')))

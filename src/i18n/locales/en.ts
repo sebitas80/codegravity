@@ -300,9 +300,27 @@ export const enUi = {
   'extensions.remove': 'Uninstall',
   'extensions.fromFile': 'Install from a .vsix file',
   'extensions.none': 'Nothing found',
-  'extensions.about': 'Themes and snippets made for VS Code, from Open VSX, its open registry. Extensions that need to run code don\'t work here.',
-  'extensions.unsupported': 'This extension has no themes or snippets to use here.',
-  'extensions.offline': 'Couldn\'t reach open-vsx.org. Check your connection.'
+  'extensions.about': 'Made for VS Code, from Open VSX, its open registry. Extensions with panels, commands and terminals work; the ones that add a programming language or a debugger mostly don\'t yet.',
+  'extensions.unsupported': 'This extension has nothing that can be used here.',
+  'extensions.offline': 'Couldn\'t reach open-vsx.org. Check your connection.',
+  'extensions.all': 'All',
+  'extensions.featured': 'Featured',
+  'extensions.running': 'Running',
+  'extensions.starting': 'Starting…',
+  'extensions.waiting': 'Starts when you use it',
+  'extensions.off': 'Turned off',
+  'extensions.enable': 'Turn on',
+  'extensions.disable': 'Turn off',
+  'extensions.log': 'Log',
+  'extensions.update': 'Update to',
+  'extensions.unpacking': 'Unpacking…',
+  'extensions.stopped': 'The extension stopped. Turn it off and on again to restart it.',
+  'extensions.needsNode': 'Extensions that run code need Node.js 20 or newer, a free program that isn\'t on this computer.',
+  'extensions.getNode': 'Download it from nodejs.org',
+  'extensions.nodeByHand': 'Install Node.js from nodejs.org and restart the app.',
+  'extensions.codeWarning': 'This extension runs its own code, which can do anything you can do on this computer: read and change files, start programs and use the internet. CodeGravity hasn\'t reviewed it. Install it only if you trust who makes it.',
+  'extensions.icons': 'icons',
+  'extensions.onlyThemes': 'Only its themes'
 }
 
 const en: Locale = {
@@ -400,9 +418,9 @@ const en: Locale = {
         'If a change touched an .html file, a "Live preview" button opens a full before/after comparison side by side, each half backed by a real local server — click links inside either pane to browse to other pages of the project and see how the whole site changed, not just the one file.'
       ]},
       { heading: 'Extensions', body: [
-        'The Extensions panel searches Open VSX, the open registry of extensions for VS Code, and installs its themes and snippets. The folder button installs a .vsix file you already have.',
-        'Click a theme to use it: it colors the code, the terminal and the whole window. Click it again, or choose Dark or Light in Settings, to go back.',
-        'Snippets show up among the suggestions as you type. Extensions that need to run code don\'t work here: only their themes and snippets are saved to disk.'
+        'The Extensions panel searches Open VSX, the open registry of extensions for VS Code. The folder button installs a .vsix file you already have.',
+        'Click a theme to use it: it colors the code, the terminal and the whole window. Click it again, or choose Dark or Light in Settings, to go back. Icon themes change the icons of files and folders.',
+        'Snippets show up among the suggestions as you type. Extensions with their own code, like Claude Code, Codex or Pixel Agents (your agents in an office), add panels at the left, at the right next to the agent or below next to the terminal, and their commands to the Command Palette. They run with your same permissions, so you are asked before installing one, and they need Node.js, which the app can download. Each has a switch, its settings and its log in the panel. Most of the ones that add a language or a debugger don\'t work yet.'
       ]},
       { heading: 'Settings', body: [
         'Switch between dark and light themes and change the interface language.',

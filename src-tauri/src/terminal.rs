@@ -37,6 +37,12 @@ pub enum TerminalEvent {
     Exit { exit_code: u32 },
 }
 
+#[derive(Serialize)]
+pub struct Created {
+    id: String,
+    pid: Option<u32>,
+}
+
 fn shell() -> String {
     if cfg!(windows) {
         std::env::var("COMSPEC").unwrap_or_else(|_| "cmd.exe".into())
@@ -46,16 +52,31 @@ fn shell() -> String {
 }
 
 #[tauri::command(async)]
-pub fn terminal_create(app: AppHandle, cwd: Option<PathBuf>, cols: Option<u16>, rows: Option<u16>, on_event: Channel<TerminalEvent>) -> Result<String, String> {
+#[allow(clippy::too_many_arguments)]
+pub fn terminal_create(
+    app: AppHandle,
+    cwd: Option<PathBuf>,
+    cols: Option<u16>,
+    rows: Option<u16>,
+    program: Option<String>,
+    args: Option<Vec<String>>,
+    env: Option<HashMap<String, String>>,
+    on_event: Channel<TerminalEvent>,
+) -> Result<Created, String> {
     let size = PtySize { cols: cols.unwrap_or(80).max(1), rows: rows.unwrap_or(24).max(1), pixel_width: 0, pixel_height: 0 };
     let pair = native_pty_system().openpty(size).map_err(|e| e.to_string())?;
 
-    let mut command = CommandBuilder::new(shell());
+    let mut command = CommandBuilder::new(program.unwrap_or_else(shell));
+    command.args(args.unwrap_or_default());
+    for (name, value) in env.unwrap_or_default() {
+        command.env(name, value);
+    }
     command.cwd(cwd.filter(|dir| Path::new(dir).is_dir()).unwrap_or_else(crate::config::home_dir));
     if !cfg!(windows) {
         command.env("TERM", "xterm-256color");
     }
     let mut child = pair.slave.spawn_command(command).map_err(|e| e.to_string())?;
+    let pid = child.process_id();
     drop(pair.slave);
 
     let mut reader = pair.master.try_clone_reader().map_err(|e| e.to_string())?;
@@ -100,7 +121,7 @@ pub fn terminal_create(app: AppHandle, cwd: Option<PathBuf>, cols: Option<u16>, 
         let _ = sender.join();
         let _ = on_event.send(TerminalEvent::Exit { exit_code });
     });
-    Ok(id)
+    Ok(Created { id, pid })
 }
 
 #[tauri::command(async)]

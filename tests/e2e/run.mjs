@@ -9,7 +9,7 @@ if (!existsSync(EXE)) {
   process.exit(1)
 }
 rmSync(RUN, { recursive: true, force: true })
-const suites = ['backend', 'interface', 'first-run', 'settings', 'office', 'languages']
+const suites = ['backend', 'interface', 'first-run', 'settings', 'office', 'languages', 'extensions']
 const codes = await Promise.all(suites.map(name => new Promise(done => {
   let out = ''
   const child = spawn(process.execPath, [fileURLToPath(new URL(`${name}.mjs`, import.meta.url))])

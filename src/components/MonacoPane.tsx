@@ -6,6 +6,7 @@ import { useEditorStore, type OpenFile, type EditorPane as PaneId } from '@/stor
 import { useMonacoTheme } from '@/extensions/useMonacoTheme'
 import { startSnippets } from '@/extensions/snippets'
 import { startLanguageServers } from '@/lsp/client'
+import { startEditorBridge } from '@/extensions/editorBridge'
 import { getMonacoLanguage } from '@/lib/monacoLanguage'
 import { registerEditor } from '@/lib/monacoRef'
 
@@ -32,6 +33,7 @@ useEditorStore.subscribe(state => {
 
 startSnippets()
 startLanguageServers()
+startEditorBridge()
 
 export default function MonacoPane({ file, pane }: { file: OpenFile; pane: PaneId }) {
   const setFileContent   = useEditorStore(s => s.setFileContent)
@@ -91,6 +93,7 @@ export default function MonacoPane({ file, pane }: { file: OpenFile; pane: PaneI
         fontFamily: 'Consolas, "Courier New", monospace',
         minimap: { enabled: true },
         automaticLayout: true,
+        readOnly: file.readOnly,
         scrollBeyondLastLine: false
       }}
     />

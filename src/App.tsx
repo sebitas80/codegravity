@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import WelcomePage from '@/pages/WelcomePage'
 import MainApp from '@/pages/MainApp'
 import AppDialogs from '@/components/AppDialogs'
+import ExtensionOverlays from '@/components/ExtensionOverlays'
 import UpdateDialog from '@/components/UpdateDialog'
 import { useSettingsStore } from '@/stores/settingsStore'
 import { startModelAutoRefresh } from '@/stores/modelsStore'
@@ -44,6 +45,7 @@ export default function App() {
   return (
     <>
       {isConfigured ? <MainApp /> : <WelcomePage />}
+      <ExtensionOverlays />
       <AppDialogs />
       <UpdateDialog />
     </>

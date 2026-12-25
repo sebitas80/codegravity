@@ -19,6 +19,16 @@ export function editorAction(id: string) {
   } catch { /* editor disposed */ }
 }
 
+/** Everything the active code editor can do, for the command palette. */
+export function editorActions(): { id: string; label: string; run: () => unknown }[] {
+  try {
+    return (editors[useEditorStore.getState().activePane]?.getSupportedActions() ?? [])
+      .filter(a => a.label && a.id !== 'editor.action.quickCommand')
+      .map(a => ({ id: a.id, label: a.label, run: () => editorAction(a.id) }))
+      .sort((a, b) => a.label.localeCompare(b.label))
+  } catch { return [] } // Editor disposed.
+}
+
 /** Trigger a built-in Monaco handler (e.g. "undo", "redo", "selectAll"). */
 export function editorTrigger(handlerId: string) {
   const ed = editors[useEditorStore.getState().activePane]

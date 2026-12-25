@@ -6,6 +6,7 @@ import { TerminalSquare, RotateCcw } from 'lucide-react'
 import { useEditorStore } from '@/stores/editorStore'
 import { useSettingsStore } from '@/stores/settingsStore'
 import { useExtensionsStore } from '@/stores/extensionsStore'
+import { extensionTerminalEnv } from '@/extensions/host'
 import { toTerminalTheme } from '@/extensions/theme'
 import { useT } from '@/i18n/useT'
 import { setActiveTerminalId } from '@/lib/terminalRef'
@@ -31,7 +32,7 @@ const LIGHT_TERM_THEME: ITheme = {
   brightCyan: '#0598bc',  brightWhite: '#1e1e1e'
 }
 
-function currentTheme(): ITheme {
+export function currentTheme(): ITheme {
   const own = useSettingsStore.getState().theme === 'dark' ? DARK_TERM_THEME : LIGHT_TERM_THEME
   const { theme } = useExtensionsStore.getState()
   return theme ? toTerminalTheme(theme, own) : own
@@ -75,7 +76,8 @@ export default function Terminal() {
       const res = await window.codegravity.terminalCreate({
         cwd: useSettingsStore.getState().workspacePath || undefined,
         cols: term.cols,
-        rows: term.rows
+        rows: term.rows,
+        env: extensionTerminalEnv()
       })
       id = res.id
     } catch (err) {

@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.5.0 — 2026-12-25
+
+### Added
+- Extensions that run code, such as Claude Code, Codex and Pixel Agents: panels at each side and next to the terminal,
+  tabs, commands, shortcuts, terminals, settings and messages. CodeGravity asks before installing one. They need
+  Node.js, which the app can download. Most of the ones that add a language or a debugger don't work yet.
+- Icon themes for files and folders.
+- The command palette (`Ctrl+Shift+P`) also has the commands of the extensions.
+
+### Fixed
+- The Themes list offered extensions that then failed with "This extension has no themes or snippets to use here".
+  Most were icon themes, which now work; the ones that bring nothing usable are no longer listed.
+- Two settings changed at almost the same moment could leave the older value saved.
+
 ## 0.4.0 — 2026-12-25
 
 ### Added

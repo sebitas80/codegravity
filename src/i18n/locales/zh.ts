@@ -301,9 +301,27 @@ const zh: Locale = {
     'extensions.remove': '卸载',
     'extensions.fromFile': '从 .vsix 文件安装',
     'extensions.none': '未找到任何内容',
-    'extensions.about': '来自开放注册表 Open VSX、为 VS Code 制作的主题和代码片段。需要运行代码的扩展在此无法使用。',
-    'extensions.unsupported': '此扩展没有可在此使用的主题或代码片段。',
-    'extensions.offline': '无法连接 open-vsx.org。请检查网络连接。'
+    'extensions.about': '为 VS Code 制作，来自其开放注册表 Open VSX。带有面板、命令和终端的扩展可以使用；添加编程语言或调试器的扩展大多还不行。',
+    'extensions.unsupported': '此扩展没有可在此使用的内容。',
+    'extensions.offline': '无法连接 open-vsx.org。请检查网络连接。',
+    'extensions.all': '全部',
+    'extensions.featured': '精选',
+    'extensions.running': '运行中',
+    'extensions.starting': '正在启动…',
+    'extensions.waiting': '使用时启动',
+    'extensions.off': '已停用',
+    'extensions.enable': '启用',
+    'extensions.disable': '停用',
+    'extensions.log': '日志',
+    'extensions.update': '更新到',
+    'extensions.unpacking': '正在解压…',
+    'extensions.stopped': '扩展已停止。停用后再启用即可重新启动。',
+    'extensions.needsNode': '运行代码的扩展需要 Node.js 20 或更高版本，这台电脑上没有这个免费程序。',
+    'extensions.getNode': '从 nodejs.org 下载',
+    'extensions.nodeByHand': '请从 nodejs.org 安装 Node.js 并重启应用。',
+    'extensions.codeWarning': '此扩展会运行自己的代码，能在这台电脑上做你能做的一切：读取和修改文件、启动程序、访问互联网。CodeGravity 未审核过它。仅在信任其作者时安装。',
+    'extensions.icons': '图标',
+    'extensions.onlyThemes': '仅安装主题'
   },
   docs: {
     title: '文档',
@@ -397,9 +415,9 @@ const zh: Locale = {
         '如果更改涉及 .html 文件，“实时预览”按钮会并排打开完整的前后对比，每一半都由真实的本地服务器提供 — 点击任一窗格中的链接可浏览项目的其他页面，查看整个网站的变化。'
       ]},
       { heading: '扩展', body: [
-        '“扩展”面板搜索 Open VSX（VS Code 扩展的开放注册表），并安装其中的主题和代码片段。文件夹按钮可安装你已有的 .vsix 文件。',
-        '点击主题即可使用：它会为代码、终端和整个窗口着色。再次点击，或在设置中选择深色或浅色，即可恢复。',
-        '代码片段会在输入时出现在建议中。需要运行代码的扩展在此无法使用：只有其主题和代码片段会保存到磁盘。'
+        '“扩展”面板搜索 Open VSX（VS Code 扩展的开放注册表）。文件夹按钮可安装你已有的 .vsix 文件。',
+        '点击主题即可使用：它会为代码、终端和整个窗口着色。再次点击，或在设置中选择深色或浅色，即可恢复。图标主题会更改文件和文件夹的图标。',
+        '代码片段会在输入时出现在建议中。带有自己代码的扩展，如 Claude Code、Codex 或 Pixel Agents（在办公室里看到你的智能体），会在左侧、右侧智能体旁或下方终端旁添加面板，并把命令加入命令面板。它们以你的权限运行，因此安装前会询问你；它们需要 Node.js，应用可以为你下载。每个扩展在面板中都有开关、设置和日志。添加语言或调试器的扩展大多还不能用。'
       ]},
       { heading: '设置', body: [
         '在深色和浅色主题之间切换，并更改界面语言。',

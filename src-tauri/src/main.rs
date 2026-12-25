@@ -8,6 +8,7 @@ mod config;
 mod extensions;
 mod files;
 mod git;
+mod host;
 mod http;
 mod live_server;
 mod lsp;

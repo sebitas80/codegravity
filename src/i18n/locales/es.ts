@@ -301,9 +301,27 @@ const es: Locale = {
     'extensions.remove': 'Desinstalar',
     'extensions.fromFile': 'Instalar desde un archivo .vsix',
     'extensions.none': 'No se encontró nada',
-    'extensions.about': 'Temas y snippets hechos para VS Code, desde Open VSX, su registro abierto. Las extensiones que necesitan ejecutar código no funcionan acá.',
-    'extensions.unsupported': 'Esta extensión no tiene temas ni snippets para usar acá.',
-    'extensions.offline': 'No se pudo conectar con open-vsx.org. Revisá tu conexión.'
+    'extensions.about': 'Hechas para VS Code, desde Open VSX, su registro abierto. Funcionan las que traen paneles, comandos y terminales; las que agregan un lenguaje de programación o un depurador, en su mayoría, todavía no.',
+    'extensions.unsupported': 'Esta extensión no tiene nada que se pueda usar acá.',
+    'extensions.offline': 'No se pudo conectar con open-vsx.org. Revisá tu conexión.',
+    'extensions.all': 'Todas',
+    'extensions.featured': 'Destacadas',
+    'extensions.running': 'Funcionando',
+    'extensions.starting': 'Iniciando…',
+    'extensions.waiting': 'Arranca cuando la uses',
+    'extensions.off': 'Desactivada',
+    'extensions.enable': 'Activar',
+    'extensions.disable': 'Desactivar',
+    'extensions.log': 'Registro',
+    'extensions.update': 'Actualizar a',
+    'extensions.unpacking': 'Descomprimiendo…',
+    'extensions.stopped': 'La extensión se detuvo. Desactivala y activala de nuevo para reiniciarla.',
+    'extensions.needsNode': 'Las extensiones con código necesitan Node.js 20 o más nuevo, un programa gratuito que no está en esta computadora.',
+    'extensions.getNode': 'Descargarlo de nodejs.org',
+    'extensions.nodeByHand': 'Instalá Node.js desde nodejs.org y reiniciá la aplicación.',
+    'extensions.codeWarning': 'Esta extensión ejecuta su propio código, que puede hacer todo lo que podés hacer vos en esta computadora: leer y cambiar archivos, abrir programas y usar internet. CodeGravity no la revisó. Instalala solo si confiás en quien la hace.',
+    'extensions.icons': 'iconos',
+    'extensions.onlyThemes': 'Solo sus temas'
   },
   docs: {
     title: 'Documentación',
@@ -397,9 +415,9 @@ const es: Locale = {
         'Si el cambio tocó un archivo .html, un botón "Vista previa en vivo" abre una comparación completa de antes/después lado a lado, cada mitad respaldada por un servidor local real — hacé clic en los links de cualquiera de los dos paneles para navegar a otras páginas del proyecto y ver cómo cambió el sitio entero, no solo ese archivo.'
       ]},
       { heading: 'Extensiones', body: [
-        'El panel Extensiones busca en Open VSX, el registro abierto de extensiones para VS Code, e instala sus temas y snippets. El botón de la carpeta instala un archivo .vsix que ya tengas.',
-        'Hacé clic en un tema para usarlo: colorea el código, la terminal y toda la ventana. Para volver, hacé clic de nuevo o elegí Oscuro o Claro en Configuración.',
-        'Los snippets aparecen entre las sugerencias mientras escribís. Las extensiones que necesitan ejecutar código no funcionan acá: solo se guardan en el disco sus temas y snippets.'
+        'El panel Extensiones busca en Open VSX, el registro abierto de extensiones para VS Code. El botón de la carpeta instala un archivo .vsix que ya tengas.',
+        'Hacé clic en un tema para usarlo: colorea el código, la terminal y toda la ventana. Para volver, hacé clic de nuevo o elegí Oscuro o Claro en Configuración. Los temas de iconos cambian los iconos de archivos y carpetas.',
+        'Los snippets aparecen entre las sugerencias mientras escribís. Las extensiones con código propio, como Claude Code, Codex o Pixel Agents (tus agentes en una oficina), agregan paneles a la izquierda, a la derecha junto al agente o abajo junto a la terminal, y sus comandos a la Paleta de comandos. Se ejecutan con tus mismos permisos, por eso se te pregunta antes de instalar una, y necesitan Node.js, que la aplicación puede descargar. Cada una tiene en el panel un interruptor, su configuración y su registro. La mayoría de las que agregan un lenguaje o un depurador todavía no funcionan.'
       ]},
       { heading: 'Configuración', body: [
         'Cambiá entre tema oscuro y claro, y cambiá el idioma de la interfaz.',

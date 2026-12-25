@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react'
-import { Icon } from '@iconify/react'
 import { ChevronRight, Loader2, RefreshCw } from 'lucide-react'
 import type { FileEntry } from '@/types'
 import { useEditorStore } from '@/stores/editorStore'
 import { useExplorerStore, CANNOT_READ } from '@/stores/explorerStore'
 import { useSettingsStore } from '@/stores/settingsStore'
 import { useLiveServerStore } from '@/stores/liveServerStore'
-import { getFileIconName, getFolderIconName } from '@/utils/fileIcon'
+import FileIcon from './FileIcon'
 import { openFileInEditor } from '@/utils/openFileInEditor'
 import { joinPath, basename, dirname, relativeTo } from '@/utils/path'
 import { useT } from '@/i18n/useT'
@@ -50,7 +49,6 @@ function TreeNode({ entry, depth, ancestorHidden = false }: { entry: FileEntry; 
   const [duplicating, setDuplicating] = useState(false)
   const [deleting, setDeleting] = useState(false)
 
-  const iconName = entry.isDirectory ? getFolderIconName(expanded) : getFileIconName(entry.name)
   const isHtml = !entry.isDirectory && /\.html?$/i.test(entry.name)
 
   async function handleClick() {
@@ -139,7 +137,7 @@ function TreeNode({ entry, depth, ancestorHidden = false }: { entry: FileEntry; 
               : <ChevronRight size={11} className={`text-fg-secondary transition-transform duration-100 ${expanded ? 'rotate-90' : ''}`} />
           )}
         </span>
-        <Icon icon={iconName} width={16} height={16} className={`shrink-0 ${isHidden ? 'grayscale opacity-50' : ''}`} />
+        <FileIcon name={entry.name} folder={entry.isDirectory} open={expanded} size={16} className={`shrink-0 ${isHidden ? 'grayscale opacity-50' : ''}`} />
         <span className={`truncate ${isHidden ? 'text-fg-faint' : ''}`}>{entry.name}</span>
       </div>
 

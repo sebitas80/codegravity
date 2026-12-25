@@ -301,9 +301,27 @@ const ko: Locale = {
     'extensions.remove': '제거',
     'extensions.fromFile': '.vsix 파일에서 설치',
     'extensions.none': '찾을 수 없습니다',
-    'extensions.about': '공개 레지스트리 Open VSX의 VS Code용 테마와 스니펫입니다. 코드를 실행해야 하는 확장은 여기에서 작동하지 않습니다.',
-    'extensions.unsupported': '이 확장에는 여기에서 사용할 수 있는 테마나 스니펫이 없습니다.',
-    'extensions.offline': 'open-vsx.org에 연결할 수 없습니다. 연결을 확인하세요.'
+    'extensions.about': 'VS Code용으로 만들어졌으며 공개 레지스트리 Open VSX에서 가져옵니다. 패널, 명령, 터미널이 있는 확장은 작동하지만, 프로그래밍 언어나 디버거를 추가하는 확장은 대부분 아직 작동하지 않습니다.',
+    'extensions.unsupported': '이 확장에는 여기서 사용할 수 있는 것이 없습니다.',
+    'extensions.offline': 'open-vsx.org에 연결할 수 없습니다. 연결을 확인하세요.',
+    'extensions.all': '전체',
+    'extensions.featured': '추천',
+    'extensions.running': '실행 중',
+    'extensions.starting': '시작하는 중…',
+    'extensions.waiting': '사용할 때 시작됩니다',
+    'extensions.off': '꺼짐',
+    'extensions.enable': '켜기',
+    'extensions.disable': '끄기',
+    'extensions.log': '로그',
+    'extensions.update': '업데이트:',
+    'extensions.unpacking': '압축 푸는 중…',
+    'extensions.stopped': '확장이 중지되었습니다. 껐다가 다시 켜면 재시작됩니다.',
+    'extensions.needsNode': '코드를 실행하는 확장에는 무료 프로그램인 Node.js 20 이상이 필요하지만 이 컴퓨터에 없습니다.',
+    'extensions.getNode': 'nodejs.org에서 다운로드',
+    'extensions.nodeByHand': 'nodejs.org에서 Node.js를 설치하고 앱을 다시 시작하세요.',
+    'extensions.codeWarning': '이 확장은 자체 코드를 실행하며, 파일 읽기와 변경, 프로그램 실행, 인터넷 사용 등 이 컴퓨터에서 당신이 할 수 있는 모든 일을 할 수 있습니다. CodeGravity는 이 확장을 검토하지 않았습니다. 만든 사람을 신뢰할 때만 설치하세요.',
+    'extensions.icons': '아이콘',
+    'extensions.onlyThemes': '테마만'
   },
   docs: {
     title: '문서',
@@ -397,9 +415,9 @@ const ko: Locale = {
         '.html 파일이 포함된 변경이라면 "실시간 미리 보기" 버튼으로 변경 전/후를 나란히 비교할 수 있으며, 양쪽 모두 실제 로컬 서버로 동작합니다 — 어느 쪽에서든 링크를 클릭해 프로젝트의 다른 페이지를 둘러보며 사이트 전체가 어떻게 바뀌었는지 확인하세요.'
       ]},
       { heading: '확장', body: [
-        '확장 패널은 VS Code 확장의 공개 레지스트리인 Open VSX를 검색하여 테마와 스니펫을 설치합니다. 폴더 버튼은 가지고 있는 .vsix 파일을 설치합니다.',
-        '테마를 클릭하면 코드, 터미널, 창 전체의 색이 바뀝니다. 되돌리려면 다시 클릭하거나 설정에서 다크 또는 라이트를 선택하세요.',
-        '스니펫은 입력할 때 제안에 나타납니다. 코드를 실행해야 하는 확장은 여기에서 작동하지 않으며, 테마와 스니펫만 디스크에 저장됩니다.'
+        '확장 패널은 VS Code 확장의 공개 레지스트리인 Open VSX를 검색합니다. 폴더 버튼은 가지고 있는 .vsix 파일을 설치합니다.',
+        '테마를 클릭하면 코드, 터미널, 창 전체의 색이 바뀝니다. 되돌리려면 다시 클릭하거나 설정에서 다크 또는 라이트를 선택하세요. 아이콘 테마는 파일과 폴더의 아이콘을 바꿉니다.',
+        '스니펫은 입력할 때 제안에 나타납니다. Claude Code, Codex, Pixel Agents(사무실에 있는 에이전트)처럼 자체 코드가 있는 확장은 왼쪽, 오른쪽 에이전트 옆, 아래 터미널 옆에 패널을 추가하고 명령을 명령 팔레트에 추가합니다. 당신과 같은 권한으로 실행되므로 설치 전에 확인을 받으며, 필요한 Node.js는 앱이 다운로드할 수 있습니다. 패널에는 확장마다 스위치, 설정, 로그가 있습니다. 언어나 디버거를 추가하는 확장은 대부분 아직 작동하지 않습니다.'
       ]},
       { heading: '설정', body: [
         '어두운 테마와 밝은 테마를 전환하고 인터페이스 언어를 바꿀 수 있습니다.',

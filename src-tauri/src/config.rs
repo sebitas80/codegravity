@@ -37,6 +37,13 @@ pub fn write_atomic(path: &Path, data: &[u8]) -> IoResult<()> {
     let mut tmp = path.as_os_str().to_owned();
     tmp.push(".tmp");
     fs::write(&tmp, data)?;
+    // An antivirus or a backup program can be holding the file for a moment.
+    for _ in 0..5 {
+        match fs::rename(&tmp, path) {
+            Err(err) if err.kind() == std::io::ErrorKind::PermissionDenied => std::thread::sleep(std::time::Duration::from_millis(40)),
+            done => return done,
+        }
+    }
     fs::rename(&tmp, path)
 }
 

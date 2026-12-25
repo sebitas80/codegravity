@@ -4,7 +4,8 @@ import { basename } from '@/utils/path'
 import { useExplorerStore } from './explorerStore'
 
 export type TerminalPosition = 'bottom' | 'left' | 'right'
-export type LeftPanel = 'explorer' | 'search' | 'agentRecord' | 'git' | 'extensions'
+/** One added by an extension is "view:" and its container's key (see extensions/contributions.ts). */
+export type LeftPanel = 'explorer' | 'search' | 'agentRecord' | 'git' | 'extensions' | `view:${string}`
 export type SplitDirection = 'none' | 'right' | 'down'
 export type EditorPane = 'primary' | 'split'
 
@@ -17,10 +18,12 @@ export interface OpenFile {
   /** For kind 'diff': the older version (`content` is the newer one) and the file both belong to. */
   original?: string
   diffOf?: string
+  /** A text that isn't a file on disk: an extension made it. */
+  readOnly?: boolean
 }
 
 const SIDEBAR_MIN = 160, SIDEBAR_MAX = 480
-const AGENT_MIN = 220, AGENT_MAX = 560
+const AGENT_MIN = 220, AGENT_MAX = 900
 const TERMINAL_HEIGHT_MIN = 100, TERMINAL_HEIGHT_MAX = 600
 const TERMINAL_WIDTH_MIN = 160, TERMINAL_WIDTH_MAX = 600
 const SPLIT_MIN = 240, SPLIT_MAX = 900
@@ -43,6 +46,10 @@ interface EditorState {
   splitDirection: SplitDirection
   leftPanel: LeftPanel | null
   agentPanelOpen: boolean
+  /** What the right and the bottom panels show: '' is the app's own (the agent, the terminal). */
+  rightView: string
+  bottomView: string
+  paletteOpen: boolean
   terminalVisible: boolean
   terminalPosition: TerminalPosition
   settingsOpen: boolean
@@ -126,6 +133,9 @@ export const useEditorStore = create<EditorState>((set, get) => ({
   splitDirection: 'none',
   leftPanel: 'explorer',
   agentPanelOpen: true,
+  rightView: '',
+  bottomView: '',
+  paletteOpen: false,
   terminalVisible: true,
   terminalPosition: 'bottom',
   settingsOpen: false,
@@ -238,7 +248,7 @@ export const useEditorStore = create<EditorState>((set, get) => ({
 
   saveFile: async (path) => {
     const file = get().openFiles.find(f => f.path === path)
-    if (!file || file.kind !== 'text') return false
+    if (!file || file.kind !== 'text' || file.readOnly) return false
     if (revealing.has(path)) return true
     const res = await window.codegravity.fsWriteFile(path, file.content)
     if (!res.success) useExplorerStore.getState().setOpError(res.error || path)

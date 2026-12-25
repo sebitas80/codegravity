@@ -51,7 +51,8 @@ form `t:<translation key>[:<detail>]`, for example `t:agent.networkBlocked:openr
 | `git.rs` | Runs the installed `git`, always with a list of arguments and never through a shell. |
 | `shell.rs` | Runs the agent's commands, with a time limit, and stops them with everything they started. |
 | `lsp.rs` | Starts language servers and carries their messages. Looks for them in PATH, never in the open folder. |
-| `extensions.rs` | Searches Open VSX and unpacks the data files of an extension, and only those. |
+| `extensions.rs` | Searches Open VSX and unpacks extensions: only the data files, or everything if the person agreed to run its code. |
+| `host.rs` | Starts the process of an extension with code, finds or downloads Node.js, and keeps the extensions' secrets encrypted. |
 | `terminal.rs` | Terminal sessions through ConPTY. Output is grouped, so a flood of text doesn't freeze the window. |
 | `ai.rs` | Calls the providers, cancels requests, and turns network failures into useful messages. |
 | `catalog.rs` | Keeps the model lists current. |
@@ -118,7 +119,21 @@ the protocol and Monaco.
 
 `src/extensions/theme.ts` turns a VS Code theme into three: Monaco's, the terminal's and the interface's own colours.
 VS Code themes name pieces of code with TextMate scopes and Monaco has far fewer names, so the match is close but not
-exact.
+exact. `icons.ts` does the same for icon themes.
+
+An extension with code runs in its own Node.js process, never inside the window. `src-tauri/host/host.cjs` is the
+program that process runs: it loads the extension and gives it the `vscode` module. It talks to the window through
+`host.rs`, with the same framing language servers use.
+
+- `src/extensions/host.ts` starts and stops those processes and answers what they ask for: open a file, show a
+  message, create a terminal, edit a document.
+- `contributions.ts` reads the panels, commands, menus and shortcuts from `package.json`, and `when.ts` their conditions.
+- The pages of an extension are served by its own process on 127.0.0.1, each under a secret address, and shown in a
+  frame that can't reach the app.
+- What `host.cjs` doesn't have does nothing and is written down in the extension's log as "not available". Language
+  providers and debuggers are the main ones missing.
+
+There is no sandbox: like in VS Code, an extension can do whatever the person can. That's why installing one asks first.
 
 ## Updates
 

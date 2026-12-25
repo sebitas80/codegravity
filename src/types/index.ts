@@ -31,6 +31,9 @@ export interface AppConfig {
   language: Language
   /** "extension id|file" of the colour theme in use, when it isn't the app's own. */
   extensionTheme?: string
+  iconTheme?: string
+  /** Extensions with code that the user turned off. */
+  disabledExtensions?: string[]
   autoUpdate?: boolean
   /** What the agent asks about before doing it. */
   agentAsk?: AgentAsk
@@ -147,7 +150,7 @@ export interface BackendAPI {
   fsScanProject:    (rootPath: string) => Promise<{ success: boolean; tree: string; keyFiles: { path: string; content: string }[]; error?: string }>
 
   // Terminal (real PTY session)
-  terminalCreate:  (opts: { cwd?: string; cols?: number; rows?: number }) => Promise<{ success: boolean; id: string }>
+  terminalCreate:  (opts: { cwd?: string; cols?: number; rows?: number; program?: string; args?: string[]; env?: Record<string, string> }) => Promise<{ success: boolean; id: string; pid: number | null }>
   terminalWrite:   (id: string, data: string) => void
   terminalResize:  (id: string, cols: number, rows: number) => void
   terminalDispose: (id: string) => void
@@ -200,14 +203,23 @@ export interface BackendAPI {
   lspSend:      (id: string, message: string) => void
   lspStop:      (id: string) => void
 
-  extSearch:      (query: string, category: 'Themes' | 'Snippets') => Promise<{ success: true; extensions: RegistryExtension[] } | { success: false; error: string }>
-  extInstall:     (id: string) => Promise<{ success: boolean; error?: string }>
-  extInstallFile: (path: string) => Promise<{ success: boolean; error?: string }>
+  extSearch:      (query: string, category: 'Themes' | 'Snippets' | '') => Promise<{ success: true; extensions: RegistryExtension[] } | { success: false; error: string }>
+  extDetails:     (id: string) => Promise<ExtensionDetails>
+  extDetailsFile: (path: string) => Promise<ExtensionDetails>
+  /** `code`: the user agreed to let it run. Otherwise only its themes and snippets are kept. */
+  extInstall:     (id: string, code: boolean, onProgress: (p: InstallProgress) => void) => Promise<{ success: boolean; error?: string }>
+  extInstallFile: (path: string, code: boolean, onProgress: (p: InstallProgress) => void) => Promise<{ success: boolean; error?: string }>
   extPickFile:    () => Promise<{ path: string | null }>
   /** `manifest` is the extension's package.json and `texts` its package.nls.json. */
-  extList:        () => Promise<{ extensions: { id: string; manifest: any; texts: any }[] }>
+  extList:        () => Promise<{ extensions: { id: string; code: boolean; manifest: any; texts: any }[] }>
   extRead:        (id: string, path: string) => Promise<{ success: true; content: string } | { success: false; error: string }>
-  extRemove:      (id: string) => Promise<{ success: boolean }>
+  extRemove:      (id: string) => Promise<{ success: boolean; error?: string }>
+  extIcon:        (id: string, path: string) => Promise<string | null>
+  /** Starts an extension's process; then lspSend and lspStop work with `key`. An empty message means that it ended. */
+  hostStart:      (key: string, id: string, cwd: string, onMessage: (message: string) => void) => Promise<{ success: true; extensionPath: string; dataDir: string } | { success: false; needsNode?: boolean; error?: string }>
+  hostSecret:     (value: string, open: boolean) => Promise<string | null>
+  hostDialog:     (options: { kind: 'file' | 'files' | 'folder' | 'folders' | 'save'; title?: string; path?: string; filters?: Record<string, string[]> }) => Promise<string[]>
+  nodeInstall:    (onProgress: (p: InstallProgress) => void) => Promise<{ success: boolean; error?: string }>
 
   // Updates
   /** `version` is null when this is already the latest one. */
@@ -231,3 +243,10 @@ declare global {
     codegravity: BackendAPI
   }
 }
+
+export interface InstallProgress { stage: 'download' | 'unpack'; done: number; total: number | null }
+
+/** What the user sees before installing an extension. */
+export type ExtensionDetails =
+  | { success: true; code: boolean; data: boolean; name: string | null; version: string; publisher: string; verified: boolean | null; size: number | null }
+  | { success: false; error: string }

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-node-install"
+description = "Enables the node_install command without any pre-configured scope."
+commands.allow = ["node_install"]
+
+[[permission]]
+identifier = "deny-node-install"
+description = "Denies the node_install command without any pre-configured scope."
+commands.deny = ["node_install"]

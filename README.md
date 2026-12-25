@@ -108,14 +108,24 @@ chose a model by hand, CodeGravity moves to the newest one of the same family.
 - Previews for images, video, audio, PDF, Word, Excel and PowerPoint.
 - Reads Windows-1252 files correctly, so accents survive in old files.
 
-### Themes and snippets
+### Extensions
 
 The Extensions panel searches [Open VSX](https://open-vsx.org), the open registry of VS Code extensions,
-and installs their themes and snippets. A theme colours the code, the terminal and the whole window.
+and installs them. A theme colours the code, the terminal and the whole window; an icon theme changes the
+explorer's icons; snippets show up as you type.
 
 ![A theme from Open VSX in use](docs/images/themes.png)
 
-Extensions that need to run code don't work here. Their code isn't even saved to your disk.
+Extensions with their own code work too. Claude Code and Codex open next to the agent, and Pixel Agents shows your
+agents working in an office:
+
+![Pixel Agents running below the editor](docs/images/extensions.png)
+
+- They can add panels, tabs, commands, shortcuts, terminals and status bar items.
+- They run with your same permissions, so CodeGravity asks before installing one. Each has a switch, its settings
+  and its log.
+- They need Node.js 20 or newer. If you don't have it, CodeGravity offers to download it from nodejs.org.
+- Most of the ones that add a programming language or a debugger don't work yet.
 
 ### Source control
 
@@ -141,7 +151,7 @@ Bahasa Indonesia.
 
 ## Getting started
 
-1. Download `CodeGravity-Setup-0.4.0.exe` from the
+1. Download `CodeGravity-Setup-0.5.0.exe` from the
    [latest release](https://github.com/sebitas80/codegravity/releases/latest) and run it. It installs
    for your user only, so it doesn't ask for administrator rights.
 2. The installer isn't signed, so Windows may show "Windows protected your PC". Choose **More info**,
@@ -185,8 +195,9 @@ already has; the installer adds it if it's missing. Source control needs [Git](h
 - **API keys** are encrypted with Windows' own protection. Only your user on your computer can read them.
 - **Your code** goes only to the AI provider you choose, and only when you use the agent.
 - **No telemetry.** Besides your provider, the app only contacts models.dev, for the model list, GitHub, to
-  look for new versions (**Settings** has a switch for that), and open-vsx.org, when you open the Extensions
-  panel. No key or personal data is sent.
+  look for new versions (**Settings** has a switch for that), open-vsx.org, when you open the Extensions
+  panel, and nodejs.org, only if you choose to download Node.js there. No key or personal data is sent.
+- **Extensions with their own code** connect to whatever they need by themselves: see each one's privacy policy.
 - Settings are in `~/.codegravity`. **Settings → Log Out** deletes them.
 
 ## Build it yourself

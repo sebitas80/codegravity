@@ -34,7 +34,7 @@ fn search_dirs() -> Vec<PathBuf> {
 
 /// The program's full path. Only looks in those folders: never in the open one, where a project
 /// could have left something with the same name.
-fn find_program(name: &str) -> Option<PathBuf> {
+pub fn find_program(name: &str) -> Option<PathBuf> {
     if name.is_empty() || name.contains(['/', '\\', ':']) {
         return None;
     }
@@ -84,13 +84,19 @@ pub async fn lsp_start(servers: State<'_, Servers>, id: String, program: String,
         return Ok(json!({ "success": false, "error": program }));
     };
     let mut command = Command::new(path);
-    command.args(args).current_dir(cwd).stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::null()).kill_on_drop(true);
+    command.args(args).current_dir(cwd).kill_on_drop(true);
     #[cfg(windows)]
     command.creation_flags(0x0800_0000); // CREATE_NO_WINDOW
-    let mut child = match command.spawn() {
-        Ok(child) => child,
-        Err(err) => return Ok(json!({ "success": false, "error": err.to_string() })),
-    };
+    // The server watches this process, and leaves when it's gone.
+    Ok(match run(&servers, id, command, on_message) {
+        Ok(()) => json!({ "success": true, "processId": std::process::id() }),
+        Err(err) => json!({ "success": false, "error": err.to_string() }),
+    })
+}
+
+/// Runs a program that speaks in these messages, until it ends or its entry is removed.
+pub fn run(servers: &Servers, id: String, mut command: Command, on_message: Channel<String>) -> std::io::Result<()> {
+    let mut child = command.stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::null()).spawn()?;
     let mut stdin = child.stdin.take().unwrap();
     let mut stdout = BufReader::new(child.stdout.take().unwrap());
     let (sender, mut outgoing) = unbounded_channel::<String>();
@@ -116,8 +122,7 @@ pub async fn lsp_start(servers: State<'_, Servers>, id: String, program: String,
         crate::shell::kill_tree(&mut child).await;
         let _ = on_message.send(String::new());
     });
-    // The server watches this process, and leaves when it's gone.
-    Ok(json!({ "success": true, "processId": std::process::id() }))
+    Ok(())
 }
 
 #[tauri::command]
