@@ -87,10 +87,16 @@ git(ws, 'add', '-A'); git(ws, 'commit', '-m', 'Weather app')
 git(ws, 'branch', 'forecast')
 
 const reply = `I added a warm sky gradient and a three-day forecast below the current temperature.\n<<<FILE: index.html>>>\n${after}<<<END_FILE>>>`
+const replies = [
+  reply,
+  "I'll look at how the forecast is built first.\n<<<LIST: src>>>\n<<<READ: src/forecast.ts>>>\n<<<SEARCH: warmest>>>",
+  'The averages look right. Let me run it to be sure.\n<<<RUN: node src/main.js>>>',
+  'It works: the three days print with their temperatures.'
+]
 const model = http.createServer((req, res) => {
   req.on('data', () => {}).on('end', () => {
     res.setHeader('content-type', 'application/json')
-    res.end(JSON.stringify({ choices: [{ message: { content: reply }, finish_reason: 'stop' }] }))
+    res.end(JSON.stringify({ choices: [{ message: { content: replies.shift() }, finish_reason: 'stop' }] }))
   })
 })
 await new Promise((ok, bad) => { model.once('error', bad); model.listen(11434, 'localhost', ok) })
@@ -132,8 +138,18 @@ try {
   await shot('before-after')
   await js(`[...document.querySelectorAll('.fixed.inset-0 button')].find(b => b.querySelector('svg.lucide-x')).click()`); await sleep(300)
 
+  await button('Explorer'); await click('forecast.ts', 'span'); await sleep(500)
+  await js(`document.querySelector('textarea[placeholder*="/init"]').focus()`)
+  await type('Check that the forecast works'); await key('Enter')
+  await until(`document.body.innerText.includes('May I run this command?')`, 8000)
+  await shot('agent-steps')
+  await click('Allow', 'button'); await until(`document.body.innerText.includes('It works:')`, 8000)
+
   put('src/rain.ts', 'export const rain = 0.2\n')
-  await button('Source Control'); await sleep(1200); await shot('source-control')
+  await button('Source Control'); await sleep(1200)
+  await click('History', 'button'); await sleep(600); await click('Weather app', 'p'); await click('index.html', 'span'); await sleep(400)
+  await js(`[...document.querySelectorAll('[title="index.html"]')][0].click()`); await sleep(1500)
+  await shot('source-control')
 
   await click('forecast.ts', 'span').catch(() => {}); await sleep(500)
   await js(`await window.codegravity.saveConfig({ ...(await window.codegravity.loadConfig()).config, provider: 'claude', model: 'claude-opus-5-6', modelAuto: true, theme: 'light' })`)

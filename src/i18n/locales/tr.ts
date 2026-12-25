@@ -271,7 +271,23 @@ const tr: Locale = {
     'update.failed': 'Güncellenemedi:',
     'update.saveFirst': 'Önce kaydedilmemiş değişiklikleri olan dosyaları kaydedin veya kapatın.',
     'settings.autoUpdate': 'Güncellemeleri otomatik denetle',
-    'settings.autoUpdateHint': 'GitHub\'dan en son sürümü sorar. Hakkınızda veri gönderilmez.'
+    'settings.autoUpdateHint': 'GitHub\'dan en son sürümü sorar. Hakkınızda veri gönderilmez.',
+    'git.history': 'Geçmiş',
+    'git.loadMore': 'Daha fazla göster',
+    'git.openFile': 'Dosyayı aç',
+    'git.writeMessage': 'Mesajı yapay zekâ ile yaz',
+    'git.needsKey': 'Önce Ayarlar\'da sağlayıcınızın API anahtarını ekleyin.',
+    'agent.ask.read': 'Buna bakabilir miyim?',
+    'agent.ask.run': 'Bu komutu çalıştırabilir miyim?',
+    'agent.allow': 'İzin ver',
+    'agent.deny': 'İzin verme',
+    'agent.notAllowed': 'İzin verilmedi',
+    'agent.permissions': 'Şunlardan önce bana sor',
+    'agent.permission.read': 'Dosyaları okuma ve arama',
+    'agent.permission.write': 'Dosyaları değiştirme',
+    'agent.permission.run': 'Komut çalıştırma',
+    'agent.permissionsHint': 'Parola veya anahtar içeren dosyaları okumadan önce her zaman sorar. Bir komut, bu bilgisayarda sizin yapabildiğiniz her şeyi yapabilir: bu soruyu yalnızca modele güveniyorsanız kapatın.',
+    'agent.stepLimit': '40 adımdan sonra durdum. Devam etmemi isterseniz söyleyin.'
   },
   docs: {
     title: 'Belgeler',
@@ -305,7 +321,9 @@ const tr: Locale = {
       { heading: 'Kaynak Denetimi', body: [
         'Kaynak Denetimi paneli değişen dosyaları ve geçerli dalı gösterir.',
         'Hazırlama, hazırlıktan çıkarma, atma, commit, push ve pull işlemlerini doğrudan panelden yapın.',
-        'Başka bir yerel dala geçmek için durum çubuğundaki dal adına tıklayın.'
+        'Başka bir yerel dala geçmek için durum çubuğundaki dal adına tıklayın.',
+        'Eski ve yeni sürümü yan yana görmek için değişen bir dosyaya tıklayın; sayfa simgesi dosyanın kendisini açar. Alttaki Geçmiş, commit\'leri listeler: dosyalarını görmek için birini açın, neyin değiştiğini görmek için bir dosyaya tıklayın.',
+        'Mesaj kutusundaki parıltı düğmesi, yapay zekâ modelinizden değişikliklere göre commit mesajını yazmasını ister. .env veya özel anahtar gibi dosyalar asla gönderilmez.'
       ]},
       { heading: 'Terminal', body: [
         'Tümleşik terminal gerçek bir kabuktur — etkileşimli araçlar dahil her komutu çalıştırın.',
@@ -345,6 +363,12 @@ const tr: Locale = {
         'Ajan düşünürken gönder düğmesi durdur düğmesine dönüşür — isteği hemen iptal etmek için tıklayın (bu, modelin durum noktasını etkilemez).',
         'Ajan dosya değişiklikleri önerdiğinde fark penceresini inceleyip Kabul et veya Reddet\'i seçin. Kabul ettiğinizde sekmede açık olan dosyalar daktilo efektiyle canlı güncellenir ve Gezgin yeni dosyaları göstermek için otomatik yenilenir.',
         'Giriş alanı boşken (veya imleç en baştayken) ↑ tuşuna basarak önceki mesajlarınızı tek tek geri çağırın, ↓ ile ileri gidin — gezinirken alanın yanında küçük bir "history x/y" sayacı görünür.'
+      ]},
+      { heading: 'Yapay Zekâ Ajanı — Kendi Başına Çalışma', body: [
+        'Bütün bir işi isteyin; ajan adım adım çalışır: dosyalarınızı okur ve arar, değiştirir, testleriniz gibi komutları çalıştırır, hataları okuyup düzeltir. Sonucunu görmek için bir adıma tıklayın; durdur düğmesi her şeyi bir anda bitirir.',
+        'Panelin üstündeki kalkan düğmesi, neyi önceden soracağını belirler: okuma ve arama, dosya değiştirme veya komut çalıştırma. Varsayılan olarak dosya değiştirmeden ve komut çalıştırmadan önce sorar.',
+        'Yalnızca açık klasörün içinde okuyup yazabilir ve parola veya anahtar içeren dosyaları (.env, özel anahtarlar…) okumadan önce her zaman sorar. Komutlarda bu sınır yoktur: bu bilgisayarda sizin yapabildiğiniz her şeyi yapabilirler, bu yüzden izin vermeden önce okuyun.',
+        'Okudukları ve komutların yazdırdıkları yapay zekâ sağlayıcınıza gönderilir. Uzun işler daha çok token harcar; 40 adımdan sonra kendiliğinden durur.'
       ]},
       { heading: 'Yapay Zekâ Ajanı — Ajan Kaydı', body: [
         'Ajan Kaydı paneli (Arama ile Kaynak Denetimi arasındaki saat simgesi) bu oturumda ajanın uyguladığı her değişiklik grubunun kaydını tutar — uygulama yeniden başlatılınca sıfırlanır, diske kaydedilmez.',

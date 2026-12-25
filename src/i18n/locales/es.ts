@@ -271,7 +271,23 @@ const es: Locale = {
     'update.failed': 'No se pudo actualizar:',
     'update.saveFirst': 'Primero guardá o cerrá los archivos con cambios sin guardar.',
     'settings.autoUpdate': 'Buscar actualizaciones automáticamente',
-    'settings.autoUpdateHint': 'Consulta en GitHub cuál es la última versión. No se envía ningún dato tuyo.'
+    'settings.autoUpdateHint': 'Consulta en GitHub cuál es la última versión. No se envía ningún dato tuyo.',
+    'git.history': 'Historial',
+    'git.loadMore': 'Mostrar más',
+    'git.openFile': 'Abrir archivo',
+    'git.writeMessage': 'Escribir el mensaje con IA',
+    'git.needsKey': 'Primero agregá la clave de tu proveedor en Configuración.',
+    'agent.ask.read': '¿Puedo mirar esto?',
+    'agent.ask.run': '¿Puedo ejecutar este comando?',
+    'agent.allow': 'Permitir',
+    'agent.deny': 'No permitir',
+    'agent.notAllowed': 'No permitido',
+    'agent.permissions': 'Preguntarme antes de',
+    'agent.permission.read': 'Leer y buscar en archivos',
+    'agent.permission.write': 'Cambiar archivos',
+    'agent.permission.run': 'Ejecutar comandos',
+    'agent.permissionsHint': 'Siempre pregunta antes de leer archivos con contraseñas o claves. Un comando puede hacer todo lo que vos podés hacer en esta computadora: desactivá esa pregunta solo si confiás en el modelo.',
+    'agent.stepLimit': 'Paré después de 40 pasos. Decime que siga si querés que continúe.'
   },
   docs: {
     title: 'Documentación',
@@ -305,7 +321,9 @@ const es: Locale = {
       { heading: 'Control de Versiones', body: [
         'El panel de Control de Versiones muestra los archivos modificados y la rama actual.',
         'Preparar, quitar, descartar, hacer commit, push y pull directamente desde el panel.',
-        'Hacé clic en el nombre de la rama en la barra de estado para cambiar a otra rama local.'
+        'Hacé clic en el nombre de la rama en la barra de estado para cambiar a otra rama local.',
+        'Hacé clic en un archivo modificado para ver la versión vieja y la nueva lado a lado; el ícono de hoja abre el archivo. Historial, abajo, lista los commits: abrí uno para ver sus archivos, y hacé clic en un archivo para ver qué cambió.',
+        'El botón de destellos del cuadro de mensaje le pide a tu modelo de IA que escriba el mensaje del commit a partir de los cambios. Los archivos como .env o las claves privadas nunca se envían.'
       ]},
       { heading: 'Terminal', body: [
         'La terminal integrada es una shell real: ejecutá cualquier comando, incluso herramientas interactivas.',
@@ -345,6 +363,12 @@ const es: Locale = {
         'Mientras el agente está pensando, el botón de enviar se convierte en un botón de stop — hacé clic para cancelar la petición al instante (esto no cuenta en contra del punto de estado del modelo).',
         'Cuando el agente propone cambios en archivos, revisá el diálogo de diff y Aceptá o Rechazá. Al aceptar, los archivos ya abiertos en una pestaña se actualizan solos con una animación tipo "escribiendo", y el Explorador se refresca automáticamente para mostrar cualquier archivo nuevo creado.',
         'Presioná ↑ con el cuadro de mensaje vacío (o el cursor al principio del todo) para traer de vuelta tus mensajes anteriores de a uno, ↓ para avanzar de nuevo — mientras lo estás recorriendo aparece un contador chiquito "history x/y" al lado del cuadro.'
+      ]},
+      { heading: 'Agente de IA — Trabajar solo', body: [
+        'Pedile una tarea completa y el agente trabaja paso a paso: lee y busca en tus archivos, los cambia, ejecuta comandos como tus pruebas, lee los errores y los corrige. Hacé clic en un paso para ver su resultado; el botón de detener corta todo de una vez.',
+        'El botón del escudo, arriba en el panel, elige qué te pregunta antes: leer y buscar, cambiar archivos o ejecutar comandos. De fábrica pregunta antes de cambiar archivos y antes de ejecutar comandos.',
+        'Solo puede leer y escribir dentro de la carpeta abierta, y siempre pregunta antes de leer archivos con contraseñas o claves (.env, claves privadas…). Los comandos no tienen ese límite: pueden hacer todo lo que vos podés hacer en esta computadora, así que leelos antes de permitirlos.',
+        'Lo que lee y lo que muestran los comandos se envía a tu proveedor de IA. Las tareas largas gastan más tokens; se detiene solo después de 40 pasos.'
       ]},
       { heading: 'Agente de IA — Registro del Agente', body: [
         'El panel Registro del Agente (el ícono de reloj entre Búsqueda y Control de Versiones) lleva un registro de todos los cambios que aplicó el agente durante esta sesión — se reinicia cuando cerrás la app, no se guarda en disco.',

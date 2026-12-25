@@ -14,6 +14,9 @@ export interface OpenFile {
   content: string
   isDirty: boolean
   kind: FileKind
+  /** For kind 'diff': the older version (`content` is the newer one) and the file both belong to. */
+  original?: string
+  diffOf?: string
 }
 
 const SIDEBAR_MIN = 160, SIDEBAR_MAX = 480

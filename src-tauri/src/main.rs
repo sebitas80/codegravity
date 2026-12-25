@@ -12,6 +12,7 @@ mod live_server;
 mod record_preview;
 mod search;
 mod secrets;
+mod shell;
 mod terminal;
 mod update;
 mod window;
@@ -23,6 +24,7 @@ fn main() {
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
         .manage(update::Found::default())
+        .manage(shell::Runs::default())
         .manage(window::Unsaved::default())
         .manage(terminal::Terminals::default())
         .manage(live_server::LiveServer::default())

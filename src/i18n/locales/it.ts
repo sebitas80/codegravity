@@ -271,7 +271,23 @@ const it: Locale = {
     'update.failed': 'Impossibile aggiornare:',
     'update.saveFirst': 'Prima salva o chiudi i file con modifiche non salvate.',
     'settings.autoUpdate': 'Cerca aggiornamenti automaticamente',
-    'settings.autoUpdateHint': 'Chiede a GitHub l\'ultima versione. Nessun tuo dato viene inviato.'
+    'settings.autoUpdateHint': 'Chiede a GitHub l\'ultima versione. Nessun tuo dato viene inviato.',
+    'git.history': 'Cronologia',
+    'git.loadMore': 'Mostra altro',
+    'git.openFile': 'Apri file',
+    'git.writeMessage': 'Scrivi il messaggio con l\'IA',
+    'git.needsKey': 'Prima aggiungi la chiave API del tuo provider nelle impostazioni.',
+    'agent.ask.read': 'Posso guardare questo?',
+    'agent.ask.run': 'Posso eseguire questo comando?',
+    'agent.allow': 'Consenti',
+    'agent.deny': 'Non consentire',
+    'agent.notAllowed': 'Non consentito',
+    'agent.permissions': 'Chiedimi prima di',
+    'agent.permission.read': 'Leggere e cercare nei file',
+    'agent.permission.write': 'Modificare file',
+    'agent.permission.run': 'Eseguire comandi',
+    'agent.permissionsHint': 'Chiede sempre prima di leggere file con password o chiavi. Un comando può fare tutto ciò che puoi fare tu su questo computer: disattiva quella domanda solo se ti fidi del modello.',
+    'agent.stepLimit': 'Mi sono fermato dopo 40 passaggi. Dimmi di continuare, se vuoi.'
   },
   docs: {
     title: 'Documentazione',
@@ -305,7 +321,9 @@ const it: Locale = {
       { heading: 'Controllo del codice sorgente', body: [
         'Il pannello Controllo del codice sorgente mostra i file modificati e il branch corrente.',
         'Aggiungi allo stage, rimuovi, scarta, fai commit, push e pull direttamente dal pannello.',
-        'Fai clic sul nome del branch nella barra di stato per passare a un altro branch locale.'
+        'Fai clic sul nome del branch nella barra di stato per passare a un altro branch locale.',
+        'Fai clic su un file modificato per vedere la versione vecchia e quella nuova affiancate; l\'icona della pagina apre il file. Cronologia, sotto, elenca i commit: aprine uno per vederne i file e fai clic su un file per vedere cosa è cambiato.',
+        'Il pulsante con le scintille nella casella del messaggio chiede al tuo modello di IA di scrivere il messaggio del commit in base alle modifiche. File come .env o le chiavi private non vengono mai inviati.'
       ]},
       { heading: 'Terminale', body: [
         'Il terminale integrato è una vera shell — esegui qualsiasi comando, anche strumenti interattivi.',
@@ -345,6 +363,12 @@ const it: Locale = {
         'Mentre l\'agente pensa, il pulsante di invio diventa un pulsante di stop — fai clic per annullare subito la richiesta (non influisce sull\'indicatore del modello).',
         'Quando l\'agente propone modifiche ai file, controlla la finestra delle differenze e scegli Accetta o Rifiuta. Se accetti, i file già aperti in una scheda si aggiornano in tempo reale con un effetto macchina da scrivere, ed Esplora risorse si aggiorna automaticamente per mostrare i nuovi file.',
         'Premi ↑ con il campo vuoto (o il cursore all\'inizio) per richiamare i messaggi inviati in precedenza uno alla volta, ↓ per tornare avanti — mentre li sfogli, accanto al campo appare un piccolo contatore "history x/y".'
+      ]},
+      { heading: 'Agente IA — Lavorare da solo', body: [
+        'Chiedi un lavoro completo e l\'agente procede passo dopo passo: legge e cerca nei tuoi file, li modifica, esegue comandi come i tuoi test, legge gli errori e li corregge. Fai clic su un passaggio per vederne il risultato; il pulsante di arresto ferma tutto in una volta.',
+        'Il pulsante con lo scudo, in alto nel pannello, sceglie su cosa chiede prima: leggere e cercare, modificare file o eseguire comandi. Di norma chiede prima di modificare file e prima di eseguire comandi.',
+        'Può leggere e scrivere solo nella cartella aperta, e chiede sempre prima di leggere file con password o chiavi (.env, chiavi private…). I comandi non hanno questo limite: possono fare tutto ciò che puoi fare tu su questo computer, quindi leggili prima di consentirli.',
+        'Ciò che legge e ciò che stampano i comandi viene inviato al tuo provider di IA. I lavori lunghi usano più token; si ferma da solo dopo 40 passaggi.'
       ]},
       { heading: 'Agente IA — Registro agente', body: [
         'Il pannello Registro agente (l\'icona dell\'orologio tra Cerca e Controllo del codice sorgente) tiene traccia di ogni gruppo di modifiche applicato dall\'agente in questa sessione — si azzera al riavvio dell\'app e non viene salvato su disco.',

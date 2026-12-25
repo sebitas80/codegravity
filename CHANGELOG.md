@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0 — 2026-12-25
+
+### Added
+- The agent works by itself on a whole task: it lists, reads and searches files, changes them, runs commands, reads
+  the errors and fixes them. The shield button chooses what it asks about first; it always asks before reading files
+  that hold passwords or keys.
+- Source control: see what changed in a file side by side, browse the history of commits, and have the AI write the
+  commit message.
+
 ## 0.2.3 — 2026-12-25
 
 ### Fixed

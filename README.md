@@ -24,7 +24,9 @@
 
 - **Your choice of AI.** Claude, OpenAI, Gemini, DeepSeek, Qwen, Kimi, NVIDIA NIM, Groq, OpenRouter,
   Mistral, Cohere, xAI, Hugging Face, Perplexity, and local models through Ollama. You use your own keys.
-- **You approve every change.** The agent shows a diff first, and any change can be undone later.
+- **An agent that finishes the job.** It reads the project, changes files, runs your tests and fixes what fails.
+- **You decide what it asks.** Out of the box it asks before every change and every command, and any change can be
+  undone later.
 - **New models appear by themselves,** without updating the app.
 - **Updates itself.** It tells you when there is a new version and installs it with one click.
 - **Light.** The core is written in Rust and there is no browser packed inside.
@@ -48,8 +50,21 @@ private memory of all the app's processes. Run `npm run measure` to try it on yo
 
 ### An agent that shows its work
 
-Ask for a change in plain words. The agent sees the file you have open and proposes edits as a diff.
-Nothing is written until you accept.
+Ask for something in plain words. The agent looks through the project, proposes edits as a diff, runs
+commands such as your tests, reads the errors and fixes them. Every step is there to open and check.
+
+![The agent working step by step and asking before it runs a command](docs/images/agent-steps.png)
+
+The shield button chooses what it asks about first:
+
+| Ask me before | Out of the box |
+| --- | --- |
+| Reading and searching files | Off. Files with passwords or keys (`.env`, private keys…) are asked about always |
+| Changing files | On |
+| Running commands | On |
+
+It reads and writes only inside the open folder. Commands have no such limit, so read them before allowing
+them, and turn that question off only with a model you trust.
 
 ![The agent proposing a change as a diff](docs/images/agent-diff.png)
 
@@ -91,7 +106,8 @@ chose a model by hand, CodeGravity moves to the newest one of the same family.
 
 ### Source control
 
-Stage, commit, push, pull, discard and switch branches without leaving the window.
+Stage, commit, push, pull, discard and switch branches without leaving the window. Click a file to see what
+changed side by side, browse the history commit by commit, and let the AI write the commit message.
 
 ![The source control panel](docs/images/source-control.png)
 
@@ -112,7 +128,7 @@ Bahasa Indonesia.
 
 ## Getting started
 
-1. Download `CodeGravity-Setup-0.2.3.exe` from the
+1. Download `CodeGravity-Setup-0.3.0.exe` from the
    [latest release](https://github.com/sebitas80/codegravity/releases/latest) and run it. It installs
    for your user only, so it doesn't ask for administrator rights.
 2. The installer isn't signed, so Windows may show "Windows protected your PC". Choose **More info**,

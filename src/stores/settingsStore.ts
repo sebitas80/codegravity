@@ -1,10 +1,13 @@
 import { create } from 'zustand'
-import type { AppConfig, LLMProvider, Theme, Language } from '@/types'
+import type { AgentAsk, AppConfig, LLMProvider, Theme, Language } from '@/types'
 import { defaultModelFor, decodeWorkingModel } from '@/ai/providers'
 import { detectSystemLanguage } from '@/i18n/detectLanguage'
 import { useModelsStore } from './modelsStore'
 
 export type ModelHealth = 'ok' | 'error'
+
+/** Looking is free; changing files or running commands is the user's call until they say otherwise. */
+const DEFAULT_ASK: AgentAsk = { read: false, write: true, run: true }
 
 interface SettingsState {
   username: string
@@ -25,6 +28,7 @@ interface SettingsState {
   language: Language
   /** Look for new versions of the app in the background. */
   autoUpdate: boolean
+  agentAsk: AgentAsk
   isConfigured: boolean
 
   setUsername: (v: string) => void
@@ -104,6 +108,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
   // First run: follow the OS language when we have a translation for it.
   language: detectSystemLanguage(),
   autoUpdate: true,
+  agentAsk: DEFAULT_ASK,
   isConfigured: false,
 
   setUsername: (v) => set({ username: v }),
@@ -148,6 +153,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
     theme: config.theme ?? 'dark',
     language: config.language ?? detectSystemLanguage(),
     autoUpdate: config.autoUpdate ?? true,
+    agentAsk: { ...DEFAULT_ASK, ...config.agentAsk },
     isConfigured: true
   }),
 
@@ -177,6 +183,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
     theme: get().theme,
     language: get().language,
     autoUpdate: get().autoUpdate,
+    agentAsk: get().agentAsk,
     createdAt: Date.now()
   })
 }))

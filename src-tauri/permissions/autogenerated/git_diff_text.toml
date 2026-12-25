@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-git-diff-text"
+description = "Enables the git_diff_text command without any pre-configured scope."
+commands.allow = ["git_diff_text"]
+
+[[permission]]
+identifier = "deny-git-diff-text"
+description = "Denies the git_diff_text command without any pre-configured scope."
+commands.deny = ["git_diff_text"]

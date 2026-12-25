@@ -49,6 +49,7 @@ form `t:<translation key>[:<detail>]`, for example `t:agent.networkBlocked:openr
 | `files.rs` | Everything the explorer and the editor do to files. Detects binary files and Windows-1252 text. |
 | `search.rs` | Searches the workspace with every processor core. |
 | `git.rs` | Runs the installed `git`, always with a list of arguments and never through a shell. |
+| `shell.rs` | Runs the agent's commands, with a time limit, and stops them with everything they started. |
 | `terminal.rs` | Terminal sessions through ConPTY. Output is grouped, so a flood of text doesn't freeze the window. |
 | `ai.rs` | Calls the providers, cancels requests, and turns network failures into useful messages. |
 | `catalog.rs` | Keeps the model lists current. |
@@ -94,6 +95,16 @@ first. If you never picked a model by hand, the app follows the newest release o
 | `npm run check` | TypeScript types and the Rust unit tests. |
 | `npm run test:e2e` | Starts the built app with throwaway settings and uses it: git, files, terminal, agent, previews, shortcuts, encryption. Needs `npm run build` first. |
 | `npm run screenshots` | Takes the pictures of this documentation again. |
+
+## The agent
+
+`runTurn` in `src/stores/agentStore.ts` is the whole loop: ask the model, write the files and carry out the
+actions in its reply, hand it the results, and ask again until a reply has no actions.
+
+Files and actions are plain text in the reply (`<<<FILE: …>>>`, `<<<READ: …>>>`, `<<<RUN: …>>>`; see `src/ai/`)
+instead of each provider's own tool format, so every model of every provider can use them.
+
+`performAction` is the only way to an action, and the place where permission is asked.
 
 ## Updates
 

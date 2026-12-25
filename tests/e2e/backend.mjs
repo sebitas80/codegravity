@@ -22,7 +22,7 @@ const fake = http.createServer((req, res) => {
   req.on('data', d => { body += d }).on('end', () => {
     seen.push(JSON.parse(body || '{}'))
     res.setHeader('content-type', 'application/json')
-    res.end(JSON.stringify({ choices: [{ message: { content: reply }, finish_reason: 'stop' }] }))
+    res.end(JSON.stringify({ choices: [{ message: { content: Array.isArray(reply) ? reply.shift() ?? 'fin' : reply }, finish_reason: 'stop' }] }))
   })
 })
 const fakeOk = await new Promise(r => { fake.once('error', () => r(false)); fake.listen(11434, 'localhost', () => r(true)) })
@@ -49,6 +49,14 @@ try {
   check('discard', r.success && fs.readFileSync(path.join(ws, 'año nuevo.txt'), 'utf8').startsWith('uno'), r.error)
   r = await api('gitCheckout', ws, 'x" & echo pwned > "' + path.join(ws, 'pwned.txt') + '" & "')
   check('a branch name cannot run commands', !r.success && !fs.existsSync(path.join(ws, 'pwned.txt')))
+  const log = (await api('gitLog', ws, 0, 50)).commits
+  check('history', log.length === 1 && log[0].subject === 'primero "con comillas"' && log[0].author === 't', log)
+  r = await api('gitCommitFiles', ws, log[0].hash)
+  check('files of a commit, with accents', r.files.some(f => f.path === 'app/año nuevo.txt' && f.status === 'A') && r.files.length === 6, r)
+  const [head, index, before] = [await api('gitShow', ws, 'HEAD', 'app/both.txt'), await api('gitShow', ws, 'index', 'app/both.txt'), await api('gitShow', ws, log[0].hash + '^', 'app/both.txt')]
+  check('versions of a file', head.content.trim() === 'uno' && index.content.trim() === 'dos' && before.content === '', [head, index, before])
+  r = await api('gitDiffText', ws)
+  check('the diff for the AI is the staged one', r.diff.includes('+dos') && !r.diff.includes('+tres'), r)
   r = await api('gitStatus', path.parse(ws).root === 'C:\\' ? 'C:\\Windows' : path.parse(ws).root)
   check('outside a repo: no raw error text', !r.success && !r.error, r.error)
 
@@ -110,7 +118,8 @@ try {
   // --- agent ---
   if (!fakeOk) { console.log('SKIP agent tests: port 11434 is taken') } else {
     await click('code.js', 'span'); await sleep(800)
-    const send = async text => { await js(`document.querySelector('textarea[placeholder*="/init"]').focus()`); await type(text); await key('Enter') }
+    const idle = () => until(`!document.querySelector('button[title="Detener"]')`, 10000)
+    const send = async text => { await idle(); await js(`document.querySelector('textarea[placeholder*="/init"]').focus()`); await type(text); await key('Enter') }
     reply = 'Listo.\n<<<FILE: code.js>>>\n```js\nlet foo = 2\nfoo$x = foo\n```\n<<<END_FILE>>>\n<<<FILE: lib/nuevo.js>>>\nexport const a = 1\n<<<END_FILE>>>\n<<<FILE: ../fuera.txt>>>\nmal\n<<<END_FILE>>>'
     await send('cambia foo a 2')
     check('proposes the changes', await until(`document.body.innerText.includes('Cambios propuestos: 2')`, 8000))
@@ -129,6 +138,63 @@ try {
     await send('/rename foo por $bar'); await until(`document.body.innerText.includes('Cambios propuestos:')`, 5000)
     await click('Aceptar cambios', 'button'); await sleep(900)
     check('/rename whole words, with $', fs.readFileSync(path.join(ws, 'code.js'), 'utf8') === 'let $bar = 1\r\nfoo$x = $bar\r\n', JSON.stringify(fs.readFileSync(path.join(ws, 'code.js'), 'utf8')))
+
+    // --- the agent by itself ---
+    fs.writeFileSync(path.join(ws, 'suma.cjs'), 'module.exports = (a, b) => a - b\n')
+    fs.writeFileSync(path.join(ws, 'prueba.cjs'), "if (require('./suma.cjs')(2, 2) !== 4) { console.error('SALIÓ MAL'); process.exit(1) }\nconsole.log('SALIÓ BIEN')\n")
+    fs.writeFileSync(path.join(ws, '.env'), 'CLAVE=supersecreto\n')
+    const lastUser = () => seen.at(-1).messages.filter(m => m.role === 'user').at(-1).content
+    await send('/clear')
+    reply = ['Miro el proyecto.\n<<<LIST: .>>>\n<<<READ: suma.cjs>>>\n<<<SEARCH: supersecreto>>>\n<<<READ: ../../../lib.mjs>>>',
+      '<<<RUN: node prueba.cjs>>>',
+      'La resta era el error.\n<<<FILE: suma.cjs>>>\nmodule.exports = (a, b) => a + b\n<<<END_FILE>>>\n<<<RUN: node prueba.cjs>>>',
+      'Ahora la suma anda.']
+    await send('arregla la suma')
+    check('asks before running a command', await until(`document.body.innerText.includes('¿Puedo ejecutar este comando?')`, 8000))
+    const looked = lastUser()
+    check('reads and lists without asking', looked.includes('a - b') && looked.includes('web/'), looked)
+    check('cannot read outside the folder', looked.includes('outside the open folder') && !looked.includes('taskkill'))
+    check('a search does not reveal .env', looked.includes('No results.') && !looked.includes('CLAVE'))
+    await app.shot('shot-agent-ask.png')
+    await click('Permitir', 'button')
+    check('sees the error and proposes the fix', await until(`document.body.innerText.includes('Cambios propuestos: suma.cjs')`, 8000) && /SALIÓ MAL[^]*Exit code: 1/.test(lastUser()), lastUser())
+    await click('Aceptar cambios', 'button')
+    await click('Permitir', 'button')
+    check('tests its own fix', await until(`document.body.innerText.includes('Ahora la suma anda.')`, 8000) && /SALIÓ BIEN[^]*Exit code: 0/.test(lastUser()), lastUser())
+    check('the conversation alternates', seen.at(-1).messages.filter(m => m.role !== 'system').every((m, i) => m.role === (i % 2 ? 'assistant' : 'user')))
+    await app.shot('shot-agent-done.png')
+
+    reply = ['<<<READ: .env>>>', 'Entendido.']
+    await send('lee el .env')
+    await click('No permitir', 'button')
+    check('a refused .env never reaches the model', await until(`document.body.innerText.includes('Entendido.')`, 8000) && lastUser().includes('did not allow') && !JSON.stringify(seen.at(-1)).includes('CLAVE='))
+
+    await js(`document.querySelector('button[title="Preguntarme antes de"]').click()`)
+    await click('Cambiar archivos', 'label'); await click('Ejecutar comandos', 'label')
+    await app.shot('shot-agent-permissions.png')
+    await js(`document.querySelector('.fixed.inset-0').click()`)
+    reply = ['<<<FILE: solo.txt>>>\nhola\n<<<END_FILE>>>\n<<<RUN: type solo.txt>>>', 'Hecho sin preguntar.']
+    await send('hacelo solo')
+    check('with the switches off it asks nothing', await until(`document.body.innerText.includes('Hecho sin preguntar.')`, 8000) && /hola[^]*Exit code: 0/.test(lastUser()), lastUser())
+    check('the switches are saved', JSON.stringify((await api('loadConfig')).config.agentAsk) === '{"read":false,"write":false,"run":false}')
+
+    reply = ['<<<RUN: ping -n 5 127.0.0.1 >nul & echo tarde> tarde.txt>>>', 'NO DEBERÍA SEGUIR']
+    await send('algo largo'); await until(`!!document.querySelector('.animate-spin')`, 5000); await sleep(400)
+    await js(`document.querySelector('button[title="Detener"]').click()`)
+    const stopped = await idle(); await sleep(5000)
+    check('stopping ends the command too', stopped && !fs.existsSync(path.join(ws, 'tarde.txt')) && !(await js(`return document.body.innerText.includes('NO DEBERÍA')`)))
+
+    // --- source control panel ---
+    await js(`document.querySelector('button[title="Control de Versiones"]').click()`)
+    await click('index.html', 'span')
+    check('a changed file opens as a comparison', await until(`document.querySelectorAll('.monaco-diff-editor .view-lines').length === 2 && document.body.innerText.includes('index.html (Cambios)')`, 8000))
+    await sleep(800); await app.shot('shot-git-diff.png')
+    await click('Historial', 'button'); await click('primero "con comillas"', 'p'); await click('Dockerfile', 'span')
+    check('a commit opens its changes', await until(`/Dockerfile \\([0-9a-f]{7}\\)/.test(document.body.innerText) && document.querySelector('.monaco-diff-editor')?.innerText.includes('needle')`, 8000))
+    reply = '```\nArregla la suma\n```'
+    await js(`document.querySelector('button[title="Escribir el mensaje con IA"]').click()`)
+    check('the AI writes the commit message', await until(`[...document.querySelectorAll('textarea')].some(t => t.value === 'Arregla la suma')`, 8000) && !JSON.stringify(seen.at(-1)).includes('supersecreto'))
+    await app.shot('shot-git-history.png')
   }
 } catch (err) { check('script finished', false, err.stack.slice(0, 400)); await app.shot('shot-fail-main.png').catch(() => {}) }
 finally { fake.close(); fake.closeAllConnections(); app.stop(); summary(app) }

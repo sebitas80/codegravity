@@ -173,9 +173,90 @@ pub async fn git_discard(repo_path: PathBuf, file: String) -> Value {
     outcome(if tracked { run(&["checkout", "--", &file], &root).await } else { run(&["clean", "-fd", "--", &file], &root).await })
 }
 
+/// A commit's hash, one of its parents ("hash^") or HEAD: never something git could take for an option.
+fn is_commit(name: &str) -> bool {
+    let hash = name.strip_suffix('^').unwrap_or(name);
+    hash == "HEAD" || (hash.len() >= 7 && hash.chars().all(|c| c.is_ascii_hexdigit()))
+}
+
+/// A file as it was in a commit, or as it's staged ("index"). Empty when it wasn't there.
+#[tauri::command]
+pub async fn git_show(repo_path: PathBuf, version: String, file: String) -> Value {
+    let object = match version.as_str() {
+        "index" => format!(":0:{file}"),
+        v if is_commit(v) => format!("{v}:{file}"),
+        _ => return json!({ "content": "", "isBinary": false }),
+    };
+    let out = run(&["show", &object], &repo_root(&repo_path).await).await;
+    let binary = out.stdout.contains('\0');
+    json!({ "content": if out.ok && !binary { out.stdout.as_str() } else { "" }, "isBinary": binary })
+}
+
+fn parse_log(output: &str) -> Vec<Value> {
+    output
+        .split('\0')
+        .filter_map(|record| {
+            let mut fields = record.splitn(4, '\x1f');
+            let (hash, author, time, subject) = (fields.next()?, fields.next()?, fields.next()?, fields.next()?);
+            Some(json!({ "hash": hash, "author": author, "time": time.parse::<u64>().ok()?, "subject": subject }))
+        })
+        .collect()
+}
+
+#[tauri::command]
+pub async fn git_log(repo_path: PathBuf, skip: u32, count: u32) -> Value {
+    let (skip, count) = (format!("--skip={skip}"), format!("--max-count={count}"));
+    let out = run(&["log", "-z", "--format=%H%x1f%an%x1f%at%x1f%s", &skip, &count], &repo_path).await;
+    json!({ "commits": parse_log(&out.stdout) })
+}
+
+#[tauri::command]
+pub async fn git_commit_files(repo_path: PathBuf, hash: String) -> Value {
+    if !is_commit(&hash) {
+        return json!({ "files": [] });
+    }
+    // A merge is compared with the branch it was merged into.
+    let out = run(&["show", "--format=", "--name-status", "--no-renames", "--diff-merges=first-parent", "-z", &hash], &repo_path).await;
+    let fields: Vec<&str> = out.stdout.split('\0').collect();
+    let files: Vec<Value> = fields.chunks_exact(2).map(|f| json!({ "status": f[0].trim(), "path": f[1] })).collect();
+    json!({ "files": files })
+}
+
+/// What the next commit would contain. It goes to an AI provider, so files that hold secrets are left out.
+#[tauri::command]
+pub async fn git_diff_text(repo_path: PathBuf) -> Value {
+    const SECRETS: &[&str] = &[":/", ":(top,exclude,glob)**/.env*", ":(top,exclude,glob)**/*.pem", ":(top,exclude,glob)**/*.key"];
+    let staged = !run(&["diff", "--cached", "--quiet"], &repo_path).await.ok;
+    let mut args = vec!["diff"];
+    if staged {
+        args.push("--cached");
+    }
+    args.push("--");
+    args.extend(SECRETS);
+    let out = run(&args, &repo_path).await;
+    if !out.ok {
+        return json!({ "success": false, "diff": "", "error": out.stderr.trim() });
+    }
+    let mut diff = out.stdout;
+    if !staged {
+        // New files aren't in the diff until they're staged: their names say enough.
+        for name in run(&["ls-files", "--others", "--exclude-standard", "--full-name", ":/"], &repo_path).await.stdout.lines() {
+            diff.push_str(&format!("\nNew file: {name}"));
+        }
+    }
+    json!({ "success": true, "diff": diff })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn log_and_commit_names() {
+        let log = parse_log("abc1234\x1fAna Ñ\x1f1700000000\x1ffix: a \"b\"\0def5678\x1fB\x1f1\x1f\0");
+        assert_eq!((log.len(), log[0]["author"].as_str(), log[1]["subject"].as_str()), (2, Some("Ana Ñ"), Some("")));
+        assert!(is_commit("HEAD") && is_commit("abc1234^") && !is_commit("--output=x") && !is_commit("main"));
+    }
 
     #[test]
     fn status_records() {

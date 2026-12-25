@@ -271,7 +271,23 @@ const id: Locale = {
     'update.failed': 'Tidak dapat memperbarui:',
     'update.saveFirst': 'Simpan atau tutup dulu berkas dengan perubahan yang belum disimpan.',
     'settings.autoUpdate': 'Periksa pembaruan secara otomatis',
-    'settings.autoUpdateHint': 'Menanyakan versi terbaru ke GitHub. Tidak ada data Anda yang dikirim.'
+    'settings.autoUpdateHint': 'Menanyakan versi terbaru ke GitHub. Tidak ada data Anda yang dikirim.',
+    'git.history': 'Riwayat',
+    'git.loadMore': 'Tampilkan lagi',
+    'git.openFile': 'Buka berkas',
+    'git.writeMessage': 'Tulis pesan dengan AI',
+    'git.needsKey': 'Tambahkan dulu kunci API penyedia Anda di Pengaturan.',
+    'agent.ask.read': 'Boleh saya lihat ini?',
+    'agent.ask.run': 'Boleh saya jalankan perintah ini?',
+    'agent.allow': 'Izinkan',
+    'agent.deny': 'Jangan izinkan',
+    'agent.notAllowed': 'Tidak diizinkan',
+    'agent.permissions': 'Tanya saya sebelum',
+    'agent.permission.read': 'Membaca dan mencari berkas',
+    'agent.permission.write': 'Mengubah berkas',
+    'agent.permission.run': 'Menjalankan perintah',
+    'agent.permissionsHint': 'Ia selalu bertanya sebelum membaca berkas berisi sandi atau kunci. Sebuah perintah dapat melakukan apa pun yang bisa Anda lakukan di komputer ini: matikan pertanyaan itu hanya jika Anda percaya pada modelnya.',
+    'agent.stepLimit': 'Saya berhenti setelah 40 langkah. Suruh saya lanjut jika Anda mau.'
   },
   docs: {
     title: 'Dokumentasi',
@@ -305,7 +321,9 @@ const id: Locale = {
       { heading: 'Kontrol Sumber', body: [
         'Panel Kontrol Sumber menampilkan file yang berubah dan branch saat ini.',
         'Stage, batalkan stage, buang, commit, push, dan pull langsung dari panel.',
-        'Klik nama branch di bilah status untuk beralih ke branch lokal lain.'
+        'Klik nama branch di bilah status untuk beralih ke branch lokal lain.',
+        'Klik berkas yang berubah untuk melihat versi lama dan baru berdampingan; ikon halaman membuka berkasnya. Riwayat, di bawah, menampilkan daftar commit: buka salah satunya untuk melihat berkasnya, lalu klik berkas untuk melihat perubahannya.',
+        'Tombol kilau di kotak pesan meminta model AI Anda menulis pesan commit dari perubahannya. Berkas seperti .env atau kunci pribadi tidak pernah dikirim.'
       ]},
       { heading: 'Terminal', body: [
         'Terminal terintegrasi adalah shell sungguhan — jalankan perintah apa pun, termasuk alat interaktif.',
@@ -345,6 +363,12 @@ const id: Locale = {
         'Selama agen berpikir, tombol kirim berubah menjadi tombol berhenti — klik untuk membatalkan permintaan seketika (tidak memengaruhi titik status model).',
         'Saat agen mengusulkan perubahan file, tinjau dialog perbedaan lalu pilih Terima atau Tolak. Jika diterima, file yang sudah terbuka di tab diperbarui langsung dengan efek mesin tik, dan Penjelajah disegarkan otomatis untuk menampilkan file baru.',
         'Tekan ↑ saat kolom kosong (atau kursor di paling awal) untuk memanggil kembali pesan yang pernah dikirim satu per satu, ↓ untuk maju lagi — penghitung kecil "history x/y" muncul di samping kolom saat Anda menelusurinya.'
+      ]},
+      { heading: 'Agen AI — Bekerja Sendiri', body: [
+        'Minta satu tugas utuh dan agen bekerja langkah demi langkah: membaca dan mencari di berkas Anda, mengubahnya, menjalankan perintah seperti pengujian Anda, membaca kesalahan, lalu memperbaikinya. Klik sebuah langkah untuk melihat hasilnya; tombol berhenti menghentikan semuanya sekaligus.',
+        'Tombol perisai di atas panel menentukan apa yang ditanyakan lebih dulu: membaca dan mencari, mengubah berkas, atau menjalankan perintah. Secara bawaan ia bertanya sebelum mengubah berkas dan sebelum menjalankan perintah.',
+        'Ia hanya bisa membaca dan menulis di dalam folder yang terbuka, dan selalu bertanya sebelum membaca berkas berisi sandi atau kunci (.env, kunci pribadi…). Perintah tidak memiliki batas itu: perintah bisa melakukan apa pun yang bisa Anda lakukan di komputer ini, jadi bacalah sebelum mengizinkannya.',
+        'Yang dibacanya dan keluaran perintah dikirim ke penyedia AI Anda. Tugas panjang memakai lebih banyak token; ia berhenti sendiri setelah 40 langkah.'
       ]},
       { heading: 'Agen AI — Catatan Agen', body: [
         'Panel Catatan Agen (ikon jam di antara Cari dan Kontrol Sumber) mencatat setiap kumpulan perubahan yang diterapkan agen selama sesi ini — catatan direset saat aplikasi dimulai ulang dan tidak disimpan ke disk.',

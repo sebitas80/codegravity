@@ -93,6 +93,10 @@ const api: BackendAPI = {
   gitPush: repoPath => invoke('git_push', { repoPath }),
   gitPull: repoPath => invoke('git_pull', { repoPath }),
   gitDiscard: (repoPath, file) => invoke('git_discard', { repoPath, file }),
+  gitShow: (repoPath, version, file) => invoke('git_show', { repoPath, version, file }),
+  gitLog: (repoPath, skip, count) => invoke('git_log', { repoPath, skip, count }),
+  gitCommitFiles: (repoPath, hash) => invoke('git_commit_files', { repoPath, hash }),
+  gitDiffText: repoPath => invoke('git_diff_text', { repoPath }),
 
   aiChat: req => invoke('ai_chat', { req }),
   aiAbort: requestId => invoke('ai_abort', { requestId }),
@@ -103,6 +107,9 @@ const api: BackendAPI = {
   liveServerStop: () => invoke('live_server_stop'),
   recordPreviewStart: (root, before, after) => invoke('record_preview_start', { root, before, after }),
   recordPreviewStop: () => invoke('record_preview_stop'),
+
+  agentRun: (command, cwd, requestId) => invoke('agent_run', { command, cwd, requestId }),
+  agentRunStop: requestId => invoke('agent_run_stop', { requestId }),
 
   updateCheck: () => invoke('update_check'),
   updateInstall: listener => {

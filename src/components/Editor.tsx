@@ -14,6 +14,8 @@ import ResizeHandle from './ResizeHandle'
 // (loaded on every launch) doesn't pay for parsers most sessions never touch.
 // The code editor itself is by far the heaviest: it's fetched right after the window appears.
 const MonacoPane  = lazy(loadMonacoPane)
+// Waits for the pane's module so Monaco's language is already in place.
+const DiffPane    = lazy(() => loadMonacoPane().then(() => import('./DiffPane')))
 const PdfPreview  = lazy(() => import('./PdfPreview'))
 const DocxPreview = lazy(() => import('./DocxPreview'))
 const XlsxPreview = lazy(() => import('./XlsxPreview'))
@@ -65,10 +67,12 @@ function FileContent({ file, pane }: { file: OpenFile; pane: PaneId }) {
   if (file.kind === 'xlsx') return <Suspense fallback={<PreviewFallback />}><XlsxPreview base64={file.content} /></Suspense>
   if (file.kind === 'pptx') return <Suspense fallback={<PreviewFallback />}><PptxPreview base64={file.content} /></Suspense>
 
+  if (file.kind === 'diff') return <Suspense fallback={<PreviewFallback />}><DiffPane file={file} /></Suspense>
+
   if (file.kind === 'binary') {
     return (
       <div className="h-full flex flex-col items-center justify-center gap-4 bg-bg-primary select-none px-6 text-center">
-        <Icon icon={getFileIconName(file.name)} width={92} height={92} />
+        <Icon icon={getFileIconName(file.diffOf ?? file.name)} width={92} height={92} />
         <div>
           <p className="text-base text-fg-primary font-medium break-all">{file.name}</p>
           <p className="text-xs text-fg-muted mt-1.5">{t('editor.cannotOpen')}</p>

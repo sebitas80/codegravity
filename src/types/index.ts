@@ -2,6 +2,13 @@ export type LLMProvider = 'claude' | 'openai' | 'gemini' | 'deepseek' | 'qwen' |
 export type Theme = 'dark' | 'light'
 export type Language = 'en' | 'es' | 'fr' | 'de' | 'pt' | 'zh' | 'hi' | 'ar' | 'ru' | 'ja' | 'ko' | 'it' | 'tr' | 'id'
 
+export interface AgentAsk {
+  /** Reading files, listing folders and searching. */
+  read: boolean
+  write: boolean
+  run: boolean
+}
+
 export interface AppConfig {
   username: string
   /** How the user wants the AI agent to address them in chat (distinct from `username`). */
@@ -23,6 +30,8 @@ export interface AppConfig {
   theme: Theme
   language: Language
   autoUpdate?: boolean
+  /** What the agent asks about before doing it. */
+  agentAsk?: AgentAsk
   createdAt: number
   savedAt?: number
 }
@@ -70,6 +79,20 @@ export interface SearchResult {
   lineNumber: number
   line: string
   column: number
+}
+
+export interface GitCommit {
+  hash: string
+  author: string
+  /** Seconds since 1970. */
+  time: number
+  subject: string
+}
+
+export interface GitCommitFile {
+  path: string
+  /** A(dded), M(odified) or D(eleted). */
+  status: string
 }
 
 export interface GitFileStatus {
@@ -133,6 +156,12 @@ export interface BackendAPI {
   gitPush:         (repoPath: string) => Promise<{ success: boolean; error?: string }>
   gitPull:         (repoPath: string) => Promise<{ success: boolean; error?: string }>
   gitDiscard:      (repoPath: string, file: string) => Promise<{ success: boolean; error?: string }>
+  /** A file (relative to the repository) in a commit, or 'index' for what's staged. Empty if it wasn't there. */
+  gitShow:         (repoPath: string, version: string, file: string) => Promise<{ content: string; isBinary: boolean }>
+  gitLog:          (repoPath: string, skip: number, count: number) => Promise<{ commits: GitCommit[] }>
+  gitCommitFiles:  (repoPath: string, hash: string) => Promise<{ files: GitCommitFile[] }>
+  /** What the next commit would contain, as text: the staged changes, or all of them if none is staged. */
+  gitDiffText:     (repoPath: string) => Promise<{ success: boolean; diff: string; error?: string }>
 
   // AI
   aiChat: (req: AiChatRequest) => Promise<AiChatResult>
@@ -147,6 +176,11 @@ export interface BackendAPI {
   // Agent Record — before/after live preview server
   recordPreviewStart: (root: string, before: Record<string, string>, after: Record<string, string>) => Promise<{ success: boolean; port: number; error?: string }>
   recordPreviewStop: () => Promise<{ success: boolean }>
+
+  // Commands run by the agent
+  /** Resolves when the command ends, is stopped or runs out of time. */
+  agentRun:     (command: string, cwd: string, requestId: string) => Promise<{ output: string; exitCode: number; ended: 'exit' | 'stopped' | 'timeout' | 'error' }>
+  agentRunStop: (requestId: string) => Promise<{ success: boolean }>
 
   // Updates
   /** `version` is null when this is already the latest one. */

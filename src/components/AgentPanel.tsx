@@ -11,6 +11,8 @@ import { renderMessage } from '@/i18n/message'
 import type { TranslationKey } from '@/i18n/translations'
 import ProposedChangesDialog from './ProposedChangesDialog'
 import ModelStatusDot from './ModelStatusDot'
+import AgentStep from './AgentStep'
+import AgentPermissions from './AgentPermissions'
 
 function useMessageText() {
   const t = useT()
@@ -145,6 +147,7 @@ function MessageBubble({ m }: { m: AgentMessage }) {
   const renderText = useMessageText()
   const setSettingsOpen = useEditorStore(s => s.setSettingsOpen)
 
+  if (m.kind === 'step') return <AgentStep m={m} />
   if (m.kind === 'user') {
     return (
       <div className="flex justify-end">
@@ -248,6 +251,10 @@ export default function AgentPanel({ username }: { username: string }) {
   const acceptChanges = useAgentStore(s => s.acceptChanges)
   const rejectChanges = useAgentStore(s => s.rejectChanges)
 
+  // While a step runs or waits for permission, that step already says so.
+  const lastStep = messages[messages.length - 1]?.step?.status
+  const thinking = busy && !pendingDiffs && lastStep !== 'asking' && lastStep !== 'running'
+
   const [input, setInput] = useState('')
   const [historyIndex, setHistoryIndex] = useState<number | null>(null)
   const [draftInput, setDraftInput] = useState('')
@@ -314,7 +321,10 @@ export default function AgentPanel({ username }: { username: string }) {
           <Bot size={14} className="text-fg-secondary" />
           <span className="text-xs text-fg-secondary uppercase tracking-wider">{t('agent.title')}</span>
         </div>
-        <ModelPicker />
+        <div className="flex items-center gap-2 min-w-0">
+          <ModelPicker />
+          <AgentPermissions />
+        </div>
       </div>
 
       {/* Messages */}
@@ -328,7 +338,7 @@ export default function AgentPanel({ username }: { username: string }) {
 
         {messages.map(m => <MessageBubble key={m.id} m={m} />)}
 
-        {busy && <ThinkingIndicator />}
+        {thinking && <ThinkingIndicator />}
       </div>
 
       {/* Input */}

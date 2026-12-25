@@ -271,7 +271,23 @@ const fr: Locale = {
     'update.failed': 'Mise à jour impossible :',
     'update.saveFirst': 'Enregistrez ou fermez d\'abord les fichiers modifiés.',
     'settings.autoUpdate': 'Rechercher les mises à jour automatiquement',
-    'settings.autoUpdateHint': 'Demande à GitHub la dernière version. Aucune donnée vous concernant n\'est envoyée.'
+    'settings.autoUpdateHint': 'Demande à GitHub la dernière version. Aucune donnée vous concernant n\'est envoyée.',
+    'git.history': 'Historique',
+    'git.loadMore': 'Afficher plus',
+    'git.openFile': 'Ouvrir le fichier',
+    'git.writeMessage': 'Rédiger le message avec l\'IA',
+    'git.needsKey': 'Ajoutez d\'abord la clé API de votre fournisseur dans les paramètres.',
+    'agent.ask.read': 'Puis-je regarder ceci ?',
+    'agent.ask.run': 'Puis-je exécuter cette commande ?',
+    'agent.allow': 'Autoriser',
+    'agent.deny': 'Refuser',
+    'agent.notAllowed': 'Refusé',
+    'agent.permissions': 'Me demander avant de',
+    'agent.permission.read': 'Lire et chercher dans les fichiers',
+    'agent.permission.write': 'Modifier des fichiers',
+    'agent.permission.run': 'Exécuter des commandes',
+    'agent.permissionsHint': 'Il demande toujours avant de lire des fichiers contenant des mots de passe ou des clés. Une commande peut faire tout ce que vous pouvez faire sur cet ordinateur : ne désactivez cette question que si vous faites confiance au modèle.',
+    'agent.stepLimit': 'Je me suis arrêté après 40 étapes. Dites-moi de continuer si vous le souhaitez.'
   },
   docs: {
     title: 'Documentation',
@@ -305,7 +321,9 @@ const fr: Locale = {
       { heading: 'Contrôle de Source', body: [
         'Le panneau Contrôle de Source affiche les fichiers modifiés et la branche actuelle.',
         'Indexez, désindexez, annulez, commitez, faites push et pull directement depuis le panneau.',
-        'Cliquez sur le nom de la branche dans la barre d\'état pour passer à une autre branche locale.'
+        'Cliquez sur le nom de la branche dans la barre d\'état pour passer à une autre branche locale.',
+        'Cliquez sur un fichier modifié pour voir l\'ancienne et la nouvelle version côte à côte ; l\'icône de page ouvre le fichier. Historique, plus bas, liste les commits : ouvrez-en un pour voir ses fichiers, puis cliquez sur un fichier pour voir ce qui a changé.',
+        'Le bouton étincelles de la zone de message demande à votre modèle d\'IA de rédiger le message du commit à partir des changements. Les fichiers comme .env ou les clés privées ne sont jamais envoyés.'
       ]},
       { heading: 'Terminal', body: [
         'Le terminal intégré est un vrai shell : exécutez n\'importe quelle commande, y compris des outils interactifs.',
@@ -345,6 +363,12 @@ const fr: Locale = {
         "Pendant que l'agent réfléchit, le bouton d'envoi devient un bouton d'arrêt — cliquez pour annuler la requête immédiatement (cela ne compte pas contre le point de santé du modèle).",
         "Quand l'agent propose des modifications de fichiers, examinez la boîte de dialogue de diff et Acceptez ou Rejetez. En acceptant, les fichiers déjà ouverts dans un onglet se mettent à jour automatiquement avec un effet de frappe en direct, et l'Explorateur se rafraîchit automatiquement pour afficher tout nouveau fichier créé.",
         "Appuyez sur ↑ avec le champ vide (ou le curseur tout au début) pour rappeler vos messages précédents un par un, ↓ pour avancer à nouveau — un petit compteur « history x/y » apparaît à côté du champ pendant que vous naviguez dedans."
+      ]},
+      { heading: 'Agent IA — Travailler seul', body: [
+        'Demandez une tâche complète et l\'agent travaille étape par étape : il lit et cherche dans vos fichiers, les modifie, exécute des commandes comme vos tests, lit les erreurs et les corrige. Cliquez sur une étape pour voir son résultat ; le bouton d\'arrêt interrompt tout d\'un coup.',
+        'Le bouton bouclier, en haut du panneau, choisit ce qu\'il vous demande d\'abord : lire et chercher, modifier des fichiers ou exécuter des commandes. Par défaut, il demande avant de modifier des fichiers et avant d\'exécuter des commandes.',
+        'Il ne peut lire et écrire que dans le dossier ouvert, et demande toujours avant de lire des fichiers contenant des mots de passe ou des clés (.env, clés privées…). Les commandes n\'ont pas cette limite : elles peuvent faire tout ce que vous pouvez faire sur cet ordinateur, lisez-les donc avant de les autoriser.',
+        'Ce qu\'il lit et ce qu\'affichent les commandes est envoyé à votre fournisseur d\'IA. Les longues tâches consomment plus de tokens ; il s\'arrête de lui-même après 40 étapes.'
       ]},
       { heading: "Agent IA — Historique de l'Agent", body: [
         "Le panneau Historique de l'Agent (l'icône d'horloge entre Recherche et Contrôle de Source) tient un journal de chaque ensemble de modifications que l'agent a appliqué pendant cette session — il se réinitialise au redémarrage de l'application, il n'est pas enregistré sur le disque.",

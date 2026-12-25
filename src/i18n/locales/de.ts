@@ -271,7 +271,23 @@ const de: Locale = {
     'update.failed': 'Update fehlgeschlagen:',
     'update.saveFirst': 'Speichere oder schließe zuerst die Dateien mit ungespeicherten Änderungen.',
     'settings.autoUpdate': 'Automatisch nach Updates suchen',
-    'settings.autoUpdateHint': 'Fragt GitHub nach der neuesten Version. Es werden keine Daten über dich gesendet.'
+    'settings.autoUpdateHint': 'Fragt GitHub nach der neuesten Version. Es werden keine Daten über dich gesendet.',
+    'git.history': 'Verlauf',
+    'git.loadMore': 'Mehr anzeigen',
+    'git.openFile': 'Datei öffnen',
+    'git.writeMessage': 'Nachricht mit KI schreiben',
+    'git.needsKey': 'Füge zuerst den API-Schlüssel deines Anbieters in den Einstellungen hinzu.',
+    'agent.ask.read': 'Darf ich mir das ansehen?',
+    'agent.ask.run': 'Darf ich diesen Befehl ausführen?',
+    'agent.allow': 'Erlauben',
+    'agent.deny': 'Nicht erlauben',
+    'agent.notAllowed': 'Nicht erlaubt',
+    'agent.permissions': 'Frag mich vor dem',
+    'agent.permission.read': 'Lesen und Durchsuchen von Dateien',
+    'agent.permission.write': 'Ändern von Dateien',
+    'agent.permission.run': 'Ausführen von Befehlen',
+    'agent.permissionsHint': 'Vor dem Lesen von Dateien mit Passwörtern oder Schlüsseln wird immer gefragt. Ein Befehl kann alles, was du auf diesem Computer kannst: Schalte diese Frage nur ab, wenn du dem Modell vertraust.',
+    'agent.stepLimit': 'Ich habe nach 40 Schritten angehalten. Sag Bescheid, wenn ich weitermachen soll.'
   },
   docs: {
     title: 'Dokumentation',
@@ -305,7 +321,9 @@ const de: Locale = {
       { heading: 'Versionskontrolle', body: [
         'Der Bereich Versionskontrolle zeigt geänderte Dateien und den aktuellen Branch.',
         'Stagen, Unstagen, Verwerfen, Committen, Push und Pull direkt im Bereich.',
-        'Klicken Sie in der Statusleiste auf den Branch-Namen, um zu einem anderen lokalen Branch zu wechseln.'
+        'Klicken Sie in der Statusleiste auf den Branch-Namen, um zu einem anderen lokalen Branch zu wechseln.',
+        'Klicke auf eine geänderte Datei, um alte und neue Version nebeneinander zu sehen; das Blattsymbol öffnet die Datei selbst. Der Verlauf darunter listet die Commits auf: Öffne einen, um seine Dateien zu sehen, und klicke auf eine Datei, um ihre Änderungen zu sehen.',
+        'Die Funken-Schaltfläche im Nachrichtenfeld lässt dein KI-Modell die Commit-Nachricht aus den Änderungen schreiben. Dateien wie .env oder private Schlüssel werden nie gesendet.'
       ]},
       { heading: 'Terminal', body: [
         'Das integrierte Terminal ist eine echte Shell — führen Sie beliebige Befehle aus, auch interaktive Tools.',
@@ -345,6 +363,12 @@ const de: Locale = {
         'Während der Agent nachdenkt, wird die Sendeschaltfläche zu einer Stopp-Schaltfläche — klicken Sie darauf, um die Anfrage sofort abzubrechen (dies zählt nicht gegen den Statuspunkt des Modells).',
         'Wenn der Agent Dateiänderungen vorschlägt, prüfen Sie den Diff-Dialog und akzeptieren oder lehnen Sie ab. Bei Annahme aktualisieren sich bereits geöffnete Dateien in einem Tab live mit einem Tippmaschinen-Effekt, und der Explorer aktualisiert sich automatisch, um neu erstellte Dateien anzuzeigen.',
         'Drücken Sie ↑ bei leerem Eingabefeld (oder Cursor ganz am Anfang), um Ihre zuvor gesendeten Nachrichten nacheinander abzurufen, ↓ um wieder vorwärts zu gehen — währenddessen erscheint ein kleiner Zähler „history x/y" neben dem Eingabefeld.'
+      ]},
+      { heading: 'KI-Agent — Selbstständig arbeiten', body: [
+        'Gib dem Agenten eine ganze Aufgabe, und er arbeitet Schritt für Schritt: Er liest und durchsucht deine Dateien, ändert sie, führt Befehle wie deine Tests aus, liest die Fehler und behebt sie. Klicke auf einen Schritt, um sein Ergebnis zu sehen; die Stopp-Schaltfläche beendet alles auf einmal.',
+        'Die Schild-Schaltfläche oben im Bereich legt fest, wonach er vorher fragt: Lesen und Suchen, Ändern von Dateien oder Ausführen von Befehlen. Standardmäßig fragt er vor dem Ändern von Dateien und vor dem Ausführen von Befehlen.',
+        'Er kann nur im geöffneten Ordner lesen und schreiben und fragt immer, bevor er Dateien mit Passwörtern oder Schlüsseln liest (.env, private Schlüssel…). Für Befehle gilt diese Grenze nicht: Sie können alles, was du auf diesem Computer kannst. Lies sie also, bevor du sie erlaubst.',
+        'Was er liest und was Befehle ausgeben, wird an deinen KI-Anbieter gesendet. Lange Aufgaben verbrauchen mehr Tokens; nach 40 Schritten hält er von selbst an.'
       ]},
       { heading: 'KI-Agent — Agent-Verlauf', body: [
         'Das Panel Agent-Verlauf (das Uhr-Symbol zwischen Suche und Versionskontrolle) führt ein laufendes Protokoll jeder Änderung, die der Agent während dieser Sitzung angewendet hat — es wird beim Neustart der App zurückgesetzt und nicht auf der Festplatte gespeichert.',

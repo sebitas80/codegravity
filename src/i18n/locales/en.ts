@@ -270,7 +270,23 @@ export const enUi = {
   'update.failed': 'Could not update:',
   'update.saveFirst': 'Save or close the files with unsaved changes first.',
   'settings.autoUpdate': 'Look for updates automatically',
-  'settings.autoUpdateHint': 'Asks GitHub for the latest version. No data about you is sent.'
+  'settings.autoUpdateHint': 'Asks GitHub for the latest version. No data about you is sent.',
+  'git.history': 'History',
+  'git.loadMore': 'Show more',
+  'git.openFile': 'Open file',
+  'git.writeMessage': 'Write the message with AI',
+  'git.needsKey': 'Add your provider\'s API key in Settings first.',
+  'agent.ask.read': 'May I look at this?',
+  'agent.ask.run': 'May I run this command?',
+  'agent.allow': 'Allow',
+  'agent.deny': 'Don\'t allow',
+  'agent.notAllowed': 'Not allowed',
+  'agent.permissions': 'Ask me before',
+  'agent.permission.read': 'Reading and searching files',
+  'agent.permission.write': 'Changing files',
+  'agent.permission.run': 'Running commands',
+  'agent.permissionsHint': 'It always asks before reading files that hold passwords or keys. A command can do anything you can do on this computer: turn that question off only if you trust the model.',
+  'agent.stepLimit': 'I stopped after 40 steps. Tell me to go on if you want me to.'
 }
 
 const en: Locale = {
@@ -308,7 +324,9 @@ const en: Locale = {
       { heading: 'Source Control', body: [
         'The Source Control panel shows changed files and the current branch.',
         'Stage, unstage, discard, commit, push and pull directly from the panel.',
-        'Click the branch name in the status bar to switch to another local branch.'
+        'Click the branch name in the status bar to switch to another local branch.',
+        'Click a changed file to see the old and new versions side by side; the page icon opens the file itself. History, below, lists the commits: open one to see its files, and click a file to see what changed in it.',
+        'The sparkles button in the message box asks your AI model to write the commit message from the changes. Files such as .env or private keys are never sent.'
       ]},
       { heading: 'Terminal', body: [
         'The integrated terminal is a real shell — run any command, including interactive tools.',
@@ -348,6 +366,12 @@ const en: Locale = {
         'While the agent is thinking, the send button turns into a stop button — click it to cancel the request immediately (this does not count against the model\'s health dot).',
         'When the agent proposes file changes, review the diff dialog and Accept or Reject. On Accept, files already open in a tab update live with a typewriter-style reveal, and the Explorer refreshes automatically to show any newly created file.',
         'Press ↑ with the input empty (or the cursor at the very start) to recall your previously sent messages one at a time, ↓ to move forward again — a small "history x/y" counter appears next to the input while you\'re browsing it.'
+      ]},
+      { heading: 'AI Agent — Working by Itself', body: [
+        'Ask for a whole task and the agent works step by step: it reads and searches your files, changes them, runs commands such as your tests, reads the errors and fixes them. Click a step to see its result; the stop button ends everything at once.',
+        'The shield button at the top of the panel chooses what it asks about first: reading and searching, changing files, or running commands. By default it asks before changing files and before running commands.',
+        'It can only read and write inside the open folder, and it always asks before reading files that hold passwords or keys (.env, private keys…). Commands have no such limit: they can do anything you can do on this computer, so read them before allowing them.',
+        'What it reads and what commands print is sent to your AI provider. Long tasks use more tokens; it stops by itself after 40 steps.'
       ]},
       { heading: 'AI Agent — Agent Record', body: [
         'The Agent Record panel (the clock icon between Search and Source Control) keeps a running log of every change-set the agent has applied during this session — it resets when you restart the app, it is not saved to disk.',

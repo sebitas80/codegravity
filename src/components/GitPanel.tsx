@@ -1,15 +1,19 @@
 import { useEffect, useState } from 'react'
 import {
   GitBranch, RefreshCw, AlertCircle, CheckCircle2, PlusCircle, MinusCircle, HelpCircle,
-  Plus, Minus, Undo2, ArrowUp, ArrowDown, Check
+  Plus, Minus, Undo2, ArrowUp, ArrowDown, Check, FileText, Sparkles, Loader2
 } from 'lucide-react'
 import { useSettingsStore } from '@/stores/settingsStore'
 import { useT } from '@/i18n/useT'
 import { openFileInEditor } from '@/utils/openFileInEditor'
+import { openDiff } from '@/utils/openDiff'
 import { basename } from '@/utils/path'
+import { writeCommitMessage } from '@/stores/agentStore'
+import { renderMessage } from '@/i18n/message'
 import { useEditorStore } from '@/stores/editorStore'
 import { useExplorerStore } from '@/stores/explorerStore'
 import Dialog from './Dialog'
+import GitHistory from './GitHistory'
 import type { GitFileStatus } from '@/types'
 
 const STATUS_META: Record<string, { color: string; icon: React.ElementType }> = {
@@ -91,6 +95,8 @@ export default function GitPanel() {
   /** The last stage/commit/push/… failed: shown above the list until the next operation. */
   const [opError,   setOpError]   = useState('')
   const [commitMsg, setCommitMsg] = useState('')
+  const [writing,   setWriting]   = useState(false)
+  const [version,   setVersion]   = useState(0)
   const [discardTarget, setDiscardTarget] = useState<GitFileStatus | null>(null)
 
   async function load() {
@@ -105,6 +111,7 @@ export default function GitPanel() {
       setFiles(st.files)
       setError(st.success ? '' : st.error || t('git.notARepo'))
       if (br.success) setBranch(br.branch)
+      setVersion(v => v + 1)
     } catch (e) {
       setError(String(e))
     } finally {
@@ -130,8 +137,23 @@ export default function GitPanel() {
     }
   }
 
-  async function openInEditor(f: GitFileStatus) {
-    if (f.status !== 'D') await openFileInEditor(f.absPath, basename(f.absPath))
+  const openInEditor = (f: GitFileStatus) => openFileInEditor(f.absPath, basename(f.absPath))
+
+  /** A new file has nothing to compare with. */
+  function showChanges(f: GitFileStatus) {
+    if (f.status === '?') return openInEditor(f)
+    return openDiff(workspacePath, f.path, f.staged
+      ? { from: 'HEAD', to: 'index', label: t('git.staged') }
+      : { from: 'index', to: 'disk', absPath: f.absPath, label: t('git.changes') })
+  }
+
+  async function writeMessage() {
+    setWriting(true)
+    setOpError('')
+    const res = await writeCommitMessage(workspacePath)
+    if (res.success) setCommitMsg(res.content)
+    else setOpError(renderMessage(t, res.error || t('git.error')))
+    setWriting(false)
   }
 
   async function doCommit() {
@@ -146,6 +168,9 @@ export default function GitPanel() {
     setBusy(false)
     await load()
   }
+
+  const openAction = (f: GitFileStatus): RowAction[] =>
+    f.status === 'D' ? [] : [{ icon: FileText, title: t('git.openFile'), onClick: () => void openInEditor(f) }]
 
   const canCommit = commitMsg.trim().length > 0 && files.length > 0 && !busy
 
@@ -176,14 +201,24 @@ export default function GitPanel() {
       {/* Commit box */}
       {!error && (
         <div className="p-2 border-b border-border-color shrink-0 space-y-2">
+          <div className="relative">
           <textarea
             value={commitMsg}
             onChange={e => setCommitMsg(e.target.value)}
             onKeyDown={e => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') doCommit() }}
             placeholder={t('git.commitPlaceholder')}
             rows={2}
-            className="w-full bg-input-bg border border-border-color rounded px-2 py-1.5 text-xs text-fg-primary placeholder:text-fg-muted focus:border-accent-blue outline-none resize-none"
+            className="w-full bg-input-bg border border-border-color rounded pl-2 pr-7 py-1.5 text-xs text-fg-primary placeholder:text-fg-muted focus:border-accent-blue outline-none resize-none"
           />
+            <button
+              onClick={writeMessage}
+              disabled={writing || files.length === 0}
+              title={t('git.writeMessage')}
+              className="absolute right-1.5 top-1.5 text-fg-secondary hover:text-accent-blue disabled:opacity-40 transition-colors"
+            >
+              {writing ? <Loader2 size={14} className="animate-spin" /> : <Sparkles size={14} />}
+            </button>
+          </div>
           <button
             onClick={doCommit}
             disabled={!canCommit}
@@ -223,8 +258,9 @@ export default function GitPanel() {
               <FileRow
                 key={i}
                 f={f}
-                onOpen={() => openInEditor(f)}
+                onOpen={() => void showChanges(f)}
                 actions={[
+                  ...openAction(f),
                   { icon: Minus, title: t('git.unstage'), onClick: () => op(() => window.codegravity.gitUnstage(workspacePath, f.path)) }
                 ]}
               />
@@ -242,8 +278,9 @@ export default function GitPanel() {
               <FileRow
                 key={i}
                 f={f}
-                onOpen={() => openInEditor(f)}
+                onOpen={() => void showChanges(f)}
                 actions={[
+                  ...openAction(f),
                   { icon: Undo2, title: t('git.discard'), onClick: () => setDiscardTarget(f) },
                   { icon: Plus,  title: t('git.stage'),   onClick: () => op(() => window.codegravity.gitStage(workspacePath, f.path)) }
                 ]}
@@ -251,6 +288,8 @@ export default function GitPanel() {
             ))}
           </Section>
         )}
+
+        {!error && <GitHistory key={workspacePath} workspacePath={workspacePath} version={version} />}
       </div>
 
       {discardTarget && (

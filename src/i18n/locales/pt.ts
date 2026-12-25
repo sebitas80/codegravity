@@ -271,7 +271,23 @@ const pt: Locale = {
     'update.failed': 'Não foi possível atualizar:',
     'update.saveFirst': 'Primeiro salve ou feche os arquivos com alterações não salvas.',
     'settings.autoUpdate': 'Verificar atualizações automaticamente',
-    'settings.autoUpdateHint': 'Consulta no GitHub qual é a última versão. Nenhum dado seu é enviado.'
+    'settings.autoUpdateHint': 'Consulta no GitHub qual é a última versão. Nenhum dado seu é enviado.',
+    'git.history': 'Histórico',
+    'git.loadMore': 'Mostrar mais',
+    'git.openFile': 'Abrir arquivo',
+    'git.writeMessage': 'Escrever a mensagem com IA',
+    'git.needsKey': 'Primeiro adicione a chave de API do seu provedor nas configurações.',
+    'agent.ask.read': 'Posso ver isto?',
+    'agent.ask.run': 'Posso executar este comando?',
+    'agent.allow': 'Permitir',
+    'agent.deny': 'Não permitir',
+    'agent.notAllowed': 'Não permitido',
+    'agent.permissions': 'Perguntar antes de',
+    'agent.permission.read': 'Ler e pesquisar arquivos',
+    'agent.permission.write': 'Alterar arquivos',
+    'agent.permission.run': 'Executar comandos',
+    'agent.permissionsHint': 'Ele sempre pergunta antes de ler arquivos com senhas ou chaves. Um comando pode fazer tudo o que você pode neste computador: desative essa pergunta só se confiar no modelo.',
+    'agent.stepLimit': 'Parei depois de 40 passos. Diga para continuar, se quiser.'
   },
   docs: {
     title: 'Documentação',
@@ -305,7 +321,9 @@ const pt: Locale = {
       { heading: 'Controle de Versão', body: [
         'O painel de Controle de Versão mostra os arquivos alterados e o branch atual.',
         'Preparar, remover, descartar, fazer commit, push e pull diretamente do painel.',
-        'Clique no nome do branch na barra de status para trocar para outro branch local.'
+        'Clique no nome do branch na barra de status para trocar para outro branch local.',
+        'Clique em um arquivo alterado para ver a versão antiga e a nova lado a lado; o ícone de página abre o arquivo. Histórico, abaixo, lista os commits: abra um para ver seus arquivos e clique em um arquivo para ver o que mudou.',
+        'O botão de brilhos na caixa de mensagem pede ao seu modelo de IA que escreva a mensagem do commit a partir das alterações. Arquivos como .env ou chaves privadas nunca são enviados.'
       ]},
       { heading: 'Terminal', body: [
         'O terminal integrado é um shell real — execute qualquer comando, incluindo ferramentas interativas.',
@@ -345,6 +363,12 @@ const pt: Locale = {
         'Enquanto o agente está pensando, o botão de enviar vira um botão de parar — clique para cancelar o pedido imediatamente (isso não conta contra o ponto de status do modelo).',
         'Quando o agente propõe alterações em arquivos, revise a caixa de diálogo de diff e Aceite ou Rejeite. Ao aceitar, arquivos já abertos em uma aba são atualizados ao vivo com um efeito de digitação, e o Explorador atualiza automaticamente para mostrar qualquer arquivo recém-criado.',
         'Pressione ↑ com a caixa de mensagem vazia (ou o cursor bem no início) para trazer de volta suas mensagens anteriores uma a uma, ↓ para avançar de novo — enquanto você navega aparece um contador pequeno "history x/y" ao lado da caixa.'
+      ]},
+      { heading: 'Agente de IA — Trabalhar sozinho', body: [
+        'Peça uma tarefa completa e o agente trabalha passo a passo: lê e pesquisa seus arquivos, altera-os, executa comandos como seus testes, lê os erros e os corrige. Clique em um passo para ver o resultado; o botão de parar interrompe tudo de uma vez.',
+        'O botão do escudo, no topo do painel, escolhe o que ele pergunta antes: ler e pesquisar, alterar arquivos ou executar comandos. Por padrão, pergunta antes de alterar arquivos e antes de executar comandos.',
+        'Ele só pode ler e escrever dentro da pasta aberta, e sempre pergunta antes de ler arquivos com senhas ou chaves (.env, chaves privadas…). Os comandos não têm esse limite: podem fazer tudo o que você pode neste computador, então leia-os antes de permitir.',
+        'O que ele lê e o que os comandos mostram é enviado ao seu provedor de IA. Tarefas longas usam mais tokens; ele para sozinho após 40 passos.'
       ]},
       { heading: 'Agente de IA — Registro do Agente', body: [
         'O painel Registro do Agente (o ícone de relógio entre Busca e Controle de Versão) mantém um registro contínuo de cada conjunto de alterações que o agente aplicou durante esta sessão — ele reinicia quando você fecha o app, não é salvo em disco.',

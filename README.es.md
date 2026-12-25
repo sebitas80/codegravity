@@ -18,7 +18,9 @@
 
 - **Elegís la IA.** Claude, OpenAI, Gemini, DeepSeek, Qwen, Kimi, NVIDIA NIM, Groq, OpenRouter, Mistral,
   Cohere, xAI, Hugging Face, Perplexity, y modelos locales con Ollama. Usás tus propias claves.
-- **Aprobás cada cambio.** El agente primero muestra las diferencias, y todo se puede deshacer después.
+- **Un agente que termina el trabajo.** Lee el proyecto, cambia archivos, corre tus pruebas y arregla lo que falla.
+- **Vos decidís qué te pregunta.** De fábrica pregunta antes de cada cambio y de cada comando, y todo cambio se puede
+  deshacer después.
 - **Los modelos nuevos aparecen solos,** sin actualizar la app.
 - **Se actualiza sola.** Avisa cuando hay una versión nueva y la instala con un clic.
 - **Liviano.** El motor está escrito en Rust y no lleva un navegador adentro.
@@ -42,8 +44,21 @@ es la privada de todos los procesos de la app. Con `npm run measure` lo medís e
 
 ### Un agente que muestra lo que hace
 
-Pedile un cambio con tus palabras. El agente ve el archivo que tenés abierto y propone los cambios. No se
-escribe nada hasta que aceptás.
+Pedile algo con tus palabras. El agente recorre el proyecto, propone los cambios, ejecuta comandos como tus
+pruebas, lee los errores y los corrige. Cada paso queda a la vista para abrirlo y revisarlo.
+
+![El agente trabajando paso a paso y preguntando antes de ejecutar un comando](docs/images/agent-steps.png)
+
+El botón del escudo elige qué te pregunta antes:
+
+| Preguntarme antes de | De fábrica |
+| --- | --- |
+| Leer y buscar en archivos | No. Por los archivos con contraseñas o claves (`.env`, claves privadas…) pregunta siempre |
+| Cambiar archivos | Sí |
+| Ejecutar comandos | Sí |
+
+Lee y escribe solo dentro de la carpeta abierta. Los comandos no tienen ese límite: leelos antes de
+permitirlos, y desactivá esa pregunta solo con un modelo en el que confíes.
 
 ![El agente proponiendo un cambio](docs/images/agent-diff.png)
 
@@ -86,7 +101,9 @@ CodeGravity pasa solo al más nuevo de la misma familia.
 
 ### Control de versiones
 
-Preparar, hacer commit, push, pull, descartar y cambiar de rama sin salir de la ventana.
+Preparar, hacer commit, push, pull, descartar y cambiar de rama sin salir de la ventana. Hacé clic en un
+archivo para ver qué cambió lado a lado, recorré el historial commit por commit, y dejá que la IA escriba el
+mensaje del commit.
 
 ![El panel de control de versiones](docs/images/source-control.png)
 
@@ -105,7 +122,7 @@ La interfaz, la documentación de la app y la lista de atajos están en 14 idiom
 
 ## Primeros pasos
 
-1. Descargá `CodeGravity-Setup-0.2.3.exe` de la
+1. Descargá `CodeGravity-Setup-0.3.0.exe` de la
    [última versión](https://github.com/sebitas80/codegravity/releases/latest) y ejecutalo. Se instala solo
    para tu usuario, sin pedir permisos de administrador.
 2. El instalador no está firmado, así que Windows puede mostrar "Windows protegió su PC". Elegí **Más
