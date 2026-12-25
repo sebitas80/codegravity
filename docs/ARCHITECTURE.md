@@ -1,0 +1,96 @@
+# Architecture
+
+CodeGravity is one Rust program that opens one window. The interface inside it is a React page
+shown by the system's own web view (WebView2 on Windows), so no browser is shipped with the app.
+
+```mermaid
+flowchart LR
+  subgraph UI["Interface · React + Monaco (src/)"]
+    C[Components] --> S[Zustand stores]
+    C --> B["services/backend.ts<br/>window.codegravity"]
+    S --> B
+  end
+  subgraph R["Backend · Rust (src-tauri/)"]
+    CMD[commands.rs] --> F[files · search · git]
+    CMD --> T[terminal]
+    CMD --> A[ai · catalog]
+    CMD --> K[config · secrets]
+    CMD --> H[http: live_server · record_preview]
+  end
+  B <-->|Tauri IPC| CMD
+  A <--> P[(AI providers<br/>models.dev)]
+  F <--> D[(Disk · git)]
+  T <--> SH[Shell]
+  H <--> W[Your browser]
+```
+
+## The bridge
+
+`src/services/backend.ts` is the only file that talks to Rust. It defines `window.codegravity`
+(typed as `BackendAPI` in `src/types/index.ts`), and every function in it calls one command.
+
+To add a command:
+
+1. Write a `#[tauri::command]` function in the module it belongs to.
+2. List it in `src-tauri/src/commands.rs`. `build.rs` reads the names from that file.
+3. Allow it in `src-tauri/capabilities/default.json` (`my_command` becomes `allow-my-command`).
+4. Add it to `BackendAPI` and to `backend.ts`.
+
+Commands answer with `{ success, … , error? }`. An error the interface should translate has the
+form `t:<translation key>[:<detail>]`, for example `t:agent.networkBlocked:openrouter.ai`.
+
+## Backend modules
+
+| Module | What it does |
+| --- | --- |
+| `window.rs` | Creates the frameless window, keeps it on the app's page, blocks browser shortcuts such as Ctrl+R, asks about unsaved files, and returns memory to the system when minimised. |
+| `config.rs` | Reads and writes the settings file, atomically. File and folder dialogs. |
+| `secrets.rs` | Encrypts API keys with Windows' DPAPI; reads the ones saved by version 0.1. |
+| `files.rs` | Everything the explorer and the editor do to files. Detects binary files and Windows-1252 text. |
+| `search.rs` | Searches the workspace with every processor core. |
+| `git.rs` | Runs the installed `git`, always with a list of arguments and never through a shell. |
+| `terminal.rs` | Terminal sessions through ConPTY. Output is grouped, so a flood of text doesn't freeze the window. |
+| `ai.rs` | Calls the providers, cancels requests, and turns network failures into useful messages. |
+| `catalog.rs` | Keeps the model lists current. |
+| `http.rs` | A small web server that only answers this computer. |
+| `live_server.rs` | Serves the workspace and reloads the browser when a file changes. |
+| `record_preview.rs` | Serves the "before" and "after" versions of the project for the Agent Record. |
+
+## Starting fast
+
+- The window stays hidden until the first real screen is ready, so there is no white flash.
+- Monaco (the code editor) is a separate file, fetched right after the window appears. The PDF, Word,
+  Excel and PowerPoint previews are fetched only when such a file is opened.
+- Only the file icons the app uses are included. The `file-icons` plugin in `vite.config.ts` picks
+  them out of the full set, which is 3.8 MB, at build time.
+- TLS and the model catalogue are set up on their first use.
+
+## Model lists that update themselves
+
+Two sources are combined in `catalog.rs`:
+
+- With a saved key, the provider's own `/models` endpoint says which models that key can call.
+- [models.dev](https://models.dev), a public catalogue, supplies names, dates and prices. It is also
+  the source when there is no key. The request carries no key and no personal data. Its answer is
+  cached for an hour in `~/.codegravity/models-catalog.json`.
+
+Models that can't chat (embeddings, images, speech…) are filtered out, and the rest are sorted newest
+first. If you never picked a model by hand, the app follows the newest release of the same family.
+
+## Security
+
+- **API keys** are encrypted with DPAPI: only your Windows user on your computer can read them.
+- **Permissions:** the commands are declared to Tauri's permission system and only the app's own page
+  has them. A web page shown inside a preview can't call any. The tests check this.
+- **Local servers** listen on `127.0.0.1` and refuse paths outside the workspace.
+- **The agent** can only propose changes to files inside the open folder, and nothing is written until
+  you accept the diff.
+- **Links** open in your browser. The window never leaves the app.
+
+## Tests
+
+| Command | What it checks |
+| --- | --- |
+| `npm run check` | TypeScript types and the Rust unit tests. |
+| `npm run test:e2e` | Starts the built app with throwaway settings and uses it: git, files, terminal, agent, previews, shortcuts, encryption. Needs `npm run build` first. |
+| `npm run screenshots` | Takes the pictures of this documentation again. |

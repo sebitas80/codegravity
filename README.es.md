@@ -1,0 +1,181 @@
+<div align="center">
+
+<img src="public/icon.png" width="120" alt="Logo de CodeGravity">
+
+# CodeGravity
+
+**Un editor de código rápido y open source, con un agente de IA que funciona con 14 proveedores y con tus modelos locales.**
+
+[**Descargar**](https://github.com/sebitas80/codegravity/releases/latest) ·
+[Funciones](#funciones) · [Primeros pasos](#primeros-pasos) · [Atajos](#atajos-de-teclado) ·
+[Compilarlo](#compilarlo-vos) · [English](README.md)
+
+</div>
+
+![El editor con el explorador, la terminal y el agente](docs/images/editor.png)
+
+## Por qué CodeGravity
+
+- **Elegís la IA.** Claude, OpenAI, Gemini, DeepSeek, Qwen, Kimi, NVIDIA NIM, Groq, OpenRouter, Mistral,
+  Cohere, xAI, Hugging Face, Perplexity, y modelos locales con Ollama. Usás tus propias claves.
+- **Aprobás cada cambio.** El agente primero muestra las diferencias, y todo se puede deshacer después.
+- **Los modelos nuevos aparecen solos,** sin actualizar la app.
+- **Liviano.** El motor está escrito en Rust y no lleva un navegador adentro.
+
+### La versión 0.2 (Rust) comparada con la 0.1 (Electron)
+
+| | 0.1 (Electron) | 0.2 (Rust) |
+|---|---|---|
+| Instalador | 81,4 MB | **7,2 MB** |
+| Espacio en disco | 262 MB | **15 MB** |
+| Desde que lo abrís hasta poder usarlo | 0,94 s | **0,54 s** |
+| Memoria en reposo | 305 MB | **150 MB** |
+
+Medianas de 4 y 5 arranques en una PC con Windows 11, pantalla 1080p y un proyecto chico abierto. La memoria
+es la privada de todos los procesos de la app. Con `npm run measure` lo medís en la tuya. Dos detalles:
+
+- El primer arranque después de instalar es más lento (unos 5 s acá), porque WebView2 crea su perfil.
+- En pantallas de más de 2560x1600 dibuja la placa de video, y eso suma unos 150 MB.
+
+## Funciones
+
+### Un agente que muestra lo que hace
+
+Pedile un cambio con tus palabras. El agente ve el archivo que tenés abierto y propone los cambios. No se
+escribe nada hasta que aceptás.
+
+![El agente proponiendo un cambio](docs/images/agent-diff.png)
+
+El **Registro del Agente** guarda cada cambio de la sesión. Podés conservarlo o deshacerlo, y en páginas
+web comparar el sitio entero antes y después, lado a lado y con los enlaces funcionando.
+
+![Antes y después, lado a lado](docs/images/before-after.png)
+
+| Comando | Qué hace |
+| --- | --- |
+| `/init` | Lee el proyecto y escribe `PROJECT.md`, para que el agente lo conozca |
+| `/refresh` | Actualiza `PROJECT.md` |
+| `/fix` | Corrige el archivo abierto |
+| `/optimize` | Mejora el archivo abierto |
+| `/rename viejo por nuevo` | Cambia una palabra entera en todo el proyecto, sin usar IA |
+| `/clear` | Limpia la conversación |
+
+Y además:
+
+- **Estado de los modelos.** Un punto indica si cada modelo respondió la última vez: verde, rojo o nunca
+  probado.
+- **CodeGravity-Code** manda tu pedido a hasta cuatro modelos a la vez y se queda con la mejor respuesta.
+  Cuesta más, porque cada uno es una llamada real.
+
+### Siempre los modelos más nuevos
+
+Las listas vienen de cada proveedor si guardaste una clave, y del catálogo público
+[models.dev](https://models.dev) si no. Van del más nuevo al más viejo. Si nunca elegiste un modelo a mano,
+CodeGravity pasa solo al más nuevo de la misma familia.
+
+![La lista de modelos, en el tema claro](docs/images/models-light.png)
+
+### Un editor de verdad
+
+- [Monaco](https://microsoft.github.io/monaco-editor/), el editor que usa VS Code: resaltado, detección de
+  errores, varios cursores y paleta de comandos.
+- Se divide a la derecha o abajo, y cada mitad tiene sus pestañas.
+- Vista previa de imágenes, video, audio, PDF, Word, Excel y PowerPoint.
+- Lee bien los archivos Windows-1252: los acentos de los archivos viejos no se rompen.
+
+### Control de versiones
+
+Preparar, hacer commit, push, pull, descartar y cambiar de rama sin salir de la ventana.
+
+![El panel de control de versiones](docs/images/source-control.png)
+
+### Terminal, ejecución y Live Server
+
+- Una terminal real, abajo, a la izquierda o a la derecha.
+- **F5** y **Ctrl+F5** ejecutan el archivo abierto: Python, JavaScript, TypeScript, Go, PHP, Ruby, Java y
+  scripts. En Python, F5 abre el depurador `pdb`.
+- **Go Live** sirve tu carpeta, abre el navegador y lo recarga cada vez que guardás.
+
+### En tu idioma
+
+La interfaz, la documentación de la app y la lista de atajos están en 14 idiomas.
+
+![La documentación dentro de la app](docs/images/documentation.png)
+
+## Primeros pasos
+
+1. Descargá `CodeGravity-Setup-0.2.1.exe` de la
+   [última versión](https://github.com/sebitas80/codegravity/releases/latest) y ejecutalo. Se instala solo
+   para tu usuario, sin pedir permisos de administrador.
+2. El instalador no está firmado, así que Windows puede mostrar "Windows protegió su PC". Elegí **Más
+   información** y después **Ejecutar de todas formas**.
+3. Elegí un nombre, una carpeta y un proveedor de IA, y pegá la clave de ese proveedor. Con Ollama, elegí tu
+   carpeta de modelos.
+
+![La pantalla de bienvenida](docs/images/welcome.png)
+
+**Requisitos:** Windows 10 u 11 de 64 bits. La interfaz usa WebView2 de Microsoft, que Windows 11 ya trae; si
+falta, el instalador lo agrega. El control de versiones necesita [Git](https://git-scm.com).
+
+> ¿Venís de la versión 0.1? Tu configuración y tus claves pasan solas.
+
+## Atajos de teclado
+
+| Área | Teclas | Acción |
+| --- | --- | --- |
+| Archivo | `Ctrl+N` | Archivo nuevo |
+| | `Ctrl+K Ctrl+O` | Abrir carpeta |
+| | `Ctrl+S` / `Ctrl+K S` | Guardar / guardar todo |
+| | `Ctrl+W` | Cerrar editor |
+| Editar | `Ctrl+F` / `Ctrl+H` | Buscar / reemplazar |
+| | `Alt+↑` / `Alt+↓` | Mover la línea |
+| Ver | `Ctrl+Shift+P` | Paleta de comandos |
+| | `` Ctrl+` `` | Mostrar u ocultar la terminal |
+| | `Ctrl+L` / `Ctrl+Alt+L` | Dividir a la derecha / abajo |
+| | `Ctrl+,` | Configuración |
+| Ir | `Ctrl+PageDown` / `Ctrl+PageUp` | Editor siguiente / anterior |
+| | `Ctrl+G` / `Ctrl+Shift+O` | Ir a línea / símbolo |
+| Ejecutar | `F5` / `Ctrl+F5` | Depurar / ejecutar |
+| Terminal | `Ctrl+C` / `Ctrl+V` | Copiar la selección (o interrumpir) / pegar |
+| Control de versiones | `Ctrl+Enter` | Commit, desde el cuadro del mensaje |
+| Agente | `Enter` / `Shift+Enter` | Enviar / nueva línea |
+| | `↑` / `↓` | Tus mensajes anteriores |
+
+La lista completa está en **Ayuda → Atajos de teclado**.
+
+## Tus datos
+
+- **Las claves** se guardan cifradas con la protección de Windows. Solo tu usuario en tu computadora puede
+  leerlas.
+- **Tu código** va únicamente al proveedor de IA que elijas, y solo cuando usás el agente.
+- **Sin telemetría.** Aparte de tu proveedor, la app solo consulta models.dev por la lista de modelos, sin
+  claves ni datos personales.
+- La configuración está en `~/.codegravity`. **Configuración → Cerrar sesión** la borra.
+
+## Compilarlo vos
+
+Necesitás [Node.js](https://nodejs.org) 20 o más nuevo, [Rust](https://rustup.rs) y las
+[herramientas de C++ de Microsoft](https://visualstudio.microsoft.com/visual-cpp-build-tools/).
+
+```bash
+npm install
+npm run dev      # para usarlo mientras editás
+npm run build    # app/CodeGravity-Setup-<versión>.exe
+```
+
+La documentación técnica está en inglés: [arquitectura](docs/ARCHITECTURE.md),
+[cómo contribuir](CONTRIBUTING.md) y [cambios de cada versión](CHANGELOG.md).
+
+## Límites conocidos
+
+- Solo se compiló y probó en Windows. En macOS y Linux las claves todavía no se cifrarían.
+- La vista previa de PowerPoint muestra el texto de cada diapositiva, no su diseño.
+- F5 no es un depurador gráfico: no hay puntos de interrupción en el margen.
+
+## Licencia
+
+[GNU AGPL v3](LICENSE). CodeGravity es open source: podés instalarlo, modificarlo, compartirlo y crear plugins. Si distribuís una versión modificada, o permitís usarla por red, tenés que ofrecer su código con la misma licencia.
+
+### Crédito
+
+Mantené la atribución del archivo [NOTICE](NOTICE). Si publicás una modificación, por favor mencioná a sebitas80.

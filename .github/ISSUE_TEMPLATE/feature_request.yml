@@ -1,0 +1,20 @@
+name: Feature request / Idea
+description: Suggest an improvement / Proponer una mejora
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would it help you do? / ¿Qué te ayudaría a hacer?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How would it work? / ¿Cómo funcionaría?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What do you do today instead? / ¿Cómo lo resolvés hoy?

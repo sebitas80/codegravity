@@ -1,0 +1,105 @@
+:root,
+:root[data-theme='dark'] {
+  --bg-primary: #1e1e1e;
+  --bg-secondary: #252526;
+  --bg-tertiary: #2d2d30;
+  --bg-selection: #094771;
+  --fg-primary: #d4d4d4;
+  --fg-secondary: #9d9d9d;
+  --fg-muted: #6a6a6a;
+  --fg-faint: #454545;
+  --accent-blue: #007acc;
+  --accent-blue-hover: #1a8ccc;
+  --border: #3e3e42;
+  --border-hover: #4a4a4a;
+  --input-bg: #3c3c3c;
+  --error: #f44747;
+  --success: #4ec9b0;
+  --scrollbar-thumb: #555555;
+  --scrollbar-thumb-hover: #777777;
+  --statusbar-bg: #3c3c3c;
+  --statusbar-fg: #d4d4d4;
+}
+
+:root[data-theme='light'] {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f3f3f3;
+  --bg-tertiary: #e8e8e8;
+  --bg-selection: #cce4f7;
+  --fg-primary: #1e1e1e;
+  --fg-secondary: #616161;
+  --fg-muted: #8a8a8a;
+  --fg-faint: #b0b0b0;
+  --accent-blue: #007acc;
+  --accent-blue-hover: #005a9e;
+  --border: #d4d4d4;
+  --border-hover: #b8b8b8;
+  --input-bg: #ffffff;
+  --error: #b5140a;
+  --success: #388a34;
+  --scrollbar-thumb: #c1c1c1;
+  --scrollbar-thumb-hover: #a8a8a8;
+  --statusbar-bg: #dcdcdc;
+  --statusbar-fg: #1e1e1e;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--fg-primary);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* Input resets */
+input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+/* Draggable titlebar region */
+.drag-region {
+  -webkit-app-region: drag;
+}
+.no-drag {
+  -webkit-app-region: no-drag;
+}

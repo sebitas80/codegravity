@@ -1,0 +1,49 @@
+name: Bug report / Informe de error
+description: Something doesn't work as it should / Algo no funciona como debería
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English or Spanish, as you prefer. **Never paste API keys.** / En inglés o español. **Nunca pegues claves de API.**
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / ¿Qué pasó?
+      description: And what did you expect instead? / ¿Y qué esperabas?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / Pasos para repetirlo
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: CodeGravity version / Versión
+      description: Help → About / Ayuda → Acerca de
+      placeholder: 0.2.1
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version / Versión de Windows
+      placeholder: Windows 11
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: AI provider and model / Proveedor y modelo de IA
+      description: Only if it involves the agent / Solo si tiene que ver con el agente
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or error messages / Capturas o mensajes de error

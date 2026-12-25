@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-import-api-keys"
+description = "Enables the import_api_keys command without any pre-configured scope."
+commands.allow = ["import_api_keys"]
+
+[[permission]]
+identifier = "deny-import-api-keys"
+description = "Denies the import_api_keys command without any pre-configured scope."
+commands.deny = ["import_api_keys"]

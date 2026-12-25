@@ -1,0 +1,56 @@
+{
+  "name": "codegravity",
+  "version": "0.2.1",
+  "description": "A fast, open-source code editor with a multi-provider AI agent, built with Rust and Tauri",
+  "author": "CodeGravity",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "scripts": {
+    "dev": "tauri dev",
+    "dev:ui": "vite",
+    "build": "node scripts/build.mjs",
+    "build:ui": "tsc --noEmit && vite build",
+    "test:e2e": "node tests/e2e/run.mjs",
+    "measure": "node tests/e2e/measure.mjs",
+    "screenshots": "node tests/e2e/screenshots.mjs",
+    "check": "tsc --noEmit && cargo test --manifest-path src-tauri/Cargo.toml"
+  },
+  "dependencies": {
+    "@iconify-json/vscode-icons": "^1.2.63",
+    "@iconify/react": "^6.0.2",
+    "@lobehub/icons-static-svg": "^1.91.0",
+    "@monaco-editor/react": "^4.7.0",
+    "@tauri-apps/api": "^2.13.0",
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
+    "diff": "^9.0.0",
+    "jszip": "^3.10.1",
+    "lucide-react": "^1.22.0",
+    "mammoth": "^1.12.0",
+    "monaco-editor": "^0.55.1",
+    "pdfjs-dist": "^6.1.200",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.1",
+    "simple-icons": "^16.24.1",
+    "xlsx": "^0.18.5",
+    "zustand": "^4.5.4"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1",
+    "@types/diff": "^7.0.2",
+    "@types/node": "^20.16.1",
+    "@types/react": "^18.3.4",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.41",
+    "tailwindcss": "^3.4.10",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.1"
+  },
+  "allowScripts": {
+    "esbuild@0.21.5": true
+  },
+  "type": "module"
+}

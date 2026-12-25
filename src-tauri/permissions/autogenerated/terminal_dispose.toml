@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-terminal-dispose"
+description = "Enables the terminal_dispose command without any pre-configured scope."
+commands.allow = ["terminal_dispose"]
+
+[[permission]]
+identifier = "deny-terminal-dispose"
+description = "Denies the terminal_dispose command without any pre-configured scope."
+commands.deny = ["terminal_dispose"]

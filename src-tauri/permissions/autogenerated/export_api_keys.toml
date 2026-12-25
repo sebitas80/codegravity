@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-export-api-keys"
+description = "Enables the export_api_keys command without any pre-configured scope."
+commands.allow = ["export_api_keys"]
+
+[[permission]]
+identifier = "deny-export-api-keys"
+description = "Denies the export_api_keys command without any pre-configured scope."
+commands.deny = ["export_api_keys"]

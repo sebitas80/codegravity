@@ -1,0 +1,44 @@
+// No console window behind the app in release builds.
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+
+mod ai;
+mod catalog;
+mod commands;
+mod config;
+mod files;
+mod git;
+mod http;
+mod live_server;
+mod record_preview;
+mod search;
+mod secrets;
+mod terminal;
+mod window;
+
+use tauri::{RunEvent, WindowEvent};
+
+fn main() {
+    let app = tauri::Builder::default()
+        .plugin(tauri_plugin_dialog::init())
+        .manage(window::Unsaved::default())
+        .manage(terminal::Terminals::default())
+        .manage(live_server::LiveServer::default())
+        .manage(record_preview::RecordPreview::default())
+        .manage(ai::Chats::default())
+        .invoke_handler(commands::handler())
+        .setup(|app| Ok(window::create(app.handle())?))
+        .on_window_event(|win, event| match event {
+            WindowEvent::CloseRequested { api, .. } if window::ask_before_closing(win) => api.prevent_close(),
+            WindowEvent::Resized(_) => window::adjust_memory_use(win),
+            _ => {}
+        })
+        .build(tauri::generate_context!())
+        .expect("CodeGravity could not start");
+
+    app.run(|handle, event| {
+        // Shells and servers are children of this process: none may outlive it.
+        if let RunEvent::Exit = event {
+            terminal::kill_all(handle);
+        }
+    });
+}

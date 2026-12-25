@@ -1,0 +1,195 @@
+<div align="center">
+
+<img src="public/icon.png" width="120" alt="CodeGravity logo">
+
+# CodeGravity
+
+**A fast, open-source code editor with an AI agent that works with 14 providers and your local models.**
+
+[![Release](https://img.shields.io/github/v/release/sebitas80/codegravity?color=2b6cb0)](https://github.com/sebitas80/codegravity/releases/latest)
+[![License: AGPL v3](https://img.shields.io/badge/license-AGPL%20v3-blue.svg)](LICENSE)
+![Rust](https://img.shields.io/badge/backend-Rust-b7410e?logo=rust)
+![Tauri 2](https://img.shields.io/badge/Tauri-2-24c8db?logo=tauri&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4)
+
+[**Download**](https://github.com/sebitas80/codegravity/releases/latest) ·
+[Features](#features) · [Getting started](#getting-started) · [Shortcuts](#keyboard-shortcuts) ·
+[Build it yourself](#build-it-yourself) · [Español](README.es.md)
+
+</div>
+
+![The editor with the explorer, the terminal and the agent](docs/images/editor.png)
+
+## Why CodeGravity
+
+- **Your choice of AI.** Claude, OpenAI, Gemini, DeepSeek, Qwen, Kimi, NVIDIA NIM, Groq, OpenRouter,
+  Mistral, Cohere, xAI, Hugging Face, Perplexity, and local models through Ollama. You use your own keys.
+- **You approve every change.** The agent shows a diff first, and any change can be undone later.
+- **New models appear by themselves,** without updating the app.
+- **Light.** The core is written in Rust and there is no browser packed inside.
+
+### Version 0.2 (Rust) compared with 0.1 (Electron)
+
+| | 0.1 (Electron) | 0.2 (Rust) |
+|---|---|---|
+| Installer | 81.4 MB | **7.2 MB** |
+| Size on disk | 262 MB | **15 MB** |
+| From launch to a usable editor | 0.94 s | **0.54 s** |
+| Memory at rest | 305 MB | **150 MB** |
+
+Medians of 4 and 5 launches on one Windows 11 PC with a 1080p screen and a small project open. Memory is the
+private memory of all the app's processes. Run `npm run measure` to try it on yours. Two things to know:
+
+- The very first launch after installing is slower (about 5 s here), because WebView2 creates its profile.
+- On screens above 2560x1600 the graphics card draws the window, which takes roughly 150 MB more.
+
+## Features
+
+### An agent that shows its work
+
+Ask for a change in plain words. The agent sees the file you have open and proposes edits as a diff.
+Nothing is written until you accept.
+
+![The agent proposing a change as a diff](docs/images/agent-diff.png)
+
+The **Agent Record** keeps every change of the session. Each one can be kept or undone, and for web
+pages you can compare the whole site before and after, side by side, with working links.
+
+![Before and after, side by side](docs/images/before-after.png)
+
+| Command | What it does |
+| --- | --- |
+| `/init` | Reads the project and writes `PROJECT.md`, so the agent knows it |
+| `/refresh` | Updates `PROJECT.md` |
+| `/fix` | Fixes the open file |
+| `/optimize` | Improves the open file |
+| `/rename old por new` | Renames a whole word across the project, without using AI |
+| `/clear` | Clears the conversation |
+
+There is more:
+
+- **Model health.** A dot shows whether each model answered the last time: green, red or never tried.
+- **CodeGravity-Code** sends your request to up to four working models at once and keeps the best
+  answer. It costs more, because every one of them is a real call.
+
+### Always the newest models
+
+Lists come from each provider when you have saved a key, and from the public
+[models.dev](https://models.dev) catalogue when you haven't. They are sorted newest first. If you never
+chose a model by hand, CodeGravity moves to the newest one of the same family.
+
+![The model list, in the light theme](docs/images/models-light.png)
+
+### A real editor
+
+- [Monaco](https://microsoft.github.io/monaco-editor/), the editor inside VS Code: highlighting,
+  error checking, multiple cursors and a command palette.
+- Split to the right or down, each half with its own tabs.
+- Previews for images, video, audio, PDF, Word, Excel and PowerPoint.
+- Reads Windows-1252 files correctly, so accents survive in old files.
+
+### Source control
+
+Stage, commit, push, pull, discard and switch branches without leaving the window.
+
+![The source control panel](docs/images/source-control.png)
+
+### Terminal, run and Live Server
+
+- A real terminal, docked at the bottom, left or right.
+- **F5** and **Ctrl+F5** run the open file: Python, JavaScript, TypeScript, Go, PHP, Ruby, Java and
+  shell scripts. For Python, F5 opens the `pdb` debugger.
+- **Go Live** serves your folder, opens the browser, and reloads it whenever you save.
+
+### In your language
+
+The interface, the documentation inside the app and the shortcut list come in 14 languages: English,
+Español, Français, Deutsch, Português, 简体中文, हिन्दी, العربية, Русский, 日本語, 한국어, Italiano, Türkçe and
+Bahasa Indonesia.
+
+![The documentation inside the app](docs/images/documentation.png)
+
+## Getting started
+
+1. Download `CodeGravity-Setup-0.2.1.exe` from the
+   [latest release](https://github.com/sebitas80/codegravity/releases/latest) and run it. It installs
+   for your user only, so it doesn't ask for administrator rights.
+2. The installer isn't signed, so Windows may show "Windows protected your PC". Choose **More info**,
+   then **Run anyway**.
+3. Pick a name, a folder and an AI provider, and paste that provider's API key. For Ollama, choose
+   your models folder instead.
+
+![The welcome screen](docs/images/welcome.png)
+
+**Requirements:** Windows 10 or 11, 64-bit. The interface uses Microsoft's WebView2, which Windows 11
+already has; the installer adds it if it's missing. Source control needs [Git](https://git-scm.com).
+
+> Coming from version 0.1? Your settings and API keys carry over by themselves.
+
+## Keyboard shortcuts
+
+| Area | Keys | Action |
+| --- | --- | --- |
+| File | `Ctrl+N` | New file |
+| | `Ctrl+K Ctrl+O` | Open folder |
+| | `Ctrl+S` / `Ctrl+K S` | Save / save all |
+| | `Ctrl+W` | Close editor |
+| Edit | `Ctrl+F` / `Ctrl+H` | Find / replace |
+| | `Alt+↑` / `Alt+↓` | Move the line |
+| View | `Ctrl+Shift+P` | Command palette |
+| | `` Ctrl+` `` | Show or hide the terminal |
+| | `Ctrl+L` / `Ctrl+Alt+L` | Split right / down |
+| | `Ctrl+,` | Settings |
+| Go | `Ctrl+PageDown` / `Ctrl+PageUp` | Next / previous editor |
+| | `Ctrl+G` / `Ctrl+Shift+O` | Go to line / symbol |
+| Run | `F5` / `Ctrl+F5` | Debug / run |
+| Terminal | `Ctrl+C` / `Ctrl+V` | Copy the selection (or interrupt) / paste |
+| Source control | `Ctrl+Enter` | Commit, from the message box |
+| Agent | `Enter` / `Shift+Enter` | Send / new line |
+| | `↑` / `↓` | Your previous messages |
+
+**Help → Keyboard Shortcuts** has the full list.
+
+## Your data
+
+- **API keys** are encrypted with Windows' own protection. Only your user on your computer can read them.
+- **Your code** goes only to the AI provider you choose, and only when you use the agent.
+- **No telemetry.** Besides your provider, the app only contacts models.dev for the model list, with no
+  key and no personal data.
+- Settings are in `~/.codegravity`. **Settings → Log Out** deletes them.
+
+## Build it yourself
+
+You need [Node.js](https://nodejs.org) 20+, [Rust](https://rustup.rs) and the
+[Microsoft C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/).
+
+```bash
+npm install
+npm run dev      # run it while you edit
+npm run build    # app/CodeGravity-Setup-<version>.exe
+```
+
+```
+src/            Interface: React, Monaco, Zustand, Tailwind
+src-tauri/      Backend: Rust and Tauri
+tests/e2e/      Tests that use the built app like a person would
+docs/           Architecture and pictures
+```
+
+[Architecture](docs/ARCHITECTURE.md) explains how it works inside, [Contributing](CONTRIBUTING.md) how to
+help, and the [Changelog](CHANGELOG.md) what changed.
+
+## Known limits
+
+- Windows is the only system it has been built and tested on. The code avoids depending on it where it
+  can, but on macOS and Linux the API keys would not be encrypted yet.
+- PowerPoint previews show each slide's text, not its design.
+- F5 is not a graphical debugger: there are no breakpoints in the margin.
+
+## License
+
+[GNU AGPL v3](LICENSE). CodeGravity is open source: you can install, modify, share and build plugins. If you distribute a modified version, or let people use it over a network, you must offer its source under the same license.
+
+### Credit
+
+Keep the attribution in [NOTICE](NOTICE). If you publish a modified version, please mention sebitas80.

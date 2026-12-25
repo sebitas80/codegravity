@@ -1,0 +1,13 @@
+node_modules/
+dist/
+dist-electron/
+release/
+app/
+src-tauri/target/
+src-tauri/gen/
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db
+tests/e2e/.run/

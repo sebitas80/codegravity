@@ -1,0 +1,39 @@
+[package]
+name = "codegravity"
+version = "0.2.1"
+description = "A fast, open-source code editor with a multi-provider AI agent"
+authors = ["CodeGravity"]
+license = "AGPL-3.0-only"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order", "raw_value"] }
+tokio = { version = "1", features = ["net", "io-util", "time", "process", "sync", "rt", "macros"] }
+reqwest = { version = "0.13", default-features = false, features = ["native-tls", "http2", "gzip", "system-proxy"] }
+portable-pty = "0.9"
+notify = "8"
+rayon = "1"
+regex = "1"
+encoding_rs = "0.8"
+base64 = "0.22"
+sha1 = "0.10"
+aes-gcm = "0.10"
+open = "5"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.60", features = ["Win32_Foundation", "Win32_Security_Cryptography"] }
+# These two must match the versions Tauri itself uses.
+webview2-com = "0.39"
+windows = "0.62"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true

@@ -1,0 +1,53 @@
+//! Every function the interface can call. `build.rs` reads the names from here, so a command is
+//! only reachable once it is also listed in `capabilities/default.json`.
+
+use tauri::{ipc::Invoke, Wry};
+
+pub fn handler() -> impl Fn(Invoke<Wry>) -> bool + Send + Sync + 'static {
+    tauri::generate_handler![
+        crate::config::config_load,
+        crate::config::config_save,
+        crate::config::config_clear,
+        crate::config::select_folder,
+        crate::config::export_api_keys,
+        crate::config::import_api_keys,
+        crate::files::fs_read_dir,
+        crate::files::fs_read_file,
+        crate::files::fs_read_file_binary,
+        crate::files::fs_write_file,
+        crate::files::fs_create_file,
+        crate::files::fs_create_dir,
+        crate::files::fs_move,
+        crate::files::fs_delete,
+        crate::files::fs_copy,
+        crate::files::fs_scan_project,
+        crate::terminal::terminal_create,
+        crate::terminal::terminal_write,
+        crate::terminal::terminal_resize,
+        crate::terminal::terminal_dispose,
+        crate::search::search_in_files,
+        crate::git::git_status,
+        crate::git::git_branch,
+        crate::git::git_list_branches,
+        crate::git::git_checkout,
+        crate::git::git_stage,
+        crate::git::git_unstage,
+        crate::git::git_commit,
+        crate::git::git_push,
+        crate::git::git_pull,
+        crate::git::git_discard,
+        crate::ai::ai_chat,
+        crate::ai::ai_abort,
+        crate::ai::ai_list_models,
+        crate::ai::ai_ollama_local_models,
+        crate::live_server::live_server_start,
+        crate::live_server::live_server_stop,
+        crate::record_preview::record_preview_start,
+        crate::record_preview::record_preview_stop,
+        crate::window::window_ready,
+        crate::window::window_minimize,
+        crate::window::window_maximize,
+        crate::window::window_close,
+        crate::window::window_set_unsaved,
+    ]
+}

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-fs-scan-project"
+description = "Enables the fs_scan_project command without any pre-configured scope."
+commands.allow = ["fs_scan_project"]
+
+[[permission]]
+identifier = "deny-fs-scan-project"
+description = "Denies the fs_scan_project command without any pre-configured scope."
+commands.deny = ["fs_scan_project"]

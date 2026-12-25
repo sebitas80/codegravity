@@ -1,0 +1,165 @@
+export type LLMProvider = 'claude' | 'openai' | 'gemini' | 'deepseek' | 'qwen' | 'kimi' | 'nvidia' | 'groq' | 'openrouter' | 'mistral' | 'cohere' | 'xai' | 'huggingface' | 'perplexity' | 'ollama' | 'working' | 'codegravity'
+export type Theme = 'dark' | 'light'
+export type Language = 'en' | 'es' | 'fr' | 'de' | 'pt' | 'zh' | 'hi' | 'ar' | 'ru' | 'ja' | 'ko' | 'it' | 'tr' | 'id'
+
+export interface AppConfig {
+  username: string
+  /** How the user wants the AI agent to address them in chat (distinct from `username`). */
+  nickname?: string
+  workspacePath: string
+  provider: LLMProvider
+  model: string
+  /** True while the model was never picked by hand: it then follows the provider's newest release. */
+  modelAuto?: boolean
+  /** One key per provider, so switching providers never carries a key over. */
+  apiKeys?: Partial<Record<LLMProvider, string>>
+  /** Legacy single-key field from older configs; migrated into `apiKeys` on load. */
+  apiKey?: string
+  /** Per-provider "I have a paid plan" toggle (only meaningful for tiered providers, see TIERED_PROVIDERS). */
+  paidTier?: Partial<Record<LLMProvider, boolean>>
+  /** Last known health per provider+model, from the last time it was actually called. Absent = never tried. */
+  modelStatus?: Partial<Record<LLMProvider, Record<string, 'ok' | 'error'>>>
+  ollamaAutoConnect?: boolean
+  theme: Theme
+  language: Language
+  createdAt: number
+  savedAt?: number
+}
+
+/** Portable file format for the API-keys export/import buttons in Settings — deliberately scoped to just the keys + their paid-tier flags, not the whole account (workspace, model choice, etc. are device-specific). */
+export interface ApiKeysExportFile {
+  type: 'codegravity-api-keys'
+  version: 1
+  exportedAt: number
+  apiKeys: Partial<Record<LLMProvider, string>>
+  paidTier: Partial<Record<LLMProvider, boolean>>
+}
+
+export interface ChatMessage {
+  role: 'user' | 'assistant'
+  content: string
+}
+
+export interface AiChatRequest {
+  provider: LLMProvider
+  apiKey: string
+  model: string
+  system?: string
+  messages: ChatMessage[]
+  /** Lets the renderer cancel this specific in-flight call via `aiAbort`. */
+  requestId?: string
+}
+
+export interface AiChatResult {
+  success: boolean
+  content: string
+  /** The model hit its output limit, so `content` ends mid-way. */
+  truncated?: boolean
+  error?: string
+}
+
+export interface FileEntry {
+  name: string
+  path: string
+  isDirectory: boolean
+}
+
+export interface SearchResult {
+  file: string
+  lineNumber: number
+  line: string
+  column: number
+}
+
+export interface GitFileStatus {
+  /** Relative to the repository's top folder. */
+  path: string
+  absPath: string
+  status: string
+  staged: boolean
+}
+
+export interface IpcResult<T = unknown> {
+  success: boolean
+  data?: T
+  error?: string
+  path?: string
+  config?: AppConfig | null
+  content?: string
+}
+
+/** What the Rust backend offers the interface; implemented in src/services/backend.ts. */
+export interface BackendAPI {
+  // Config
+  saveConfig:    (config: AppConfig) => Promise<IpcResult>
+  loadConfig:    () => Promise<IpcResult<AppConfig>>
+  clearConfig:   () => Promise<IpcResult>
+  selectFolder:  () => Promise<{ success: boolean; path: string | null }>
+  exportApiKeys: (payload: ApiKeysExportFile) => Promise<{ success: boolean; path: string | null; error?: string }>
+  importApiKeys: () => Promise<{ success: boolean; data: unknown; error?: string }>
+
+  // File system
+  fsReadDir:        (path: string) => Promise<{ success: boolean; entries: FileEntry[]; error?: string }>
+  fsReadFile:       (path: string) => Promise<{ success: boolean; content: string; isBinary?: boolean; error?: string }>
+  fsReadFileBinary: (path: string) => Promise<{ success: boolean; base64: string; error?: string }>
+  fsWriteFile:      (path: string, content: string) => Promise<{ success: boolean; error?: string }>
+  fsCreateFile:     (path: string) => Promise<{ success: boolean; error?: string }>
+  fsCreateDir:      (path: string) => Promise<{ success: boolean; error?: string }>
+  fsMove:           (from: string, to: string) => Promise<{ success: boolean; error?: string }>
+  fsDelete:         (path: string) => Promise<{ success: boolean; error?: string }>
+  fsCopy:           (from: string, to: string) => Promise<{ success: boolean; error?: string }>
+  fsScanProject:    (rootPath: string) => Promise<{ success: boolean; tree: string; keyFiles: { path: string; content: string }[]; error?: string }>
+
+  // Terminal (real PTY session)
+  terminalCreate:  (opts: { cwd?: string; cols?: number; rows?: number }) => Promise<{ success: boolean; id: string }>
+  terminalWrite:   (id: string, data: string) => void
+  terminalResize:  (id: string, cols: number, rows: number) => void
+  terminalDispose: (id: string) => void
+  onTerminalData:  (cb: (payload: { id: string; data: string }) => void) => () => void
+  onTerminalExit:  (cb: (payload: { id: string; exitCode: number }) => void) => () => void
+
+  // Search
+  searchInFiles: (query: string, rootPath: string, maxResults?: number) => Promise<{ success: boolean; results: SearchResult[]; error?: string }>
+
+  // Git
+  gitStatus:       (repoPath: string) => Promise<{ success: boolean; files: GitFileStatus[]; error?: string }>
+  gitBranch:       (repoPath: string) => Promise<{ success: boolean; branch: string }>
+  gitListBranches: (repoPath: string) => Promise<{ success: boolean; branches: string[]; current: string; error?: string }>
+  gitCheckout:     (repoPath: string, branch: string) => Promise<{ success: boolean; error?: string }>
+  gitStage:        (repoPath: string, file?: string) => Promise<{ success: boolean; error?: string }>
+  gitUnstage:      (repoPath: string, file?: string) => Promise<{ success: boolean; error?: string }>
+  gitCommit:       (repoPath: string, message: string) => Promise<{ success: boolean; error?: string }>
+  gitPush:         (repoPath: string) => Promise<{ success: boolean; error?: string }>
+  gitPull:         (repoPath: string) => Promise<{ success: boolean; error?: string }>
+  gitDiscard:      (repoPath: string, file: string) => Promise<{ success: boolean; error?: string }>
+
+  // AI
+  aiChat: (req: AiChatRequest) => Promise<AiChatResult>
+  aiAbort: (requestId: string) => Promise<{ success: boolean }>
+  aiListModels: (req: { provider: LLMProvider; apiKey: string; paidTier: boolean }) => Promise<{ success: boolean; models: { id: string; label: string }[]; error?: string }>
+  aiOllamaLocalModels: (modelsFolder: string) => Promise<{ success: boolean; models: string[]; error?: string }>
+
+  // Live Server
+  liveServerStart:  (root: string, openPath?: string) => Promise<{ success: boolean; port: number; url: string; error?: string }>
+  liveServerStop:   () => Promise<{ success: boolean }>
+
+  // Agent Record — before/after live preview server
+  recordPreviewStart: (root: string, before: Record<string, string>, after: Record<string, string>) => Promise<{ success: boolean; port: number; error?: string }>
+  recordPreviewStop: () => Promise<{ success: boolean }>
+
+  // Window
+  /** The first screen is painted: the window, hidden until now, can appear. */
+  windowReady:    () => void
+  minimizeWindow: () => void
+  maximizeWindow: () => void
+  closeWindow:    () => void
+  /** While true, closing the window asks the interface first (see onCloseRequested). */
+  setUnsaved:     (unsaved: boolean) => void
+  onCloseRequested: (cb: () => void) => () => void
+}
+
+declare global {
+  interface Window {
+    codegravity: BackendAPI
+  }
+}
