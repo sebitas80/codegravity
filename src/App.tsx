@@ -1,32 +1,29 @@
 import { useEffect } from 'react'
-import { MemoryRouter, Routes, Route, useNavigate } from 'react-router-dom'
 import WelcomePage from '@/pages/WelcomePage'
 import MainApp from '@/pages/MainApp'
 import AppDialogs from '@/components/AppDialogs'
+import UpdateDialog from '@/components/UpdateDialog'
 import { useSettingsStore } from '@/stores/settingsStore'
 import { startModelAutoRefresh } from '@/stores/modelsStore'
+import { startUpdateChecks } from '@/stores/updateStore'
 import { loadConfig } from '@/services/ipc-client'
 import { loadMonacoPane } from '@/lib/loadMonaco'
 
-function AppRoutes() {
-  const navigate = useNavigate()
+export default function App() {
   const loadFromConfig = useSettingsStore(s => s.loadFromConfig)
+  const isConfigured = useSettingsStore(s => s.isConfigured)
   const theme = useSettingsStore(s => s.theme)
 
   useEffect(() => {
     let disposed = false
-    let stopRefresh: (() => void) | undefined
+    const stops: (() => void)[] = []
     loadConfig().then(result => {
-      if (disposed) return
-      if (result.success && result.config) {
-        loadFromConfig(result.config)
-        navigate('/editor')
-      }
+      if (!disposed && result.success && result.config) loadFromConfig(result.config)
     }).catch(() => {
       // No config yet — stay on welcome
     }).finally(() => {
       if (disposed) return
-      stopRefresh = startModelAutoRefresh()
+      stops.push(startModelAutoRefresh(), startUpdateChecks())
       // The window stays hidden until the right first screen (welcome or editor) is in place.
       // Not requestAnimationFrame: a hidden window doesn't get any.
       setTimeout(() => {
@@ -35,26 +32,18 @@ function AppRoutes() {
         setTimeout(() => void loadMonacoPane(), 400)
       })
     })
-    return () => { disposed = true; stopRefresh?.() }
-  }, [navigate, loadFromConfig])
+    return () => { disposed = true; stops.forEach(stop => stop()) }
+  }, [loadFromConfig])
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
   }, [theme])
 
   return (
-    <Routes>
-      <Route path="/" element={<WelcomePage />} />
-      <Route path="/editor" element={<MainApp />} />
-    </Routes>
-  )
-}
-
-export default function App() {
-  return (
-    <MemoryRouter initialEntries={['/']}>
-      <AppRoutes />
+    <>
+      {isConfigured ? <MainApp /> : <WelcomePage />}
       <AppDialogs />
-    </MemoryRouter>
+      <UpdateDialog />
+    </>
   )
 }

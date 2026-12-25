@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useEditorStore } from '@/stores/editorStore'
+import { useUpdateStore } from '@/stores/updateStore'
 import { useSettingsStore } from '@/stores/settingsStore'
 import { useExplorerStore } from '@/stores/explorerStore'
 import { useLiveServerStore } from '@/stores/liveServerStore'
@@ -217,6 +218,7 @@ export default function MenuBar() {
         { label: t('menu.documentation'),       onClick: () => ed().setDocsOpen(true) },
         { label: t('menu.keyboardShortcuts'),  onClick: () => ed().setShortcutsOpen(true) },
         { separator: true },
+        { label: t('menu.checkUpdates'), onClick: () => void useUpdateStore.getState().checkNow() },
         { label: t('menu.about'),   onClick: () => setAbout(true) }
       ]
     }

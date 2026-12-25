@@ -13,6 +13,7 @@ mod record_preview;
 mod search;
 mod secrets;
 mod terminal;
+mod update;
 mod window;
 
 use tauri::{RunEvent, WindowEvent};
@@ -20,6 +21,8 @@ use tauri::{RunEvent, WindowEvent};
 fn main() {
     let app = tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
+        .manage(update::Found::default())
         .manage(window::Unsaved::default())
         .manage(terminal::Terminals::default())
         .manage(live_server::LiveServer::default())

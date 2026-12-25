@@ -26,13 +26,14 @@
   Mistral, Cohere, xAI, Hugging Face, Perplexity, and local models through Ollama. You use your own keys.
 - **You approve every change.** The agent shows a diff first, and any change can be undone later.
 - **New models appear by themselves,** without updating the app.
+- **Updates itself.** It tells you when there is a new version and installs it with one click.
 - **Light.** The core is written in Rust and there is no browser packed inside.
 
 ### Version 0.2 (Rust) compared with 0.1 (Electron)
 
 | | 0.1 (Electron) | 0.2 (Rust) |
 |---|---|---|
-| Installer | 81.4 MB | **7.2 MB** |
+| Installer | 81.4 MB | **7.5 MB** |
 | Size on disk | 262 MB | **15 MB** |
 | From launch to a usable editor | 0.94 s | **0.54 s** |
 | Memory at rest | 305 MB | **150 MB** |
@@ -111,7 +112,7 @@ Bahasa Indonesia.
 
 ## Getting started
 
-1. Download `CodeGravity-Setup-0.2.1.exe` from the
+1. Download `CodeGravity-Setup-0.2.2.exe` from the
    [latest release](https://github.com/sebitas80/codegravity/releases/latest) and run it. It installs
    for your user only, so it doesn't ask for administrator rights.
 2. The installer isn't signed, so Windows may show "Windows protected your PC". Choose **More info**,
@@ -154,8 +155,8 @@ already has; the installer adds it if it's missing. Source control needs [Git](h
 
 - **API keys** are encrypted with Windows' own protection. Only your user on your computer can read them.
 - **Your code** goes only to the AI provider you choose, and only when you use the agent.
-- **No telemetry.** Besides your provider, the app only contacts models.dev for the model list, with no
-  key and no personal data.
+- **No telemetry.** Besides your provider, the app only contacts models.dev, for the model list, and
+  GitHub, to look for new versions (**Settings** has a switch for that). No key or personal data is sent.
 - Settings are in `~/.codegravity`. **Settings → Log Out** deletes them.
 
 ## Build it yourself

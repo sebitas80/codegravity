@@ -260,7 +260,18 @@ const tr: Locale = {
     'agent.outsideWorkspace': 'Açık klasörün dışında olduğu için yok sayıldı:',
     'agent.writeFailed': 'Yazılamadı:',
     'explorer.opFailed': 'İşlem tamamlanamadı',
-    'settings.languageRestartHint': 'Kod düzenleyicinin kendi menüleri (arama, sağ tık, komut paleti) uygulama yeniden başlatıldıktan sonra dil değiştirir. Hintçe, Arapça ve Endonezce çevirileri yoktur.'
+    'settings.languageRestartHint': 'Kod düzenleyicinin kendi menüleri (arama, sağ tık, komut paleti) uygulama yeniden başlatıldıktan sonra dil değiştirir. Hintçe, Arapça ve Endonezce çevirileri yoktur.',
+    'menu.checkUpdates': 'Güncellemeleri denetle…',
+    'update.available': 'Güncelleme var:',
+    'update.message': 'CodeGravity indirecek, kapanacak, kuracak ve yeniden açılacak. Ayarlarınız korunur.',
+    'update.install': 'Şimdi güncelle',
+    'update.later': 'Daha sonra',
+    'update.downloading': 'Güncelleme indiriliyor…',
+    'update.upToDate': 'En son sürümü kullanıyorsunuz.',
+    'update.failed': 'Güncellenemedi:',
+    'update.saveFirst': 'Önce kaydedilmemiş değişiklikleri olan dosyaları kaydedin veya kapatın.',
+    'settings.autoUpdate': 'Güncellemeleri otomatik denetle',
+    'settings.autoUpdateHint': 'GitHub\'dan en son sürümü sorar. Hakkınızda veri gönderilmez.'
   },
   docs: {
     title: 'Belgeler',
@@ -347,7 +358,8 @@ const tr: Locale = {
         'Yapay zekâ sağlayıcınızı ve modelini seçin, API anahtarını (veya Ollama\'nın model klasörünü) yapıştırın. Göz simgesi anahtarı gösterir, süpürge simgesi temizler.',
         'Planlı sağlayıcılar için hangi modellerin listeleneceğini belirlemek üzere Ücretsiz veya Ücretli seçin.',
         'API anahtarlarınız bu bilgisayarda şifreli olarak saklanır ve yalnızca kullanıcı hesabınız tarafından okunabilir. Bunları bir JSON dosyasına aktarıp başka bir bilgisayarda içe aktarabilirsiniz — o dosya şifreli değildir, gizli tutun.',
-        'Çıkış Yap, bu cihazda kayıtlı çalışma alanını, API anahtarlarını ve sağlayıcı ayarlarını siler ve sizi karşılama ekranına geri götürür.'
+        'Çıkış Yap, bu cihazda kayıtlı çalışma alanını, API anahtarlarını ve sağlayıcı ayarlarını siler ve sizi karşılama ekranına geri götürür.',
+        'CodeGravity yeni sürümleri kendisi arar ve durum çubuğunda gösterir; tek tıkla indirir, kurar ve uygulamayı yeniden açar. Bunu buradan kapatabilir veya Yardım → Güncellemeleri denetle ile elle bakabilirsiniz. Her güncelleme imzalıdır: yazardan gelmeyen reddedilir.'
       ]},
       { heading: 'Hız ve Bellek', body: [
         'CodeGravity\'nin çekirdeği Rust ile yazılmıştır ve arayüzü sisteminizde zaten bulunan web görünümü çizer; uygulama içinde koca bir tarayıcı taşımaz: kurulum dosyası küçüktür, hızlı açılır ve daha az bellek kullanır.',

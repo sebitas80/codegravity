@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { ChevronDown, Check, X } from 'lucide-react'
-import { useNavigate } from 'react-router-dom'
 import { useSettingsStore } from '@/stores/settingsStore'
 import { useModelsStore, workingModels } from '@/stores/modelsStore'
 import { saveConfig, selectFolder } from '@/services/ipc-client'
@@ -64,7 +63,6 @@ function ProviderDropdown({ value, onChange }: { value: LLMProvider; onChange: (
 }
 
 export default function WelcomePage() {
-  const navigate = useNavigate()
   const store = useSettingsStore()
   const t = useT()
 
@@ -102,9 +100,9 @@ export default function WelcomePage() {
       const config = store.toConfig()
       const result = await saveConfig(config)
       if (result.success) {
-        store.loadFromConfig(config)
         setStatus({ type: 'success', msg: t('welcome.savedOpening') })
-        setTimeout(() => navigate('/editor'), 600)
+        // Being configured is what replaces this page with the editor.
+        setTimeout(() => store.loadFromConfig(config), 600)
       } else {
         setStatus({ type: 'error', msg: result.error ?? t('welcome.saveFailed') })
       }

@@ -259,7 +259,18 @@ export const enUi = {
   'agent.outsideWorkspace': 'Ignored, outside the open folder:',
   'agent.writeFailed': 'Could not write:',
   'explorer.opFailed': 'The operation could not be completed',
-  'settings.languageRestartHint': 'The code editor\'s own menus (find, right-click, command palette) switch language after restarting the app. They aren\'t translated into Hindi, Arabic or Indonesian.'
+  'settings.languageRestartHint': 'The code editor\'s own menus (find, right-click, command palette) switch language after restarting the app. They aren\'t translated into Hindi, Arabic or Indonesian.',
+  'menu.checkUpdates': 'Check for Updates…',
+  'update.available': 'Update available:',
+  'update.message': 'CodeGravity will download it, close, install it and open again. Your settings are kept.',
+  'update.install': 'Update now',
+  'update.later': 'Later',
+  'update.downloading': 'Downloading update…',
+  'update.upToDate': 'You have the latest version.',
+  'update.failed': 'Could not update:',
+  'update.saveFirst': 'Save or close the files with unsaved changes first.',
+  'settings.autoUpdate': 'Look for updates automatically',
+  'settings.autoUpdateHint': 'Asks GitHub for the latest version. No data about you is sent.'
 }
 
 const en: Locale = {
@@ -350,7 +361,8 @@ const en: Locale = {
         'Pick your AI provider, its model, and paste its API key (or Ollama\'s models folder). The eye icon reveals the key, the broom icon clears it.',
         'For tiered providers, choose Free or Paid to control which models are listed.',
         'Your API keys are stored encrypted on this computer, readable only by your user account. You can export them to a JSON file and import them on another computer — that file is not encrypted, so keep it private.',
-        'Log Out clears the saved workspace, API keys and provider settings on this device and takes you back to the welcome screen.'
+        'Log Out clears the saved workspace, API keys and provider settings on this device and takes you back to the welcome screen.',
+        'CodeGravity looks for new versions by itself and shows them in the status bar; one click downloads, installs and reopens the app. You can turn this off here, or check by hand in Help → Check for Updates. Every update is signed: one that doesn\'t come from the author is rejected.'
       ]},
       { heading: 'Speed & Memory', body: [
         'The core of CodeGravity is written in Rust and the interface is drawn by the web view that already comes with your system, so the app doesn\'t carry a whole browser inside: the installer is small, it opens quickly and it uses less memory.',

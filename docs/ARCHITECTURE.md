@@ -94,3 +94,10 @@ first. If you never picked a model by hand, the app follows the newest release o
 | `npm run check` | TypeScript types and the Rust unit tests. |
 | `npm run test:e2e` | Starts the built app with throwaway settings and uses it: git, files, terminal, agent, previews, shortcuts, encryption. Needs `npm run build` first. |
 | `npm run screenshots` | Takes the pictures of this documentation again. |
+
+## Updates
+
+The app asks for `latest.json` in the newest GitHub release and offers its installer when the version is
+higher. The updater (`src-tauri/src/update.rs`) only runs files signed with the author's key, whose public
+half is in `tauri.conf.json`. `npm run build` signs the installer and writes `app/latest.json` when that key
+is on the computer; without it the app builds the same, but installed copies won't take it as an update.

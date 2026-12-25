@@ -1,5 +1,4 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { useNavigate } from 'react-router-dom'
 import { X, Moon, Sun, ChevronDown, Check, Eye, EyeOff, BrushCleaning, LogOut, Download, Upload } from 'lucide-react'
 import { useSettingsStore, getDisplayModelStatus } from '@/stores/settingsStore'
 import { useModelsStore, modelsFor, workingModels } from '@/stores/modelsStore'
@@ -83,7 +82,6 @@ function DropdownField<T extends string>({
 
 export default function SettingsPanel({ onClose }: { onClose: () => void }) {
   const t = useT()
-  const navigate = useNavigate()
   const [confirmLogout, setConfirmLogout] = useState(false)
   const theme       = useSettingsStore(s => s.theme)
   const setTheme    = useSettingsStore(s => s.setTheme)
@@ -103,6 +101,7 @@ export default function SettingsPanel({ onClose }: { onClose: () => void }) {
   const setLanguage = useSettingsStore(s => s.setLanguage)
   const nickname    = useSettingsStore(s => s.nickname)
   const setNickname = useSettingsStore(s => s.setNickname)
+  const autoUpdate  = useSettingsStore(s => s.autoUpdate)
 
   const liveModels   = useModelsStore(s => s.byProvider)
   const refreshModels = useModelsStore(s => s.refresh)
@@ -242,7 +241,6 @@ export default function SettingsPanel({ onClose }: { onClose: () => void }) {
     useAgentStore.setState({ recordHistory: [] })
     useSettingsStore.getState().logout()
     onClose()
-    navigate('/')
   }
 
   /**
@@ -359,6 +357,20 @@ export default function SettingsPanel({ onClose }: { onClose: () => void }) {
             <DropdownField label={t('settings.language')} options={LANGUAGES} value={language} onChange={handleLanguage} />
             <p className="mt-1.5 text-[11px] text-fg-muted">{t('settings.languageRestartHint')}</p>
           </div>
+
+          {/* Updates */}
+          <label className="flex items-start gap-2 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={autoUpdate}
+              onChange={e => { useSettingsStore.setState({ autoUpdate: e.target.checked }); void persist() }}
+              className="mt-0.5 accent-[#007acc]"
+            />
+            <span>
+              <span className="block text-xs text-fg-primary">{t('settings.autoUpdate')}</span>
+              <span className="block mt-0.5 text-[11px] text-fg-muted">{t('settings.autoUpdateHint')}</span>
+            </span>
+          </label>
 
           {/* Agent Nickname */}
           <div>

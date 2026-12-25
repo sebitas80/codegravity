@@ -20,13 +20,14 @@
   Cohere, xAI, Hugging Face, Perplexity, y modelos locales con Ollama. Usás tus propias claves.
 - **Aprobás cada cambio.** El agente primero muestra las diferencias, y todo se puede deshacer después.
 - **Los modelos nuevos aparecen solos,** sin actualizar la app.
+- **Se actualiza sola.** Avisa cuando hay una versión nueva y la instala con un clic.
 - **Liviano.** El motor está escrito en Rust y no lleva un navegador adentro.
 
 ### La versión 0.2 (Rust) comparada con la 0.1 (Electron)
 
 | | 0.1 (Electron) | 0.2 (Rust) |
 |---|---|---|
-| Instalador | 81,4 MB | **7,2 MB** |
+| Instalador | 81,4 MB | **7,5 MB** |
 | Espacio en disco | 262 MB | **15 MB** |
 | Desde que lo abrís hasta poder usarlo | 0,94 s | **0,54 s** |
 | Memoria en reposo | 305 MB | **150 MB** |
@@ -104,7 +105,7 @@ La interfaz, la documentación de la app y la lista de atajos están en 14 idiom
 
 ## Primeros pasos
 
-1. Descargá `CodeGravity-Setup-0.2.1.exe` de la
+1. Descargá `CodeGravity-Setup-0.2.2.exe` de la
    [última versión](https://github.com/sebitas80/codegravity/releases/latest) y ejecutalo. Se instala solo
    para tu usuario, sin pedir permisos de administrador.
 2. El instalador no está firmado, así que Windows puede mostrar "Windows protegió su PC". Elegí **Más
@@ -148,8 +149,8 @@ La lista completa está en **Ayuda → Atajos de teclado**.
 - **Las claves** se guardan cifradas con la protección de Windows. Solo tu usuario en tu computadora puede
   leerlas.
 - **Tu código** va únicamente al proveedor de IA que elijas, y solo cuando usás el agente.
-- **Sin telemetría.** Aparte de tu proveedor, la app solo consulta models.dev por la lista de modelos, sin
-  claves ni datos personales.
+- **Sin telemetría.** Aparte de tu proveedor, la app solo consulta models.dev, por la lista de modelos,
+  y GitHub, por si hay una versión nueva (se apaga en **Configuración**). No envía claves ni datos personales.
 - La configuración está en `~/.codegravity`. **Configuración → Cerrar sesión** la borra.
 
 ## Compilarlo vos

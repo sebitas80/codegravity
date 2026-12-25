@@ -7,16 +7,16 @@ import type { Language } from '@/types'
  * Hindi, Arabic and Indonesian have no Monaco translation and stay in English.
  */
 const LOADERS: Partial<Record<Language, () => Promise<unknown>>> = {
-  es: () => import('monaco-editor/esm/nls.messages.es.js'),
-  fr: () => import('monaco-editor/esm/nls.messages.fr.js'),
-  de: () => import('monaco-editor/esm/nls.messages.de.js'),
-  pt: () => import('monaco-editor/esm/nls.messages.pt-br.js'),
-  zh: () => import('monaco-editor/esm/nls.messages.zh-cn.js'),
-  ru: () => import('monaco-editor/esm/nls.messages.ru.js'),
-  ja: () => import('monaco-editor/esm/nls.messages.ja.js'),
-  ko: () => import('monaco-editor/esm/nls.messages.ko.js'),
-  it: () => import('monaco-editor/esm/nls.messages.it.js'),
-  tr: () => import('monaco-editor/esm/nls.messages.tr.js')
+  es: () => import('monaco-editor/nls/lang/es.js'),
+  fr: () => import('monaco-editor/nls/lang/fr.js'),
+  de: () => import('monaco-editor/nls/lang/de.js'),
+  pt: () => import('monaco-editor/nls/lang/pt-br.js'),
+  zh: () => import('monaco-editor/nls/lang/zh-cn.js'),
+  ru: () => import('monaco-editor/nls/lang/ru.js'),
+  ja: () => import('monaco-editor/nls/lang/ja.js'),
+  ko: () => import('monaco-editor/nls/lang/ko.js'),
+  it: () => import('monaco-editor/nls/lang/it.js'),
+  tr: () => import('monaco-editor/nls/lang/tr.js')
 }
 
 export async function loadMonacoLocale(language: Language): Promise<void> {

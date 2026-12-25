@@ -260,7 +260,18 @@ const zh: Locale = {
     'agent.outsideWorkspace': '已忽略（位于打开的文件夹之外）：',
     'agent.writeFailed': '无法写入：',
     'explorer.opFailed': '无法完成该操作',
-    'settings.languageRestartHint': '代码编辑器自带的菜单（查找、右键菜单、命令面板）会在重启应用后切换语言。它们没有印地语、阿拉伯语和印尼语版本。'
+    'settings.languageRestartHint': '代码编辑器自带的菜单（查找、右键菜单、命令面板）会在重启应用后切换语言。它们没有印地语、阿拉伯语和印尼语版本。',
+    'menu.checkUpdates': '检查更新…',
+    'update.available': '有可用更新：',
+    'update.message': 'CodeGravity 将下载更新、关闭、安装并重新打开。您的设置会保留。',
+    'update.install': '立即更新',
+    'update.later': '稍后',
+    'update.downloading': '正在下载更新…',
+    'update.upToDate': '您使用的是最新版本。',
+    'update.failed': '无法更新：',
+    'update.saveFirst': '请先保存或关闭有未保存更改的文件。',
+    'settings.autoUpdate': '自动检查更新',
+    'settings.autoUpdateHint': '向 GitHub 查询最新版本，不会发送您的任何数据。'
   },
   docs: {
     title: '文档',
@@ -347,7 +358,8 @@ const zh: Locale = {
         '选择 AI 提供商和模型，并粘贴其 API 密钥（或 Ollama 的模型文件夹）。眼睛图标显示密钥，扫帚图标清除密钥。',
         '对于有套餐区分的提供商，选择“免费”或“付费”来控制列出的模型。',
         '你的 API 密钥在这台电脑上加密保存，只有你的用户账户能读取。你可以把它们导出为 JSON 文件，再在另一台电脑上导入 — 该文件未加密，请妥善保管。',
-        '“退出登录”会清除此设备上保存的工作区、API 密钥和提供商设置，并返回欢迎页面。'
+        '“退出登录”会清除此设备上保存的工作区、API 密钥和提供商设置，并返回欢迎页面。',
+        'CodeGravity 会自动查找新版本并显示在状态栏；单击即可下载、安装并重新打开应用。您可以在此关闭该功能，或在“帮助 → 检查更新”中手动检查。每个更新都有签名：不是来自作者的更新会被拒绝。'
       ]},
       { heading: '速度与内存', body: [
         'CodeGravity 的核心使用 Rust 编写，界面由系统自带的网页视图呈现，因此应用无需内置整个浏览器：安装包小、启动快、占用内存更少。',

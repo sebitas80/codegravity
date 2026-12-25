@@ -260,7 +260,18 @@ const it: Locale = {
     'agent.outsideWorkspace': 'Ignorato perché fuori dalla cartella aperta:',
     'agent.writeFailed': 'Impossibile scrivere:',
     'explorer.opFailed': 'Impossibile completare l\'operazione',
-    'settings.languageRestartHint': 'I menu propri dell\'editor di codice (ricerca, clic destro, riquadro comandi) cambiano lingua dopo il riavvio dell\'app. Non sono tradotti in hindi, arabo e indonesiano.'
+    'settings.languageRestartHint': 'I menu propri dell\'editor di codice (ricerca, clic destro, riquadro comandi) cambiano lingua dopo il riavvio dell\'app. Non sono tradotti in hindi, arabo e indonesiano.',
+    'menu.checkUpdates': 'Cerca aggiornamenti…',
+    'update.available': 'Aggiornamento disponibile:',
+    'update.message': 'CodeGravity lo scaricherà, si chiuderà, lo installerà e si riaprirà. Le impostazioni restano.',
+    'update.install': 'Aggiorna ora',
+    'update.later': 'Più tardi',
+    'update.downloading': 'Download dell\'aggiornamento…',
+    'update.upToDate': 'Hai l\'ultima versione.',
+    'update.failed': 'Impossibile aggiornare:',
+    'update.saveFirst': 'Prima salva o chiudi i file con modifiche non salvate.',
+    'settings.autoUpdate': 'Cerca aggiornamenti automaticamente',
+    'settings.autoUpdateHint': 'Chiede a GitHub l\'ultima versione. Nessun tuo dato viene inviato.'
   },
   docs: {
     title: 'Documentazione',
@@ -347,7 +358,8 @@ const it: Locale = {
         'Scegli il provider IA, il suo modello e incolla la chiave API (o la cartella dei modelli di Ollama). L\'icona dell\'occhio mostra la chiave, quella della scopa la cancella.',
         'Per i provider con piani, scegli Gratuito o A pagamento per controllare quali modelli vengono elencati.',
         'Le chiavi API sono salvate cifrate su questo computer e solo il tuo account utente può leggerle. Puoi esportarle in un file JSON e importarle su un altro computer — quel file non è cifrato, quindi tienilo privato.',
-        'Esci cancella l\'area di lavoro, le chiavi API e le impostazioni dei provider salvate su questo dispositivo e ti riporta alla schermata di benvenuto.'
+        'Esci cancella l\'area di lavoro, le chiavi API e le impostazioni dei provider salvate su questo dispositivo e ti riporta alla schermata di benvenuto.',
+        'CodeGravity cerca da solo le nuove versioni e le mostra nella barra di stato; un clic scarica, installa e riapre l\'app. Puoi disattivarlo qui, o controllare a mano in Guida → Cerca aggiornamenti. Ogni aggiornamento è firmato: quello che non viene dall\'autore è rifiutato.'
       ]},
       { heading: 'Velocità e memoria', body: [
         'Il cuore di CodeGravity è scritto in Rust e l\'interfaccia è mostrata dal componente web già presente nel tuo sistema, quindi l\'app non si porta dentro un intero browser: l\'installer è piccolo, si apre in fretta e usa meno memoria.',

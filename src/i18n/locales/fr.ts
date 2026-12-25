@@ -260,7 +260,18 @@ const fr: Locale = {
     'agent.outsideWorkspace': 'Ignoré, hors du dossier ouvert :',
     'agent.writeFailed': 'Écriture impossible :',
     'explorer.opFailed': 'L\'opération n\'a pas pu être effectuée',
-    'settings.languageRestartHint': 'Les menus propres à l\'éditeur de code (recherche, clic droit, palette de commandes) changent de langue après le redémarrage de l\'application. Ils ne sont pas traduits en hindi, arabe ni indonésien.'
+    'settings.languageRestartHint': 'Les menus propres à l\'éditeur de code (recherche, clic droit, palette de commandes) changent de langue après le redémarrage de l\'application. Ils ne sont pas traduits en hindi, arabe ni indonésien.',
+    'menu.checkUpdates': 'Rechercher des mises à jour…',
+    'update.available': 'Mise à jour disponible :',
+    'update.message': 'CodeGravity va la télécharger, se fermer, l\'installer et se rouvrir. Vos réglages sont conservés.',
+    'update.install': 'Mettre à jour',
+    'update.later': 'Plus tard',
+    'update.downloading': 'Téléchargement de la mise à jour…',
+    'update.upToDate': 'Vous avez la dernière version.',
+    'update.failed': 'Mise à jour impossible :',
+    'update.saveFirst': 'Enregistrez ou fermez d\'abord les fichiers modifiés.',
+    'settings.autoUpdate': 'Rechercher les mises à jour automatiquement',
+    'settings.autoUpdateHint': 'Demande à GitHub la dernière version. Aucune donnée vous concernant n\'est envoyée.'
   },
   docs: {
     title: 'Documentation',
@@ -347,7 +358,8 @@ const fr: Locale = {
         'Choisissez votre fournisseur IA, son modèle, et collez sa clé API (ou le dossier de modèles d\'Ollama). L\'icône en forme d\'œil affiche la clé, celle du balai l\'efface.',
         'Pour les fournisseurs avec niveaux, choisissez Gratuit ou Payant pour contrôler les modèles listés.',
         'Vos clés API sont enregistrées chiffrées sur cet ordinateur, lisibles uniquement par votre compte utilisateur. Vous pouvez les exporter dans un fichier JSON et les importer sur un autre ordinateur — ce fichier n\'est pas chiffré, gardez-le privé.',
-        'Se déconnecter efface le dossier de travail, les clés API et les réglages de fournisseur enregistrés sur cet appareil, puis vous ramène à l\'écran d\'accueil.'
+        'Se déconnecter efface le dossier de travail, les clés API et les réglages de fournisseur enregistrés sur cet appareil, puis vous ramène à l\'écran d\'accueil.',
+        'CodeGravity recherche lui-même les nouvelles versions et les affiche dans la barre d\'état ; un clic télécharge, installe et rouvre l\'application. Vous pouvez le désactiver ici, ou vérifier à la main dans Aide → Rechercher des mises à jour. Chaque mise à jour est signée : celle qui ne vient pas de l\'auteur est refusée.'
       ]},
       { heading: 'Vitesse et mémoire', body: [
         'Le cœur de CodeGravity est écrit en Rust et l\'interface est affichée par le composant web déjà présent dans votre système : l\'application n\'embarque pas un navigateur entier. L\'installateur est léger, l\'ouverture rapide et la mémoire utilisée réduite.',

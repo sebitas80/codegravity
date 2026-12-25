@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
-import { GitBranch, Radio } from 'lucide-react'
+import { ArrowDownCircle, GitBranch, Radio } from 'lucide-react'
 import { useT } from '@/i18n/useT'
 import { PROVIDER_ACCENT_COLORS } from '@/ai/providers'
 import { useEditorStore } from '@/stores/editorStore'
 import { useLiveServerStore } from '@/stores/liveServerStore'
 import { useExplorerStore } from '@/stores/explorerStore'
+import { useUpdateStore } from '@/stores/updateStore'
 import { relativeTo } from '@/utils/path'
 import type { LLMProvider } from '@/types'
 import ContextMenu, { type ContextMenuEntry } from './ContextMenu'
@@ -51,6 +52,9 @@ function LiveServerToggle({ workspacePath }: { workspacePath: string }) {
 export default function StatusBar({ workspacePath, provider, username }: StatusBarProps) {
   const t = useT()
   const color = PROVIDER_ACCENT_COLORS[provider as LLMProvider] ?? '#9d9d9d'
+
+  const newVersion = useUpdateStore(s => s.version)
+  const updating   = useUpdateStore(s => s.status === 'downloading' ? s.percent : null)
 
   const [branch, setBranch] = useState('')
   const [branches, setBranches] = useState<string[]>([])
@@ -108,6 +112,15 @@ export default function StatusBar({ workspacePath, provider, username }: StatusB
         <LiveServerToggle workspacePath={workspacePath} />
       </div>
       <div className="flex items-center gap-4">
+        {newVersion && (
+          <button
+            onClick={() => useUpdateStore.getState().openDialog()}
+            className="flex items-center gap-1 text-success font-medium hover:opacity-80 transition-opacity"
+          >
+            <ArrowDownCircle size={12} />
+            <span>{updating === null ? `${t('update.available')} ${newVersion}` : `${t('update.downloading')} ${updating}%`}</span>
+          </button>
+        )}
         <span style={{ color: color }} className="font-medium">
           ● {provider.toUpperCase()}
         </span>

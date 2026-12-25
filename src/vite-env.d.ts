@@ -1,7 +1,7 @@
 /// <reference types="vite/client" />
 
 // Monaco's per-language UI strings: side-effect modules that set globalThis._VSCODE_NLS_MESSAGES.
-declare module 'monaco-editor/esm/nls.messages.*.js'
+declare module 'monaco-editor/nls/lang/*.js'
 
 /** The file icons the app uses, picked at build time (see vite.config.ts). */
 declare module 'virtual:file-icons' {

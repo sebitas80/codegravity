@@ -260,7 +260,18 @@ const de: Locale = {
     'agent.outsideWorkspace': 'Ignoriert, außerhalb des geöffneten Ordners:',
     'agent.writeFailed': 'Schreiben nicht möglich:',
     'explorer.opFailed': 'Der Vorgang konnte nicht abgeschlossen werden',
-    'settings.languageRestartHint': 'Die eigenen Menüs des Code-Editors (Suche, Rechtsklick, Befehlspalette) wechseln die Sprache nach einem Neustart der App. Für Hindi, Arabisch und Indonesisch gibt es keine Übersetzung.'
+    'settings.languageRestartHint': 'Die eigenen Menüs des Code-Editors (Suche, Rechtsklick, Befehlspalette) wechseln die Sprache nach einem Neustart der App. Für Hindi, Arabisch und Indonesisch gibt es keine Übersetzung.',
+    'menu.checkUpdates': 'Nach Updates suchen…',
+    'update.available': 'Update verfügbar:',
+    'update.message': 'CodeGravity lädt es herunter, schließt sich, installiert es und öffnet sich wieder. Deine Einstellungen bleiben erhalten.',
+    'update.install': 'Jetzt aktualisieren',
+    'update.later': 'Später',
+    'update.downloading': 'Update wird heruntergeladen…',
+    'update.upToDate': 'Du hast die neueste Version.',
+    'update.failed': 'Update fehlgeschlagen:',
+    'update.saveFirst': 'Speichere oder schließe zuerst die Dateien mit ungespeicherten Änderungen.',
+    'settings.autoUpdate': 'Automatisch nach Updates suchen',
+    'settings.autoUpdateHint': 'Fragt GitHub nach der neuesten Version. Es werden keine Daten über dich gesendet.'
   },
   docs: {
     title: 'Dokumentation',
@@ -347,7 +358,8 @@ const de: Locale = {
         'Wählen Sie Ihren KI-Anbieter und dessen Modell, und fügen Sie den API-Schlüssel ein (oder bei Ollama den Modellordner). Das Augensymbol zeigt den Schlüssel an, das Besensymbol löscht ihn.',
         'Wählen Sie bei Anbietern mit Tarifen Kostenlos oder Bezahlt, um festzulegen, welche Modelle aufgelistet werden.',
         'Ihre API-Schlüssel werden auf diesem Computer verschlüsselt gespeichert und sind nur für Ihr Benutzerkonto lesbar. Sie können sie in eine JSON-Datei exportieren und auf einem anderen Computer importieren — diese Datei ist nicht verschlüsselt, halten Sie sie privat.',
-        'Abmelden löscht den gespeicherten Arbeitsordner, die API-Schlüssel und die Anbietereinstellungen auf diesem Gerät und bringt Sie zurück zum Willkommensbildschirm.'
+        'Abmelden löscht den gespeicherten Arbeitsordner, die API-Schlüssel und die Anbietereinstellungen auf diesem Gerät und bringt Sie zurück zum Willkommensbildschirm.',
+        'CodeGravity sucht selbst nach neuen Versionen und zeigt sie in der Statusleiste; ein Klick lädt sie herunter, installiert sie und öffnet die App wieder. Das lässt sich hier abschalten, oder du suchst von Hand unter Hilfe → Nach Updates suchen. Jedes Update ist signiert: Eines, das nicht vom Autor stammt, wird abgelehnt.'
       ]},
       { heading: 'Tempo und Speicher', body: [
         'Der Kern von CodeGravity ist in Rust geschrieben, und die Oberfläche wird von der Web-Ansicht dargestellt, die dein System bereits mitbringt. Die App enthält also keinen kompletten Browser: Das Installationsprogramm ist klein, sie startet schnell und braucht weniger Speicher.',

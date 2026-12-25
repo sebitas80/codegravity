@@ -1,6 +1,6 @@
 [package]
 name = "codegravity"
-version = "0.2.1"
+version = "0.2.2"
 description = "A fast, open-source code editor with a multi-provider AI agent"
 authors = ["CodeGravity"]
 license = "AGPL-3.0-only"
@@ -12,6 +12,7 @@ tauri-build = { version = "2", features = [] }
 [dependencies]
 tauri = { version = "2", features = [] }
 tauri-plugin-dialog = "2"
+tauri-plugin-updater = { version = "2", default-features = false, features = ["native-tls"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order", "raw_value"] }
 tokio = { version = "1", features = ["net", "io-util", "time", "process", "sync", "rt", "macros"] }

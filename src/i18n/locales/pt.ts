@@ -260,7 +260,18 @@ const pt: Locale = {
     'agent.outsideWorkspace': 'Ignorado por estar fora da pasta aberta:',
     'agent.writeFailed': 'Não foi possível gravar:',
     'explorer.opFailed': 'Não foi possível concluir a operação',
-    'settings.languageRestartHint': 'Os menus próprios do editor de código (busca, clique direito, paleta de comandos) mudam de idioma depois de reiniciar o app. Eles não são traduzidos para hindi, árabe nem indonésio.'
+    'settings.languageRestartHint': 'Os menus próprios do editor de código (busca, clique direito, paleta de comandos) mudam de idioma depois de reiniciar o app. Eles não são traduzidos para hindi, árabe nem indonésio.',
+    'menu.checkUpdates': 'Verificar atualizações…',
+    'update.available': 'Atualização disponível:',
+    'update.message': 'O CodeGravity vai baixá-la, fechar, instalar e abrir de novo. Suas configurações são mantidas.',
+    'update.install': 'Atualizar agora',
+    'update.later': 'Mais tarde',
+    'update.downloading': 'Baixando atualização…',
+    'update.upToDate': 'Você tem a versão mais recente.',
+    'update.failed': 'Não foi possível atualizar:',
+    'update.saveFirst': 'Primeiro salve ou feche os arquivos com alterações não salvas.',
+    'settings.autoUpdate': 'Verificar atualizações automaticamente',
+    'settings.autoUpdateHint': 'Consulta no GitHub qual é a última versão. Nenhum dado seu é enviado.'
   },
   docs: {
     title: 'Documentação',
@@ -347,7 +358,8 @@ const pt: Locale = {
         'Escolha seu provedor de IA, o modelo dele, e cole a chave de API (ou a pasta de modelos do Ollama). O ícone de olho mostra a chave, o de vassoura a apaga.',
         'Para provedores com níveis, escolha Gratuito ou Pago para controlar quais modelos são listados.',
         'Suas chaves de API ficam salvas criptografadas neste computador, legíveis apenas pela sua conta de usuário. Você pode exportá-las para um arquivo JSON e importá-las em outro computador — esse arquivo não é criptografado, então mantenha-o privado.',
-        'Sair apaga a pasta de trabalho, as chaves de API e as configurações de provedor salvas neste dispositivo e leva você de volta à tela de boas-vindas.'
+        'Sair apaga a pasta de trabalho, as chaves de API e as configurações de provedor salvas neste dispositivo e leva você de volta à tela de boas-vindas.',
+        'O CodeGravity procura novas versões sozinho e as mostra na barra de status; um clique baixa, instala e reabre o aplicativo. Você pode desativar isso aqui, ou verificar manualmente em Ajuda → Verificar atualizações. Cada atualização é assinada: a que não vem do autor é rejeitada.'
       ]},
       { heading: 'Velocidade e memória', body: [
         'O núcleo do CodeGravity é escrito em Rust e a interface é exibida pelo componente web que já vem no seu sistema, então o app não carrega um navegador inteiro: o instalador é pequeno, ele abre rápido e usa menos memória.',

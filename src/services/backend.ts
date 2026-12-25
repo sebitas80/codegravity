@@ -104,6 +104,13 @@ const api: BackendAPI = {
   recordPreviewStart: (root, before, after) => invoke('record_preview_start', { root, before, after }),
   recordPreviewStop: () => invoke('record_preview_stop'),
 
+  updateCheck: () => invoke('update_check'),
+  updateInstall: listener => {
+    const onProgress = new Channel<{ downloaded: number; total: number | null }>()
+    onProgress.onmessage = p => listener(p.downloaded, p.total)
+    return invoke('update_install', { onProgress })
+  },
+
   windowReady: () => send('window_ready'),
   minimizeWindow: () => send('window_minimize'),
   maximizeWindow: () => send('window_maximize'),

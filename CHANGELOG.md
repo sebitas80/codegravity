@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.2 — 2026-12-25
+
+### Added
+- CodeGravity looks for new versions by itself and installs them with one click. Updates are signed: any that
+  doesn't come from the author is rejected. It can be turned off in Settings.
+
+### Security
+- Replaced or updated every library with known vulnerabilities (`xlsx`, `dompurify`, `react-router`, `vite`).
+
 ## 0.2.1 — 2026-12-25
 
 ### Changed

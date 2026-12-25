@@ -260,7 +260,18 @@ const id: Locale = {
     'agent.outsideWorkspace': 'Diabaikan karena di luar folder yang dibuka:',
     'agent.writeFailed': 'Tidak dapat menulis:',
     'explorer.opFailed': 'Operasi tidak dapat diselesaikan',
-    'settings.languageRestartHint': 'Menu bawaan editor kode (cari, klik kanan, palet perintah) berganti bahasa setelah aplikasi dimulai ulang. Menu ini tidak diterjemahkan ke bahasa Hindi, Arab, dan Indonesia.'
+    'settings.languageRestartHint': 'Menu bawaan editor kode (cari, klik kanan, palet perintah) berganti bahasa setelah aplikasi dimulai ulang. Menu ini tidak diterjemahkan ke bahasa Hindi, Arab, dan Indonesia.',
+    'menu.checkUpdates': 'Periksa pembaruan…',
+    'update.available': 'Pembaruan tersedia:',
+    'update.message': 'CodeGravity akan mengunduhnya, menutup diri, memasangnya, lalu terbuka lagi. Pengaturan Anda tetap tersimpan.',
+    'update.install': 'Perbarui sekarang',
+    'update.later': 'Nanti',
+    'update.downloading': 'Mengunduh pembaruan…',
+    'update.upToDate': 'Anda memakai versi terbaru.',
+    'update.failed': 'Tidak dapat memperbarui:',
+    'update.saveFirst': 'Simpan atau tutup dulu berkas dengan perubahan yang belum disimpan.',
+    'settings.autoUpdate': 'Periksa pembaruan secara otomatis',
+    'settings.autoUpdateHint': 'Menanyakan versi terbaru ke GitHub. Tidak ada data Anda yang dikirim.'
   },
   docs: {
     title: 'Dokumentasi',
@@ -347,7 +358,8 @@ const id: Locale = {
         'Pilih penyedia AI dan modelnya, lalu tempel kunci API-nya (atau folder model Ollama). Ikon mata menampilkan kunci, ikon sapu menghapusnya.',
         'Untuk penyedia yang punya paket, pilih Gratis atau Berbayar untuk mengatur model mana yang ditampilkan.',
         'Kunci API Anda disimpan terenkripsi di komputer ini dan hanya bisa dibaca oleh akun pengguna Anda. Anda bisa mengekspornya ke file JSON dan mengimpornya di komputer lain — file itu tidak terenkripsi, jadi jaga kerahasiaannya.',
-        'Keluar menghapus ruang kerja, kunci API, dan pengaturan penyedia yang tersimpan di perangkat ini, lalu membawa Anda kembali ke layar sambutan.'
+        'Keluar menghapus ruang kerja, kunci API, dan pengaturan penyedia yang tersimpan di perangkat ini, lalu membawa Anda kembali ke layar sambutan.',
+        'CodeGravity mencari versi baru sendiri dan menampilkannya di bilah status; satu klik mengunduh, memasang, dan membuka lagi aplikasinya. Anda bisa mematikannya di sini, atau memeriksa manual di Bantuan → Periksa pembaruan. Setiap pembaruan ditandatangani: yang bukan dari pembuatnya ditolak.'
       ]},
       { heading: 'Kecepatan & Memori', body: [
         'Inti CodeGravity ditulis dengan Rust dan antarmukanya ditampilkan oleh web view yang sudah ada di sistem Anda, jadi aplikasi ini tidak membawa peramban utuh di dalamnya: penginstalnya kecil, cepat terbuka, dan memakai lebih sedikit memori.',

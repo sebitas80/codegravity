@@ -260,7 +260,18 @@ const es: Locale = {
     'agent.outsideWorkspace': 'Ignorado por estar fuera de la carpeta abierta:',
     'agent.writeFailed': 'No se pudo escribir:',
     'explorer.opFailed': 'No se pudo completar la operación',
-    'settings.languageRestartHint': 'Los menús propios del editor de código (buscar, clic derecho, paleta de comandos) cambian de idioma al reiniciar la app. No están traducidos al hindi, árabe ni indonesio.'
+    'settings.languageRestartHint': 'Los menús propios del editor de código (buscar, clic derecho, paleta de comandos) cambian de idioma al reiniciar la app. No están traducidos al hindi, árabe ni indonesio.',
+    'menu.checkUpdates': 'Buscar actualizaciones…',
+    'update.available': 'Actualización disponible:',
+    'update.message': 'CodeGravity la descarga, se cierra, la instala y se vuelve a abrir. Tu configuración se conserva.',
+    'update.install': 'Actualizar ahora',
+    'update.later': 'Más tarde',
+    'update.downloading': 'Descargando actualización…',
+    'update.upToDate': 'Tenés la última versión.',
+    'update.failed': 'No se pudo actualizar:',
+    'update.saveFirst': 'Primero guardá o cerrá los archivos con cambios sin guardar.',
+    'settings.autoUpdate': 'Buscar actualizaciones automáticamente',
+    'settings.autoUpdateHint': 'Consulta en GitHub cuál es la última versión. No se envía ningún dato tuyo.'
   },
   docs: {
     title: 'Documentación',
@@ -347,7 +358,8 @@ const es: Locale = {
         'Elegí tu proveedor de IA, su modelo, y pegá su API key (o la carpeta de modelos de Ollama). El ícono del ojo muestra la key, el de la escoba la borra.',
         'Para los proveedores con planes, elegí Gratis o Pago para controlar qué modelos se listan.',
         'Tus API keys se guardan cifradas en esta computadora y solo tu usuario puede leerlas. Podés exportarlas a un archivo JSON e importarlas en otra computadora — ese archivo no está cifrado, así que guardalo en privado.',
-        'Cerrar sesión borra la carpeta de trabajo, las API keys y la configuración de proveedores guardadas en este equipo, y te lleva de vuelta a la pantalla de bienvenida.'
+        'Cerrar sesión borra la carpeta de trabajo, las API keys y la configuración de proveedores guardadas en este equipo, y te lleva de vuelta a la pantalla de bienvenida.',
+        'CodeGravity busca versiones nuevas por su cuenta y las muestra en la barra de estado; con un clic se descarga, se instala y se vuelve a abrir. Podés desactivarlo acá, o buscar a mano en Ayuda → Buscar actualizaciones. Cada actualización va firmada: si no viene del autor, se rechaza.'
       ]},
       { heading: 'Velocidad y Memoria', body: [
         'El motor de CodeGravity está escrito en Rust y la interfaz la dibuja el visor web que ya trae tu sistema, así que la app no lleva un navegador entero adentro: el instalador pesa poco, abre rápido y usa menos memoria.',

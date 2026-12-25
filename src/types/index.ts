@@ -22,6 +22,7 @@ export interface AppConfig {
   ollamaAutoConnect?: boolean
   theme: Theme
   language: Language
+  autoUpdate?: boolean
   createdAt: number
   savedAt?: number
 }
@@ -146,6 +147,12 @@ export interface BackendAPI {
   // Agent Record — before/after live preview server
   recordPreviewStart: (root: string, before: Record<string, string>, after: Record<string, string>) => Promise<{ success: boolean; port: number; error?: string }>
   recordPreviewStop: () => Promise<{ success: boolean }>
+
+  // Updates
+  /** `version` is null when this is already the latest one. */
+  updateCheck:   () => Promise<{ success: boolean; version?: string | null; error?: string }>
+  /** Installs the version found by the last check and reopens the app. Only returns if it fails. */
+  updateInstall: (onProgress: (downloaded: number, total: number | null) => void) => Promise<{ success: boolean; error?: string }>
 
   // Window
   /** The first screen is painted: the window, hidden until now, can appear. */

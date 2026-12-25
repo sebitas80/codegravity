@@ -23,6 +23,8 @@ interface SettingsState {
   modelStatus: Partial<Record<LLMProvider, Record<string, ModelHealth>>>
   theme: Theme
   language: Language
+  /** Look for new versions of the app in the background. */
+  autoUpdate: boolean
   isConfigured: boolean
 
   setUsername: (v: string) => void
@@ -101,6 +103,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
   theme: 'dark',
   // First run: follow the OS language when we have a translation for it.
   language: detectSystemLanguage(),
+  autoUpdate: true,
   isConfigured: false,
 
   setUsername: (v) => set({ username: v }),
@@ -144,6 +147,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
     modelStatus: config.modelStatus ?? {},
     theme: config.theme ?? 'dark',
     language: config.language ?? detectSystemLanguage(),
+    autoUpdate: config.autoUpdate ?? true,
     isConfigured: true
   }),
 
@@ -172,6 +176,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
     modelStatus: get().modelStatus,
     theme: get().theme,
     language: get().language,
+    autoUpdate: get().autoUpdate,
     createdAt: Date.now()
   })
 }))

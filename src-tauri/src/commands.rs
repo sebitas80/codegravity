@@ -44,6 +44,8 @@ pub fn handler() -> impl Fn(Invoke<Wry>) -> bool + Send + Sync + 'static {
         crate::live_server::live_server_stop,
         crate::record_preview::record_preview_start,
         crate::record_preview::record_preview_stop,
+        crate::update::update_check,
+        crate::update::update_install,
         crate::window::window_ready,
         crate::window::window_minimize,
         crate::window::window_maximize,

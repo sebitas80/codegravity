@@ -31,8 +31,20 @@ function fileIcons(): Plugin {
   }
 }
 
+/** Monaco carries its own copy of DOMPurify, behind on security fixes: the app uses the package instead. */
+function patchedDompurify(): Plugin {
+  return {
+    name: 'patched-dompurify',
+    enforce: 'pre',
+    resolveId(source, importer) {
+      if (source.endsWith('/dompurify/dompurify.js') && importer?.includes('monaco-editor')) return this.resolve('dompurify', undefined, { skipSelf: true })
+    }
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), fileIcons()],
+  plugins: [patchedDompurify(), react(), fileIcons()],
+
   resolve: { alias: { '@': root('./src') } },
   define: { __APP_VERSION__: JSON.stringify(process.env.npm_package_version ?? JSON.parse(readFileSync(root('./package.json'), 'utf-8')).version) },
   clearScreen: false,
