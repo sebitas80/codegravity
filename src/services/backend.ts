@@ -53,6 +53,9 @@ function send(command: string, args?: Record<string, unknown>) {
 /** Keystrokes must reach the shell in the order they were typed, and simultaneous calls don't guarantee one. */
 let lastWrite: Promise<unknown> = Promise.resolve()
 
+/** Language servers count on it too: an edit that overtakes another leaves them with a different text. */
+let lastMessage: Promise<unknown> = Promise.resolve()
+
 const api: BackendAPI = {
   saveConfig: config => invoke('config_save', { config }),
   loadConfig: () => invoke('config_load'),
@@ -110,6 +113,25 @@ const api: BackendAPI = {
 
   agentRun: (command, cwd, requestId) => invoke('agent_run', { command, cwd, requestId }),
   agentRunStop: requestId => invoke('agent_run_stop', { requestId }),
+
+  lspInstalled: program => invoke('lsp_installed', { program }),
+  lspStart: (id, program, args, cwd, listener) => {
+    const onMessage = new Channel<string>()
+    onMessage.onmessage = listener
+    return invoke('lsp_start', { id, program, args, cwd, onMessage })
+  },
+  lspSend: (id, message) => {
+    lastMessage = lastMessage.then(() => invoke('lsp_send', { id, message })).catch(err => console.error('lsp_send', err))
+  },
+  lspStop: id => send('lsp_stop', { id }),
+
+  extSearch: (query, category) => invoke('ext_search', { query, category }),
+  extInstall: id => invoke('ext_install', { id }),
+  extInstallFile: path => invoke('ext_install_file', { path }),
+  extPickFile: () => invoke('ext_pick_file'),
+  extList: () => invoke('ext_list'),
+  extRead: (id, path) => invoke('ext_read', { id, path }),
+  extRemove: id => invoke('ext_remove', { id }),
 
   updateCheck: () => invoke('update_check'),
   updateInstall: listener => {

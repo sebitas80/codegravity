@@ -65,11 +65,11 @@ export async function launch(name, port, config) {
     return null
   }
   const CODES = { ',': 'Comma', '`': 'Backquote', PageDown: 'PageDown', PageUp: 'PageUp', Enter: 'Enter', Escape: 'Escape' }
-  const VK = { ',': 188, '`': 192, PageDown: 34, PageUp: 33, Enter: 13, Escape: 27, Backspace: 8 }
+  const VK = { ',': 188, '`': 192, PageDown: 34, PageUp: 33, Enter: 13, Escape: 27, Backspace: 8, Home: 36, End: 35, ArrowRight: 39, ArrowDown: 40 }
   async function key(k, mods = '') {
     const modifiers = (mods.includes('alt') ? 1 : 0) | (mods.includes('ctrl') ? 2 : 0) | (mods.includes('shift') ? 8 : 0)
     const letter = /^[a-z]$/i.test(k)
-    const p = { key: k, code: letter ? 'Key' + k.toUpperCase() : CODES[k] ?? k, windowsVirtualKeyCode: letter ? k.toUpperCase().charCodeAt(0) : VK[k] ?? (/^F\d$/.test(k) ? 111 + +k.slice(1) : 0), modifiers }
+    const p = { key: k, code: letter ? 'Key' + k.toUpperCase() : CODES[k] ?? k, windowsVirtualKeyCode: letter ? k.toUpperCase().charCodeAt(0) : VK[k] ?? (/^F\d+$/.test(k) ? 111 + +k.slice(1) : 0), modifiers }
     const text = !modifiers && k.length === 1 ? k : k === 'Enter' ? '\r' : undefined
     await send('Input.dispatchKeyEvent', { type: text ? 'keyDown' : 'rawKeyDown', ...p, text })
     await send('Input.dispatchKeyEvent', { type: 'keyUp', ...p })

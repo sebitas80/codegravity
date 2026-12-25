@@ -50,6 +50,8 @@ form `t:<translation key>[:<detail>]`, for example `t:agent.networkBlocked:openr
 | `search.rs` | Searches the workspace with every processor core. |
 | `git.rs` | Runs the installed `git`, always with a list of arguments and never through a shell. |
 | `shell.rs` | Runs the agent's commands, with a time limit, and stops them with everything they started. |
+| `lsp.rs` | Starts language servers and carries their messages. Looks for them in PATH, never in the open folder. |
+| `extensions.rs` | Searches Open VSX and unpacks the data files of an extension, and only those. |
 | `terminal.rs` | Terminal sessions through ConPTY. Output is grouped, so a flood of text doesn't freeze the window. |
 | `ai.rs` | Calls the providers, cancels requests, and turns network failures into useful messages. |
 | `catalog.rs` | Keeps the model lists current. |
@@ -105,6 +107,18 @@ Files and actions are plain text in the reply (`<<<FILE: …>>>`, `<<<READ: …>
 instead of each provider's own tool format, so every model of every provider can use them.
 
 `performAction` is the only way to an action, and the place where permission is asked.
+
+## Language servers
+
+`src/lsp/servers.ts` lists them: to support another language, add a line there. `client.ts` starts a server when
+a file of its language opens and stops it a minute after the last one closes. `providers.ts` translates between
+the protocol and Monaco.
+
+## Extensions
+
+`src/extensions/theme.ts` turns a VS Code theme into three: Monaco's, the terminal's and the interface's own colours.
+VS Code themes name pieces of code with TextMate scopes and Monaco has far fewer names, so the match is close but not
+exact.
 
 ## Updates
 

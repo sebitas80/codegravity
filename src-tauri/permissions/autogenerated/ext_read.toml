@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-ext-read"
+description = "Enables the ext_read command without any pre-configured scope."
+commands.allow = ["ext_read"]
+
+[[permission]]
+identifier = "deny-ext-read"
+description = "Denies the ext_read command without any pre-configured scope."
+commands.deny = ["ext_read"]

@@ -287,7 +287,23 @@ const fr: Locale = {
     'agent.permission.write': 'Modifier des fichiers',
     'agent.permission.run': 'Exécuter des commandes',
     'agent.permissionsHint': 'Il demande toujours avant de lire des fichiers contenant des mots de passe ou des clés. Une commande peut faire tout ce que vous pouvez faire sur cet ordinateur : ne désactivez cette question que si vous faites confiance au modèle.',
-    'agent.stepLimit': 'Je me suis arrêté après 40 étapes. Dites-moi de continuer si vous le souhaitez.'
+    'agent.stepLimit': 'Je me suis arrêté après 40 étapes. Dites-moi de continuer si vous le souhaitez.',
+    'lsp.running': 'La prise en charge du langage est active',
+    'lsp.starting': 'Démarrage de la prise en charge du langage…',
+    'lsp.missing': 'La prise en charge du langage n\'est pas disponible : cliquez pour voir comment l\'obtenir',
+    'lsp.howTo': 'Pour afficher les erreurs, suggestions et définitions dans ce langage, l\'éditeur a besoin d\'un programme gratuit qui n\'est pas installé ou n\'a pas démarré. Installez-le avec cette commande puis, une fois terminé, cliquez sur Réessayer.',
+    'lsp.install': 'Installer dans le terminal',
+    'lsp.retry': 'Réessayer',
+    'extensions.themes': 'Thèmes',
+    'extensions.snippets': 'Snippets',
+    'extensions.installed': 'Installées',
+    'extensions.install': 'Installer',
+    'extensions.remove': 'Désinstaller',
+    'extensions.fromFile': 'Installer depuis un fichier .vsix',
+    'extensions.none': 'Aucun résultat',
+    'extensions.about': 'Thèmes et snippets conçus pour VS Code, depuis Open VSX, son registre ouvert. Les extensions qui doivent exécuter du code ne fonctionnent pas ici.',
+    'extensions.unsupported': 'Cette extension ne contient ni thème ni snippet utilisable ici.',
+    'extensions.offline': 'Impossible de joindre open-vsx.org. Vérifiez votre connexion.'
   },
   docs: {
     title: 'Documentation',
@@ -313,6 +329,11 @@ const fr: Locale = {
         'Les PDF, Word (.docx), Excel (.xlsx/.xls/.ods) et PowerPoint (.pptx) s\'ouvrent en aperçu lecture seule — les PDF sont rendus page par page, Word est converti en texte mis en forme, Excel affiche un tableur avec des onglets par feuille, et PowerPoint affiche le texte de chaque diapositive (pas la mise en page visuelle). Les anciens formats binaires (.doc, .ppt, .odt, .odp) et autres binaires non reconnus affichent l\'écran « impossible d\'ouvrir ».',
         "Scindez l'éditeur à droite (Ctrl+L) ou en bas (Ctrl+Alt+L) — ou utilisez l'icône de scission / le menu « … » de la barre d'onglets. Chaque moitié garde ses propres onglets ; le menu « … » propose aussi Tout Fermer et Fermer les Enregistrés pour le panneau actif.",
         'Fermer la fenêtre avec des fichiers non enregistrés demande aussi une confirmation.'
+      ]},
+      { heading: 'Prise en charge des langages', body: [
+        'JavaScript, TypeScript, JSON, CSS et HTML affichent erreurs et suggestions sans rien installer de plus.',
+        'Python, Rust, Go, C, C++, C#, PHP, Ruby, Lua, Bash, YAML et Dockerfile le font avec leur propre programme gratuit (un « serveur de langage »). Ouvrez un fichier et regardez la barre d\'état : un « ? » à côté du langage indique qu\'il manque, et un clic montre la commande qui l\'installe.',
+        'Une fois lancé : erreurs pendant la saisie, suggestions, aide au survol d\'un nom, Aller à la définition (F12), Rechercher les références (Maj+F12), Renommer (F2) et Mettre en forme le document (Maj+Alt+F). Ce que propose chaque langage dépend de son programme.'
       ]},
       { heading: 'Recherche', body: [
         'Utilisez le panneau Recherche pour trouver du texte dans tout l\'espace de travail.',
@@ -375,6 +396,11 @@ const fr: Locale = {
         "Chaque entrée montre les fichiers touchés, les lignes ajoutées/supprimées, et le diff complet. Vous avez exactement une décision par entrée : Conserver (laisser le nouveau contenu sur le disque) ou Annuler (revenir sur tous les fichiers de cette entrée à leur état précédent) — une fois décidé, ce choix est définitif pour cette entrée.",
         "Si la modification a touché un fichier .html, un bouton « Aperçu en direct » ouvre une comparaison avant/après complète côte à côte, chaque moitié adossée à un vrai serveur local — cliquez sur les liens dans l'un ou l'autre panneau pour naviguer vers d'autres pages du projet et voir comment tout le site a changé, pas seulement ce fichier."
       ]},
+      { heading: 'Extensions', body: [
+        'Le panneau Extensions cherche dans Open VSX, le registre ouvert d\'extensions pour VS Code, et installe leurs thèmes et snippets. Le bouton dossier installe un fichier .vsix que vous avez déjà.',
+        'Cliquez sur un thème pour l\'utiliser : il colore le code, le terminal et toute la fenêtre. Cliquez de nouveau, ou choisissez Sombre ou Clair dans les paramètres, pour revenir.',
+        'Les snippets apparaissent parmi les suggestions pendant la saisie. Les extensions qui doivent exécuter du code ne fonctionnent pas ici : seuls leurs thèmes et snippets sont enregistrés sur le disque.'
+      ]},
       { heading: 'Paramètres', body: [
         'Basculez entre thème sombre et clair, et changez la langue de l\'interface.',
         'Les menus propres à l\'éditeur de code (recherche, clic droit, palette de commandes) changent de langue après le redémarrage de l\'application ; ils ne sont pas traduits en hindi, arabe ni indonésien.',
@@ -413,7 +439,9 @@ const fr: Locale = {
         { keys: 'Ctrl+C', description: 'Copier' },
         { keys: 'Ctrl+V', description: 'Coller' },
         { keys: 'Ctrl+F', description: 'Rechercher' },
-        { keys: 'Ctrl+H', description: 'Remplacer' }
+        { keys: 'Ctrl+H', description: 'Remplacer' },
+        { keys: 'F2', description: 'Renommer partout' },
+        { keys: 'Shift+Alt+F', description: 'Mettre en forme le document' }
       ]},
       { heading: 'Sélection', items: [
         { keys: 'Ctrl+A', description: 'Tout Sélectionner' },
@@ -431,7 +459,9 @@ const fr: Locale = {
         { keys: 'Ctrl+PageDown', description: 'Éditeur Suivant' },
         { keys: 'Ctrl+PageUp', description: 'Éditeur Précédent' },
         { keys: 'Ctrl+G', description: 'Aller à la Ligne/Colonne…' },
-        { keys: 'Ctrl+Shift+O', description: 'Aller au Symbole…' }
+        { keys: 'Ctrl+Shift+O', description: 'Aller au Symbole…' },
+        { keys: 'F12', description: 'Aller à la définition' },
+        { keys: 'Shift+F12', description: 'Rechercher les références' }
       ]},
       { heading: 'Exécution', items: [
         { keys: 'Ctrl+F5', description: 'Exécuter Sans Débogage — lance le fichier actif dans le terminal (Python, Node/JS/TS, Go, PHP, Ruby, Java, scripts shell/batch)' },

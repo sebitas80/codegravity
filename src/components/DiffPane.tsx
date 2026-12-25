@@ -2,16 +2,16 @@ import { useEffect, useRef } from 'react'
 import { editor } from 'monaco-editor'
 import '@/monaco-setup'
 import type { OpenFile } from '@/stores/editorStore'
-import { useSettingsStore } from '@/stores/settingsStore'
+import { useMonacoTheme } from '@/extensions/useMonacoTheme'
 import { getMonacoLanguage } from '@/lib/monacoLanguage'
 import { basename } from '@/utils/path'
 
 /** Two versions of a file side by side, read-only. */
 export default function DiffPane({ file }: { file: OpenFile }) {
   const container = useRef<HTMLDivElement>(null)
-  const theme = useSettingsStore(s => s.theme)
+  const theme = useMonacoTheme()
 
-  useEffect(() => { editor.setTheme(theme === 'dark' ? 'vs-dark' : 'light') }, [theme])
+  useEffect(() => { editor.setTheme(theme) }, [theme])
 
   useEffect(() => {
     const diff = editor.createDiffEditor(container.current!, {

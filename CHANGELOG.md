@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0 — 2026-12-25
+
+### Added
+- Language support for Python, Rust, Go, C, C++, C#, PHP, Ruby, Lua, Bash, YAML and Dockerfile through their language
+  servers: errors as you type, suggestions, help on hover, go to definition, references, rename and formatting. The
+  status bar offers the command that installs a missing one.
+- Extensions: themes and snippets made for VS Code, from Open VSX or a `.vsix` file. A theme colours the whole window.
+
 ## 0.3.0 — 2026-12-25
 
 ### Added

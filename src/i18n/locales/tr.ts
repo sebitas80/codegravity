@@ -287,7 +287,23 @@ const tr: Locale = {
     'agent.permission.write': 'Dosyaları değiştirme',
     'agent.permission.run': 'Komut çalıştırma',
     'agent.permissionsHint': 'Parola veya anahtar içeren dosyaları okumadan önce her zaman sorar. Bir komut, bu bilgisayarda sizin yapabildiğiniz her şeyi yapabilir: bu soruyu yalnızca modele güveniyorsanız kapatın.',
-    'agent.stepLimit': '40 adımdan sonra durdum. Devam etmemi isterseniz söyleyin.'
+    'agent.stepLimit': '40 adımdan sonra durdum. Devam etmemi isterseniz söyleyin.',
+    'lsp.running': 'Dil desteği açık',
+    'lsp.starting': 'Dil desteği başlatılıyor…',
+    'lsp.missing': 'Dil desteği kullanılamıyor: nasıl edinileceğini görmek için tıklayın',
+    'lsp.howTo': 'Bu dilde hataları, önerileri ve tanımları göstermek için düzenleyicinin, yüklü olmayan ya da başlamayan ücretsiz bir programa ihtiyacı var. Bu komutla yükleyin ve bitince Yeniden dene\'ye basın.',
+    'lsp.install': 'Terminalde yükle',
+    'lsp.retry': 'Yeniden dene',
+    'extensions.themes': 'Temalar',
+    'extensions.snippets': 'Kod parçacıkları',
+    'extensions.installed': 'Yüklü',
+    'extensions.install': 'Yükle',
+    'extensions.remove': 'Kaldır',
+    'extensions.fromFile': '.vsix dosyasından yükle',
+    'extensions.none': 'Hiçbir şey bulunamadı',
+    'extensions.about': 'VS Code için yapılmış temalar ve kod parçacıkları, açık kayıt defteri Open VSX\'ten. Kod çalıştırması gereken uzantılar burada çalışmaz.',
+    'extensions.unsupported': 'Bu uzantıda burada kullanılabilecek tema veya kod parçacığı yok.',
+    'extensions.offline': 'open-vsx.org\'a ulaşılamadı. Bağlantınızı denetleyin.'
   },
   docs: {
     title: 'Belgeler',
@@ -313,6 +329,11 @@ const tr: Locale = {
         'PDF, Word (.docx), Excel (.xlsx/.xls/.ods) ve PowerPoint (.pptx) salt okunur önizlemede açılır — PDF\'ler sayfa sayfa, Word biçimli metin olarak, Excel sayfa sekmeli bir tablo olarak gösterilir, PowerPoint ise her slaydın metnini gösterir (slayt düzenini değil). Eski ikili biçimler (.doc, .ppt, .odt, .odp) ve tanınmayan diğer ikili dosyalar bunun yerine "açılamıyor" uyarısı gösterir.',
         'Düzenleyiciyi sağa (Ctrl+L) veya aşağı (Ctrl+Alt+L) bölün — ya da sekme çubuğundaki bölme simgesini / "…" menüsünü kullanın. Her yarının kendi sekmeleri vardır; "…" menüsünde bulunduğunuz bölme için Tümünü kapat ve Kaydedilenleri kapat seçenekleri de vardır.',
         'Kaydedilmemiş dosyalar varken pencereyi kapatmak da önce size sorar.'
+      ]},
+      { heading: 'Dil Desteği', body: [
+        'JavaScript, TypeScript, JSON, CSS ve HTML başka bir şey yüklemeden hataları ve önerileri gösterir.',
+        'Python, Rust, Go, C, C++, C#, PHP, Ruby, Lua, Bash, YAML ve Dockerfile bunu kendi ücretsiz programlarıyla ("dil sunucusu") yapar. Bir dosya açıp durum çubuğuna bakın: dilin yanındaki "?" programın eksik olduğunu gösterir, tıklayınca onu yükleyen komut görünür.',
+        'Çalışırken: yazarken hatalar, öneriler, bir adın üzerine gelince yardım, Tanıma Git (F12), Başvuruları Bul (Shift+F12), Yeniden Adlandır (F2) ve Belgeyi Biçimlendir (Shift+Alt+F). Her dilin sundukları kendi programına bağlıdır.'
       ]},
       { heading: 'Arama', body: [
         'Çalışma alanınızın tamamında metin bulmak için Arama panelini kullanın.',
@@ -375,6 +396,11 @@ const tr: Locale = {
         'Her kayıt değişen dosyaları, eklenen/silinen satırları ve tam farkı gösterir. Her kayıt için tek bir karar verirsiniz: Koru (yeni içeriği diskte bırak) veya Geri al (kayıttaki tüm dosyaları önceki hâline döndür) — karar verildiğinde kesinleşir.',
         'Değişiklik bir .html dosyasını içeriyorsa, "Canlı önizleme" düğmesi önce/sonra karşılaştırmasını yan yana açar ve her iki yarı da gerçek bir yerel sunucuyla çalışır — projenin diğer sayfalarını gezmek ve tüm sitenin nasıl değiştiğini görmek için iki bölmedeki bağlantılara tıklayın.'
       ]},
+      { heading: 'Uzantılar', body: [
+        'Uzantılar paneli, VS Code uzantılarının açık kayıt defteri Open VSX\'te arama yapar ve temalarını ve kod parçacıklarını yükler. Klasör düğmesi, elinizdeki bir .vsix dosyasını yükler.',
+        'Kullanmak için bir temaya tıklayın: kodu, terminali ve tüm pencereyi renklendirir. Geri dönmek için yeniden tıklayın ya da Ayarlar\'da Koyu veya Açık\'ı seçin.',
+        'Kod parçacıkları yazarken önerilerde görünür. Kod çalıştırması gereken uzantılar burada çalışmaz: diske yalnızca temaları ve kod parçacıkları kaydedilir.'
+      ]},
       { heading: 'Ayarlar', body: [
         'Koyu ve açık tema arasında geçiş yapın ve arayüz dilini değiştirin.',
         'Kod düzenleyicinin kendi menüleri (arama, sağ tık, komut paleti) uygulama yeniden başlatıldıktan sonra dil değiştirir; Hintçe, Arapça ve Endonezce çevirileri yoktur.',
@@ -413,7 +439,9 @@ const tr: Locale = {
         { keys: 'Ctrl+C', description: 'Kopyala' },
         { keys: 'Ctrl+V', description: 'Yapıştır' },
         { keys: 'Ctrl+F', description: 'Bul' },
-        { keys: 'Ctrl+H', description: 'Değiştir' }
+        { keys: 'Ctrl+H', description: 'Değiştir' },
+        { keys: 'F2', description: 'Her Yerde Yeniden Adlandır' },
+        { keys: 'Shift+Alt+F', description: 'Belgeyi Biçimlendir' }
       ]},
       { heading: 'Seçim', items: [
         { keys: 'Ctrl+A', description: 'Tümünü Seç' },
@@ -431,7 +459,9 @@ const tr: Locale = {
         { keys: 'Ctrl+PageDown', description: 'Sonraki Düzenleyici' },
         { keys: 'Ctrl+PageUp', description: 'Önceki Düzenleyici' },
         { keys: 'Ctrl+G', description: 'Satıra/Sütuna Git…' },
-        { keys: 'Ctrl+Shift+O', description: 'Sembole Git…' }
+        { keys: 'Ctrl+Shift+O', description: 'Sembole Git…' },
+        { keys: 'F12', description: 'Tanıma Git' },
+        { keys: 'Shift+F12', description: 'Başvuruları Bul' }
       ]},
       { heading: 'Çalıştır', items: [
         { keys: 'Ctrl+F5', description: 'Hata Ayıklamadan Çalıştır — etkin dosyayı terminalde çalıştırır (Python, Node/JS/TS, Go, PHP, Ruby, Java, shell/batch betikleri)' },

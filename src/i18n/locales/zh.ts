@@ -287,7 +287,23 @@ const zh: Locale = {
     'agent.permission.write': '修改文件',
     'agent.permission.run': '运行命令',
     'agent.permissionsHint': '读取含有密码或密钥的文件前始终会询问。命令可以做您在这台电脑上能做的任何事：只有在信任该模型时才关闭此询问。',
-    'agent.stepLimit': '我在 40 步后停下了。如需继续，请告诉我。'
+    'agent.stepLimit': '我在 40 步后停下了。如需继续，请告诉我。',
+    'lsp.running': '语言支持已启用',
+    'lsp.starting': '正在启动语言支持…',
+    'lsp.missing': '语言支持不可用：点击查看如何获取',
+    'lsp.howTo': '要显示该语言的错误、建议和定义，编辑器需要一个免费程序，但它尚未安装或未能启动。请用此命令安装，完成后点击“重试”。',
+    'lsp.install': '在终端中安装',
+    'lsp.retry': '重试',
+    'extensions.themes': '主题',
+    'extensions.snippets': '代码片段',
+    'extensions.installed': '已安装',
+    'extensions.install': '安装',
+    'extensions.remove': '卸载',
+    'extensions.fromFile': '从 .vsix 文件安装',
+    'extensions.none': '未找到任何内容',
+    'extensions.about': '来自开放注册表 Open VSX、为 VS Code 制作的主题和代码片段。需要运行代码的扩展在此无法使用。',
+    'extensions.unsupported': '此扩展没有可在此使用的主题或代码片段。',
+    'extensions.offline': '无法连接 open-vsx.org。请检查网络连接。'
   },
   docs: {
     title: '文档',
@@ -313,6 +329,11 @@ const zh: Locale = {
         'PDF、Word（.docx）、Excel（.xlsx/.xls/.ods）和 PowerPoint（.pptx）以只读预览打开 — PDF 逐页渲染，Word 转为带格式的文本，Excel 显示带工作表标签的表格，PowerPoint 显示每张幻灯片的文字内容（不显示幻灯片版式）。旧的二进制格式（.doc、.ppt、.odt、.odp）和其他无法识别的二进制文件会显示“无法打开”的提示。',
         '向右（Ctrl+L）或向下（Ctrl+Alt+L）拆分编辑器 — 也可以使用标签栏中的拆分图标或“…”菜单。每一半都有自己的标签页；“…”菜单还提供当前窗格的“全部关闭”和“关闭已保存”。',
         '关闭窗口时如果有未保存的文件，也会先询问你。'
+      ]},
+      { heading: '语言支持', body: [
+        'JavaScript、TypeScript、JSON、CSS 和 HTML 无需额外安装即可显示错误和建议。',
+        'Python、Rust、Go、C、C++、C#、PHP、Ruby、Lua、Bash、YAML 和 Dockerfile 则通过各自的免费程序（“语言服务器”）实现。打开文件并查看状态栏：语言旁的“?”表示缺少该程序，点击可查看安装命令。',
+        '运行后可用：输入时的错误提示、建议、悬停帮助、转到定义（F12）、查找引用（Shift+F12）、重命名（F2）和格式化文档（Shift+Alt+F）。每种语言提供的功能取决于其程序。'
       ]},
       { heading: '搜索', body: [
         '使用搜索面板在整个工作区中查找文本。',
@@ -375,6 +396,11 @@ const zh: Locale = {
         '每条记录显示涉及的文件、增删的行数和完整差异。每条记录只能做一次决定：保留（保留磁盘上的新内容）或撤销（把该记录中的所有文件恢复原样）— 一旦决定就不能更改。',
         '如果更改涉及 .html 文件，“实时预览”按钮会并排打开完整的前后对比，每一半都由真实的本地服务器提供 — 点击任一窗格中的链接可浏览项目的其他页面，查看整个网站的变化。'
       ]},
+      { heading: '扩展', body: [
+        '“扩展”面板搜索 Open VSX（VS Code 扩展的开放注册表），并安装其中的主题和代码片段。文件夹按钮可安装你已有的 .vsix 文件。',
+        '点击主题即可使用：它会为代码、终端和整个窗口着色。再次点击，或在设置中选择深色或浅色，即可恢复。',
+        '代码片段会在输入时出现在建议中。需要运行代码的扩展在此无法使用：只有其主题和代码片段会保存到磁盘。'
+      ]},
       { heading: '设置', body: [
         '在深色和浅色主题之间切换，并更改界面语言。',
         '代码编辑器自带的菜单（查找、右键菜单、命令面板）会在重启应用后切换语言；它们没有印地语、阿拉伯语和印尼语版本。',
@@ -413,7 +439,9 @@ const zh: Locale = {
         { keys: 'Ctrl+C', description: '复制' },
         { keys: 'Ctrl+V', description: '粘贴' },
         { keys: 'Ctrl+F', description: '查找' },
-        { keys: 'Ctrl+H', description: '替换' }
+        { keys: 'Ctrl+H', description: '替换' },
+        { keys: 'F2', description: '全部重命名' },
+        { keys: 'Shift+Alt+F', description: '格式化文档' }
       ]},
       { heading: '选择', items: [
         { keys: 'Ctrl+A', description: '全选' },
@@ -431,7 +459,9 @@ const zh: Locale = {
         { keys: 'Ctrl+PageDown', description: '下一个编辑器' },
         { keys: 'Ctrl+PageUp', description: '上一个编辑器' },
         { keys: 'Ctrl+G', description: '转到行/列…' },
-        { keys: 'Ctrl+Shift+O', description: '转到符号…' }
+        { keys: 'Ctrl+Shift+O', description: '转到符号…' },
+        { keys: 'F12', description: '转到定义' },
+        { keys: 'Shift+F12', description: '查找引用' }
       ]},
       { heading: '运行', items: [
         { keys: 'Ctrl+F5', description: '以非调试模式运行 — 在终端中运行当前文件（Python、Node/JS/TS、Go、PHP、Ruby、Java、shell/batch 脚本）' },

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-ext-search"
+description = "Enables the ext_search command without any pre-configured scope."
+commands.allow = ["ext_search"]
+
+[[permission]]
+identifier = "deny-ext-search"
+description = "Denies the ext_search command without any pre-configured scope."
+commands.deny = ["ext_search"]

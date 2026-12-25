@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-ext-pick-file"
+description = "Enables the ext_pick_file command without any pre-configured scope."
+commands.allow = ["ext_pick_file"]
+
+[[permission]]
+identifier = "deny-ext-pick-file"
+description = "Denies the ext_pick_file command without any pre-configured scope."
+commands.deny = ["ext_pick_file"]

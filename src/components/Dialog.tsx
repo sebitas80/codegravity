@@ -38,7 +38,7 @@ export default function Dialog({ title, message, buttons, onClose }: DialogProps
         className="w-[380px] bg-bg-secondary border border-border-color rounded-lg shadow-2xl p-5"
       >
         <p className="text-sm font-medium text-fg-primary mb-1.5">{title}</p>
-        {message && <p className="text-xs text-fg-secondary mb-4 leading-relaxed">{message}</p>}
+        {message && <p className="text-xs text-fg-secondary mb-4 leading-relaxed whitespace-pre-line select-text">{message}</p>}
         <div className="flex justify-end gap-2 mt-4">
           {buttons.map((b, i) => (
             <button

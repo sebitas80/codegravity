@@ -25,6 +25,8 @@ interface SettingsState {
   /** Outcome of the last real call to each provider+model. Absent = never tried. */
   modelStatus: Partial<Record<LLMProvider, Record<string, ModelHealth>>>
   theme: Theme
+  /** "extension id|file" of the colour theme in use; empty for the app's own. */
+  extensionTheme: string
   language: Language
   /** Look for new versions of the app in the background. */
   autoUpdate: boolean
@@ -46,6 +48,7 @@ interface SettingsState {
   /** Wipes health dots for every provider/model, not just the active one. */
   clearAllModelStatus: () => void
   setTheme: (v: Theme) => void
+  setExtensionTheme: (v: string) => void
   setLanguage: (v: Language) => void
   loadFromConfig: (config: AppConfig) => void
   toConfig: () => AppConfig
@@ -105,6 +108,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
   paidTier: {},
   modelStatus: {},
   theme: 'dark',
+  extensionTheme: '',
   // First run: follow the OS language when we have a translation for it.
   language: detectSystemLanguage(),
   autoUpdate: true,
@@ -136,6 +140,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
   })),
   clearAllModelStatus: () => set({ modelStatus: {} }),
   setTheme: (v) => set({ theme: v }),
+  setExtensionTheme: (v) => set({ extensionTheme: v }),
   setLanguage: (v) => set({ language: v }),
 
   loadFromConfig: (config) => set({
@@ -151,6 +156,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
     paidTier: config.paidTier ?? {},
     modelStatus: config.modelStatus ?? {},
     theme: config.theme ?? 'dark',
+    extensionTheme: config.extensionTheme ?? '',
     language: config.language ?? detectSystemLanguage(),
     autoUpdate: config.autoUpdate ?? true,
     agentAsk: { ...DEFAULT_ASK, ...config.agentAsk },
@@ -181,6 +187,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
     paidTier: get().paidTier,
     modelStatus: get().modelStatus,
     theme: get().theme,
+    extensionTheme: get().extensionTheme,
     language: get().language,
     autoUpdate: get().autoUpdate,
     agentAsk: get().agentAsk,

@@ -29,11 +29,23 @@ export interface AppConfig {
   ollamaAutoConnect?: boolean
   theme: Theme
   language: Language
+  /** "extension id|file" of the colour theme in use, when it isn't the app's own. */
+  extensionTheme?: string
   autoUpdate?: boolean
   /** What the agent asks about before doing it. */
   agentAsk?: AgentAsk
   createdAt: number
   savedAt?: number
+}
+
+/** An extension as Open VSX lists it. */
+export interface RegistryExtension {
+  namespace: string
+  name: string
+  displayName?: string
+  description?: string
+  downloadCount?: number
+  deprecated?: boolean
 }
 
 /** Portable file format for the API-keys export/import buttons in Settings — deliberately scoped to just the keys + their paid-tier flags, not the whole account (workspace, model choice, etc. are device-specific). */
@@ -181,6 +193,21 @@ export interface BackendAPI {
   /** Resolves when the command ends, is stopped or runs out of time. */
   agentRun:     (command: string, cwd: string, requestId: string) => Promise<{ output: string; exitCode: number; ended: 'exit' | 'stopped' | 'timeout' | 'error' }>
   agentRunStop: (requestId: string) => Promise<{ success: boolean }>
+
+  lspInstalled: (program: string) => Promise<boolean>
+  /** Each message arrives as JSON text; an empty one means that the server ended. */
+  lspStart:     (id: string, program: string, args: string[], cwd: string, onMessage: (message: string) => void) => Promise<{ success: boolean; processId?: number; error?: string }>
+  lspSend:      (id: string, message: string) => void
+  lspStop:      (id: string) => void
+
+  extSearch:      (query: string, category: 'Themes' | 'Snippets') => Promise<{ success: true; extensions: RegistryExtension[] } | { success: false; error: string }>
+  extInstall:     (id: string) => Promise<{ success: boolean; error?: string }>
+  extInstallFile: (path: string) => Promise<{ success: boolean; error?: string }>
+  extPickFile:    () => Promise<{ path: string | null }>
+  /** `manifest` is the extension's package.json and `texts` its package.nls.json. */
+  extList:        () => Promise<{ extensions: { id: string; manifest: any; texts: any }[] }>
+  extRead:        (id: string, path: string) => Promise<{ success: true; content: string } | { success: false; error: string }>
+  extRemove:      (id: string) => Promise<{ success: boolean }>
 
   // Updates
   /** `version` is null when this is already the latest one. */

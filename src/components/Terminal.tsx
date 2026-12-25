@@ -5,6 +5,8 @@ import '@xterm/xterm/css/xterm.css'
 import { TerminalSquare, RotateCcw } from 'lucide-react'
 import { useEditorStore } from '@/stores/editorStore'
 import { useSettingsStore } from '@/stores/settingsStore'
+import { useExtensionsStore } from '@/stores/extensionsStore'
+import { toTerminalTheme } from '@/extensions/theme'
 import { useT } from '@/i18n/useT'
 import { setActiveTerminalId } from '@/lib/terminalRef'
 import ContextMenu, { type ContextMenuEntry } from './ContextMenu'
@@ -29,12 +31,19 @@ const LIGHT_TERM_THEME: ITheme = {
   brightCyan: '#0598bc',  brightWhite: '#1e1e1e'
 }
 
+function currentTheme(): ITheme {
+  const own = useSettingsStore.getState().theme === 'dark' ? DARK_TERM_THEME : LIGHT_TERM_THEME
+  const { theme } = useExtensionsStore.getState()
+  return theme ? toTerminalTheme(theme, own) : own
+}
+
 export default function Terminal() {
   const t = useT()
   const terminalPosition    = useEditorStore(s => s.terminalPosition)
   const setTerminalPosition = useEditorStore(s => s.setTerminalPosition)
   const workspacePath       = useSettingsStore(s => s.workspacePath)
   const theme               = useSettingsStore(s => s.theme)
+  const extensionTheme      = useExtensionsStore(s => s.theme)
 
   const containerRef  = useRef<HTMLDivElement>(null)
   const termRef        = useRef<XTerm | null>(null)
@@ -92,7 +101,7 @@ export default function Terminal() {
       fontSize: 13,
       fontFamily: 'Consolas, "Courier New", monospace',
       scrollback: 2000,
-      theme: useSettingsStore.getState().theme === 'dark' ? DARK_TERM_THEME : LIGHT_TERM_THEME
+      theme: currentTheme()
     })
 
     const fitAddon = new FitAddon()
@@ -152,8 +161,8 @@ export default function Terminal() {
   }, [workspacePath])
 
   useEffect(() => {
-    if (termRef.current) termRef.current.options.theme = theme === 'dark' ? DARK_TERM_THEME : LIGHT_TERM_THEME
-  }, [theme])
+    if (termRef.current) termRef.current.options.theme = currentTheme()
+  }, [theme, extensionTheme])
 
   const handleContextMenu = useCallback((e: React.MouseEvent) => {
     e.preventDefault()

@@ -287,7 +287,23 @@ const ko: Locale = {
     'agent.permission.write': '파일 변경',
     'agent.permission.run': '명령 실행',
     'agent.permissionsHint': '비밀번호나 키가 든 파일을 읽기 전에는 항상 묻습니다. 명령은 이 컴퓨터에서 사용자가 할 수 있는 모든 일을 할 수 있습니다. 모델을 신뢰할 때만 이 질문을 끄세요.',
-    'agent.stepLimit': '40단계 후에 멈췄습니다. 계속하려면 말씀해 주세요.'
+    'agent.stepLimit': '40단계 후에 멈췄습니다. 계속하려면 말씀해 주세요.',
+    'lsp.running': '언어 지원이 켜져 있습니다',
+    'lsp.starting': '언어 지원을 시작하는 중…',
+    'lsp.missing': '언어 지원을 사용할 수 없습니다. 클릭하여 설치 방법 보기',
+    'lsp.howTo': '이 언어의 오류, 제안, 정의를 표시하려면 무료 프로그램이 필요하지만 설치되어 있지 않거나 시작되지 않았습니다. 이 명령으로 설치하고 끝나면 다시 시도를 누르세요.',
+    'lsp.install': '터미널에서 설치',
+    'lsp.retry': '다시 시도',
+    'extensions.themes': '테마',
+    'extensions.snippets': '스니펫',
+    'extensions.installed': '설치됨',
+    'extensions.install': '설치',
+    'extensions.remove': '제거',
+    'extensions.fromFile': '.vsix 파일에서 설치',
+    'extensions.none': '찾을 수 없습니다',
+    'extensions.about': '공개 레지스트리 Open VSX의 VS Code용 테마와 스니펫입니다. 코드를 실행해야 하는 확장은 여기에서 작동하지 않습니다.',
+    'extensions.unsupported': '이 확장에는 여기에서 사용할 수 있는 테마나 스니펫이 없습니다.',
+    'extensions.offline': 'open-vsx.org에 연결할 수 없습니다. 연결을 확인하세요.'
   },
   docs: {
     title: '문서',
@@ -313,6 +329,11 @@ const ko: Locale = {
         'PDF, Word (.docx), Excel (.xlsx/.xls/.ods), PowerPoint (.pptx)는 읽기 전용 미리 보기로 열립니다 — PDF는 페이지별로, Word는 서식 있는 텍스트로, Excel은 시트 탭이 있는 표로, PowerPoint는 각 슬라이드의 텍스트를 보여 줍니다 (슬라이드 레이아웃은 아님). 오래된 바이너리 형식 (.doc, .ppt, .odt, .odp)과 그 밖의 알 수 없는 바이너리 파일은 "열 수 없음" 안내가 표시됩니다.',
         '편집기를 오른쪽 (Ctrl+L) 또는 아래 (Ctrl+Alt+L)로 분할하거나 탭 표시줄의 분할 아이콘 / "…" 메뉴를 사용하세요. 각 영역은 자체 탭을 가지며, "…" 메뉴에는 현재 영역용 "모두 닫기"와 "저장된 항목 닫기"도 있습니다.',
         '저장하지 않은 파일이 있는 상태로 창을 닫을 때도 먼저 물어봅니다.'
+      ]},
+      { heading: '언어 지원', body: [
+        'JavaScript, TypeScript, JSON, CSS, HTML은 추가 설치 없이 오류와 제안을 표시합니다.',
+        'Python, Rust, Go, C, C++, C#, PHP, Ruby, Lua, Bash, YAML, Dockerfile은 각자의 무료 프로그램("언어 서버")으로 같은 일을 합니다. 파일을 열고 상태 표시줄을 보세요. 언어 옆의 "?"는 프로그램이 없다는 뜻이며, 클릭하면 설치 명령이 표시됩니다.',
+        '실행 중에는 입력 중 오류, 제안, 이름 위에 마우스를 올렸을 때의 도움말, 정의로 이동(F12), 참조 찾기(Shift+F12), 이름 바꾸기(F2), 문서 서식(Shift+Alt+F)을 사용할 수 있습니다. 제공되는 기능은 언어의 프로그램에 따라 다릅니다.'
       ]},
       { heading: '검색', body: [
         '검색 패널로 작업 영역 전체에서 텍스트를 찾습니다.',
@@ -375,6 +396,11 @@ const ko: Locale = {
         '각 항목에는 변경된 파일, 추가/삭제된 줄 수, 전체 차이가 표시됩니다. 항목마다 결정은 한 번뿐입니다: 유지 (새 내용을 디스크에 남김) 또는 되돌리기 (해당 항목의 모든 파일을 이전 상태로 복원) — 결정하면 그대로 확정됩니다.',
         '.html 파일이 포함된 변경이라면 "실시간 미리 보기" 버튼으로 변경 전/후를 나란히 비교할 수 있으며, 양쪽 모두 실제 로컬 서버로 동작합니다 — 어느 쪽에서든 링크를 클릭해 프로젝트의 다른 페이지를 둘러보며 사이트 전체가 어떻게 바뀌었는지 확인하세요.'
       ]},
+      { heading: '확장', body: [
+        '확장 패널은 VS Code 확장의 공개 레지스트리인 Open VSX를 검색하여 테마와 스니펫을 설치합니다. 폴더 버튼은 가지고 있는 .vsix 파일을 설치합니다.',
+        '테마를 클릭하면 코드, 터미널, 창 전체의 색이 바뀝니다. 되돌리려면 다시 클릭하거나 설정에서 다크 또는 라이트를 선택하세요.',
+        '스니펫은 입력할 때 제안에 나타납니다. 코드를 실행해야 하는 확장은 여기에서 작동하지 않으며, 테마와 스니펫만 디스크에 저장됩니다.'
+      ]},
       { heading: '설정', body: [
         '어두운 테마와 밝은 테마를 전환하고 인터페이스 언어를 바꿀 수 있습니다.',
         '코드 편집기 자체 메뉴 (찾기, 마우스 오른쪽 버튼 메뉴, 명령 팔레트)는 앱을 다시 시작하면 언어가 바뀝니다. 힌디어, 아랍어, 인도네시아어로는 번역되어 있지 않습니다.',
@@ -413,7 +439,9 @@ const ko: Locale = {
         { keys: 'Ctrl+C', description: '복사' },
         { keys: 'Ctrl+V', description: '붙여넣기' },
         { keys: 'Ctrl+F', description: '찾기' },
-        { keys: 'Ctrl+H', description: '바꾸기' }
+        { keys: 'Ctrl+H', description: '바꾸기' },
+        { keys: 'F2', description: '모든 곳에서 이름 바꾸기' },
+        { keys: 'Shift+Alt+F', description: '문서 서식' }
       ]},
       { heading: '선택', items: [
         { keys: 'Ctrl+A', description: '모두 선택' },
@@ -431,7 +459,9 @@ const ko: Locale = {
         { keys: 'Ctrl+PageDown', description: '다음 편집기' },
         { keys: 'Ctrl+PageUp', description: '이전 편집기' },
         { keys: 'Ctrl+G', description: '줄/열로 이동…' },
-        { keys: 'Ctrl+Shift+O', description: '기호로 이동…' }
+        { keys: 'Ctrl+Shift+O', description: '기호로 이동…' },
+        { keys: 'F12', description: '정의로 이동' },
+        { keys: 'Shift+F12', description: '참조 찾기' }
       ]},
       { heading: '실행', items: [
         { keys: 'Ctrl+F5', description: '디버깅 없이 실행 — 활성 파일을 터미널에서 실행 (Python, Node/JS/TS, Go, PHP, Ruby, Java, shell/batch 스크립트)' },

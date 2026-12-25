@@ -287,7 +287,23 @@ const it: Locale = {
     'agent.permission.write': 'Modificare file',
     'agent.permission.run': 'Eseguire comandi',
     'agent.permissionsHint': 'Chiede sempre prima di leggere file con password o chiavi. Un comando può fare tutto ciò che puoi fare tu su questo computer: disattiva quella domanda solo se ti fidi del modello.',
-    'agent.stepLimit': 'Mi sono fermato dopo 40 passaggi. Dimmi di continuare, se vuoi.'
+    'agent.stepLimit': 'Mi sono fermato dopo 40 passaggi. Dimmi di continuare, se vuoi.',
+    'lsp.running': 'Il supporto per il linguaggio è attivo',
+    'lsp.starting': 'Avvio del supporto per il linguaggio…',
+    'lsp.missing': 'Il supporto per il linguaggio non è disponibile: fai clic per vedere come ottenerlo',
+    'lsp.howTo': 'Per mostrare errori, suggerimenti e definizioni in questo linguaggio, l\'editor ha bisogno di un programma gratuito che non è installato o non si è avviato. Installalo con questo comando e, al termine, premi Riprova.',
+    'lsp.install': 'Installa nel terminale',
+    'lsp.retry': 'Riprova',
+    'extensions.themes': 'Temi',
+    'extensions.snippets': 'Snippet',
+    'extensions.installed': 'Installate',
+    'extensions.install': 'Installa',
+    'extensions.remove': 'Disinstalla',
+    'extensions.fromFile': 'Installa da un file .vsix',
+    'extensions.none': 'Nessun risultato',
+    'extensions.about': 'Temi e snippet creati per VS Code, da Open VSX, il suo registro aperto. Le estensioni che devono eseguire codice qui non funzionano.',
+    'extensions.unsupported': 'Questa estensione non ha temi o snippet utilizzabili qui.',
+    'extensions.offline': 'Impossibile raggiungere open-vsx.org. Controlla la connessione.'
   },
   docs: {
     title: 'Documentazione',
@@ -313,6 +329,11 @@ const it: Locale = {
         'PDF, Word (.docx), Excel (.xlsx/.xls/.ods) e PowerPoint (.pptx) si aprono in anteprima di sola lettura — i PDF pagina per pagina, Word come testo formattato, Excel come foglio di calcolo con schede, e PowerPoint mostra il testo di ogni diapositiva (non il layout). I vecchi formati binari (.doc, .ppt, .odt, .odp) e gli altri binari non riconosciuti mostrano invece un avviso "impossibile aprire".',
         'Dividi l\'editor a destra (Ctrl+L) o in basso (Ctrl+Alt+L) — oppure usa l\'icona di divisione / il menu "…" nella barra delle schede. Ogni metà ha le sue schede; il menu "…" offre anche Chiudi tutto e Chiudi salvati per il riquadro in cui ti trovi.',
         'Anche chiudendo la finestra con file non salvati ti viene chiesto prima.'
+      ]},
+      { heading: 'Supporto per i linguaggi', body: [
+        'JavaScript, TypeScript, JSON, CSS e HTML mostrano errori e suggerimenti senza installare altro.',
+        'Python, Rust, Go, C, C++, C#, PHP, Ruby, Lua, Bash, YAML e Dockerfile lo fanno con un proprio programma gratuito (un "server di linguaggio"). Apri un file e guarda la barra di stato: un "?" accanto al linguaggio indica che manca, e un clic mostra il comando che lo installa.',
+        'Quando è in funzione: errori mentre scrivi, suggerimenti, aiuto al passaggio del mouse su un nome, Vai alla definizione (F12), Trova riferimenti (Maiusc+F12), Rinomina (F2) e Formatta documento (Maiusc+Alt+F). Ciò che offre ogni linguaggio dipende dal suo programma.'
       ]},
       { heading: 'Ricerca', body: [
         'Usa il pannello Cerca per trovare testo in tutta l\'area di lavoro.',
@@ -375,6 +396,11 @@ const it: Locale = {
         'Ogni voce mostra i file coinvolti, le righe aggiunte/rimosse e il diff completo. Per ogni voce prendi una sola decisione: Mantieni (lascia il nuovo contenuto su disco) o Annulla (riporta tutti i file della voce allo stato precedente) — una volta deciso, la scelta è definitiva.',
         'Se una modifica riguarda un file .html, il pulsante "Anteprima live" apre un confronto completo prima/dopo affiancato, con ogni metà servita da un vero server locale — fai clic sui link in entrambi i riquadri per visitare altre pagine del progetto e vedere come è cambiato l\'intero sito.'
       ]},
+      { heading: 'Estensioni', body: [
+        'Il pannello Estensioni cerca in Open VSX, il registro aperto di estensioni per VS Code, e ne installa temi e snippet. Il pulsante della cartella installa un file .vsix che hai già.',
+        'Fai clic su un tema per usarlo: colora il codice, il terminale e tutta la finestra. Per tornare indietro fai di nuovo clic, oppure scegli Scuro o Chiaro nelle impostazioni.',
+        'Gli snippet compaiono tra i suggerimenti mentre scrivi. Le estensioni che devono eseguire codice qui non funzionano: su disco vengono salvati solo i loro temi e snippet.'
+      ]},
       { heading: 'Impostazioni', body: [
         'Passa dal tema scuro a quello chiaro e cambia la lingua dell\'interfaccia.',
         'I menu propri dell\'editor di codice (ricerca, clic destro, riquadro comandi) cambiano lingua dopo il riavvio dell\'app; non sono tradotti in hindi, arabo e indonesiano.',
@@ -413,7 +439,9 @@ const it: Locale = {
         { keys: 'Ctrl+C', description: 'Copia' },
         { keys: 'Ctrl+V', description: 'Incolla' },
         { keys: 'Ctrl+F', description: 'Trova' },
-        { keys: 'Ctrl+H', description: 'Sostituisci' }
+        { keys: 'Ctrl+H', description: 'Sostituisci' },
+        { keys: 'F2', description: 'Rinomina ovunque' },
+        { keys: 'Shift+Alt+F', description: 'Formatta documento' }
       ]},
       { heading: 'Selezione', items: [
         { keys: 'Ctrl+A', description: 'Seleziona tutto' },
@@ -431,7 +459,9 @@ const it: Locale = {
         { keys: 'Ctrl+PageDown', description: 'Editor successivo' },
         { keys: 'Ctrl+PageUp', description: 'Editor precedente' },
         { keys: 'Ctrl+G', description: 'Vai a riga/colonna…' },
-        { keys: 'Ctrl+Shift+O', description: 'Vai al simbolo…' }
+        { keys: 'Ctrl+Shift+O', description: 'Vai al simbolo…' },
+        { keys: 'F12', description: 'Vai alla definizione' },
+        { keys: 'Shift+F12', description: 'Trova riferimenti' }
       ]},
       { heading: 'Esegui', items: [
         { keys: 'Ctrl+F5', description: 'Esegui senza debug — esegue il file attivo nel terminale (Python, Node/JS/TS, Go, PHP, Ruby, Java, script shell/batch)' },

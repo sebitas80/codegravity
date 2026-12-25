@@ -38,7 +38,7 @@ fn shell(command: &str) -> Command {
 }
 
 /// Ends the command and everything it started.
-async fn kill_tree(child: &mut Child) {
+pub async fn kill_tree(child: &mut Child) {
     #[cfg(windows)]
     if let Some(pid) = child.id() {
         let mut kill = Command::new("taskkill");

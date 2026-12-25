@@ -5,6 +5,7 @@ import AppDialogs from '@/components/AppDialogs'
 import UpdateDialog from '@/components/UpdateDialog'
 import { useSettingsStore } from '@/stores/settingsStore'
 import { startModelAutoRefresh } from '@/stores/modelsStore'
+import { startExtensions } from '@/stores/extensionsStore'
 import { startUpdateChecks } from '@/stores/updateStore'
 import { loadConfig } from '@/services/ipc-client'
 import { loadMonacoPane } from '@/lib/loadMonaco'
@@ -19,6 +20,7 @@ export default function App() {
     const stops: (() => void)[] = []
     loadConfig().then(result => {
       if (!disposed && result.success && result.config) loadFromConfig(result.config)
+      return startExtensions()
     }).catch(() => {
       // No config yet — stay on welcome
     }).finally(() => {

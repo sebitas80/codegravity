@@ -100,9 +100,22 @@ chose a model by hand, CodeGravity moves to the newest one of the same family.
 
 - [Monaco](https://microsoft.github.io/monaco-editor/), the editor inside VS Code: highlighting,
   error checking, multiple cursors and a command palette.
+- Errors, suggestions, go to definition, references, rename and formatting. JavaScript, TypeScript, JSON,
+  CSS and HTML have what they support built in. Python, Rust, Go, C, C++, C#, PHP, Ruby, Lua, Bash, YAML and
+  Dockerfile use their own free language server: the status bar tells you if it's missing and gives you the
+  command to install it.
 - Split to the right or down, each half with its own tabs.
 - Previews for images, video, audio, PDF, Word, Excel and PowerPoint.
 - Reads Windows-1252 files correctly, so accents survive in old files.
+
+### Themes and snippets
+
+The Extensions panel searches [Open VSX](https://open-vsx.org), the open registry of VS Code extensions,
+and installs their themes and snippets. A theme colours the code, the terminal and the whole window.
+
+![A theme from Open VSX in use](docs/images/themes.png)
+
+Extensions that need to run code don't work here. Their code isn't even saved to your disk.
 
 ### Source control
 
@@ -128,7 +141,7 @@ Bahasa Indonesia.
 
 ## Getting started
 
-1. Download `CodeGravity-Setup-0.3.0.exe` from the
+1. Download `CodeGravity-Setup-0.4.0.exe` from the
    [latest release](https://github.com/sebitas80/codegravity/releases/latest) and run it. It installs
    for your user only, so it doesn't ask for administrator rights.
 2. The installer isn't signed, so Windows may show "Windows protected your PC". Choose **More info**,
@@ -171,8 +184,9 @@ already has; the installer adds it if it's missing. Source control needs [Git](h
 
 - **API keys** are encrypted with Windows' own protection. Only your user on your computer can read them.
 - **Your code** goes only to the AI provider you choose, and only when you use the agent.
-- **No telemetry.** Besides your provider, the app only contacts models.dev, for the model list, and
-  GitHub, to look for new versions (**Settings** has a switch for that). No key or personal data is sent.
+- **No telemetry.** Besides your provider, the app only contacts models.dev, for the model list, GitHub, to
+  look for new versions (**Settings** has a switch for that), and open-vsx.org, when you open the Extensions
+  panel. No key or personal data is sent.
 - Settings are in `~/.codegravity`. **Settings → Log Out** deletes them.
 
 ## Build it yourself

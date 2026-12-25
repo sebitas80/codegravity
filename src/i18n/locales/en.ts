@@ -286,7 +286,23 @@ export const enUi = {
   'agent.permission.write': 'Changing files',
   'agent.permission.run': 'Running commands',
   'agent.permissionsHint': 'It always asks before reading files that hold passwords or keys. A command can do anything you can do on this computer: turn that question off only if you trust the model.',
-  'agent.stepLimit': 'I stopped after 40 steps. Tell me to go on if you want me to.'
+  'agent.stepLimit': 'I stopped after 40 steps. Tell me to go on if you want me to.',
+  'lsp.running': 'Language support is on',
+  'lsp.starting': 'Starting language support…',
+  'lsp.missing': 'Language support isn\'t available: click to see how to get it',
+  'lsp.howTo': 'To show errors, suggestions and definitions in this language, the editor needs a free program that isn\'t installed or didn\'t start. Install it with this command and, when it finishes, press Retry.',
+  'lsp.install': 'Install in the terminal',
+  'lsp.retry': 'Retry',
+  'extensions.themes': 'Themes',
+  'extensions.snippets': 'Snippets',
+  'extensions.installed': 'Installed',
+  'extensions.install': 'Install',
+  'extensions.remove': 'Uninstall',
+  'extensions.fromFile': 'Install from a .vsix file',
+  'extensions.none': 'Nothing found',
+  'extensions.about': 'Themes and snippets made for VS Code, from Open VSX, its open registry. Extensions that need to run code don\'t work here.',
+  'extensions.unsupported': 'This extension has no themes or snippets to use here.',
+  'extensions.offline': 'Couldn\'t reach open-vsx.org. Check your connection.'
 }
 
 const en: Locale = {
@@ -316,6 +332,11 @@ const en: Locale = {
         'PDF, Word (.docx), Excel (.xlsx/.xls/.ods) and PowerPoint (.pptx) open as a read-only preview — PDFs render page by page, Word converts to formatted text, Excel shows a spreadsheet with sheet tabs, and PowerPoint shows the text content of each slide (not the visual slide layout). Legacy binary formats (.doc, .ppt, .odt, .odp) and other unrecognized binaries show a "can\'t open" placeholder instead.',
         'Split the editor right (Ctrl+L) or down (Ctrl+Alt+L) — or use the split icon / "…" menu in the tab bar. Each half keeps its own tabs; the "…" menu also has Close All and Close Saved for whichever pane you\'re in.',
         'Closing the window with unsaved files asks you first, too.'
+      ]},
+      { heading: 'Language Support', body: [
+        'JavaScript, TypeScript, JSON, CSS and HTML show errors and suggestions with nothing else to install.',
+        'Python, Rust, Go, C, C++, C#, PHP, Ruby, Lua, Bash, YAML and Dockerfile do it with their own free program (a "language server"). Open a file and look at the status bar: a "?" next to the language means it\'s missing, and clicking it shows the command that installs it.',
+        'With it running: errors as you type, suggestions, help when hovering a name, Go to Definition (F12), Find References (Shift+F12), Rename (F2) and Format Document (Shift+Alt+F). What each language offers depends on its program.'
       ]},
       { heading: 'Search', body: [
         'Use the Search panel to find text across your workspace.',
@@ -378,6 +399,11 @@ const en: Locale = {
         'Each entry shows the files touched, lines added/removed, and a full diff. You get exactly one decision per entry: Keep (leave the new content on disk) or Undo (revert every file in that entry back to what it was before) — once you decide, that choice is final for that entry.',
         'If a change touched an .html file, a "Live preview" button opens a full before/after comparison side by side, each half backed by a real local server — click links inside either pane to browse to other pages of the project and see how the whole site changed, not just the one file.'
       ]},
+      { heading: 'Extensions', body: [
+        'The Extensions panel searches Open VSX, the open registry of extensions for VS Code, and installs its themes and snippets. The folder button installs a .vsix file you already have.',
+        'Click a theme to use it: it colors the code, the terminal and the whole window. Click it again, or choose Dark or Light in Settings, to go back.',
+        'Snippets show up among the suggestions as you type. Extensions that need to run code don\'t work here: only their themes and snippets are saved to disk.'
+      ]},
       { heading: 'Settings', body: [
         'Switch between dark and light themes and change the interface language.',
         'The code editor\'s own menus (find, right-click, command palette) switch language after restarting the app; they aren\'t translated into Hindi, Arabic or Indonesian.',
@@ -416,7 +442,9 @@ const en: Locale = {
         { keys: 'Ctrl+C', description: 'Copy' },
         { keys: 'Ctrl+V', description: 'Paste' },
         { keys: 'Ctrl+F', description: 'Find' },
-        { keys: 'Ctrl+H', description: 'Replace' }
+        { keys: 'Ctrl+H', description: 'Replace' },
+        { keys: 'F2', description: 'Rename Everywhere' },
+        { keys: 'Shift+Alt+F', description: 'Format Document' }
       ]},
       { heading: 'Selection', items: [
         { keys: 'Ctrl+A', description: 'Select All' },
@@ -434,7 +462,9 @@ const en: Locale = {
         { keys: 'Ctrl+PageDown', description: 'Next Editor' },
         { keys: 'Ctrl+PageUp', description: 'Previous Editor' },
         { keys: 'Ctrl+G', description: 'Go to Line/Column…' },
-        { keys: 'Ctrl+Shift+O', description: 'Go to Symbol…' }
+        { keys: 'Ctrl+Shift+O', description: 'Go to Symbol…' },
+        { keys: 'F12', description: 'Go to Definition' },
+        { keys: 'Shift+F12', description: 'Find References' }
       ]},
       { heading: 'Run', items: [
         { keys: 'Ctrl+F5', description: 'Run Without Debugging — runs the active file in the terminal (Python, Node/JS/TS, Go, PHP, Ruby, Java, shell/batch scripts)' },

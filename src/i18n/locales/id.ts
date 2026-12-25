@@ -287,7 +287,23 @@ const id: Locale = {
     'agent.permission.write': 'Mengubah berkas',
     'agent.permission.run': 'Menjalankan perintah',
     'agent.permissionsHint': 'Ia selalu bertanya sebelum membaca berkas berisi sandi atau kunci. Sebuah perintah dapat melakukan apa pun yang bisa Anda lakukan di komputer ini: matikan pertanyaan itu hanya jika Anda percaya pada modelnya.',
-    'agent.stepLimit': 'Saya berhenti setelah 40 langkah. Suruh saya lanjut jika Anda mau.'
+    'agent.stepLimit': 'Saya berhenti setelah 40 langkah. Suruh saya lanjut jika Anda mau.',
+    'lsp.running': 'Dukungan bahasa aktif',
+    'lsp.starting': 'Memulai dukungan bahasa…',
+    'lsp.missing': 'Dukungan bahasa tidak tersedia: klik untuk melihat cara mendapatkannya',
+    'lsp.howTo': 'Untuk menampilkan kesalahan, saran, dan definisi dalam bahasa ini, editor memerlukan program gratis yang belum terpasang atau gagal dijalankan. Pasang dengan perintah ini dan, setelah selesai, tekan Coba lagi.',
+    'lsp.install': 'Pasang di terminal',
+    'lsp.retry': 'Coba lagi',
+    'extensions.themes': 'Tema',
+    'extensions.snippets': 'Cuplikan',
+    'extensions.installed': 'Terpasang',
+    'extensions.install': 'Pasang',
+    'extensions.remove': 'Copot',
+    'extensions.fromFile': 'Pasang dari berkas .vsix',
+    'extensions.none': 'Tidak ada yang ditemukan',
+    'extensions.about': 'Tema dan cuplikan yang dibuat untuk VS Code, dari Open VSX, registri terbukanya. Ekstensi yang perlu menjalankan kode tidak berfungsi di sini.',
+    'extensions.unsupported': 'Ekstensi ini tidak memiliki tema atau cuplikan yang bisa dipakai di sini.',
+    'extensions.offline': 'Tidak dapat menjangkau open-vsx.org. Periksa koneksi Anda.'
   },
   docs: {
     title: 'Dokumentasi',
@@ -313,6 +329,11 @@ const id: Locale = {
         'PDF, Word (.docx), Excel (.xlsx/.xls/.ods), dan PowerPoint (.pptx) dibuka sebagai pratinjau baca-saja — PDF per halaman, Word sebagai teks berformat, Excel sebagai lembar kerja dengan tab sheet, dan PowerPoint menampilkan teks tiap slide (bukan tata letaknya). Format biner lama (.doc, .ppt, .odt, .odp) dan file biner lain yang tidak dikenal menampilkan pesan "tidak dapat dibuka".',
         'Bagi editor ke kanan (Ctrl+L) atau ke bawah (Ctrl+Alt+L) — atau gunakan ikon bagi / menu "…" di bilah tab. Setiap bagian punya tabnya sendiri; menu "…" juga berisi Tutup Semua dan Tutup yang Tersimpan untuk panel tempat Anda berada.',
         'Menutup jendela dengan file yang belum disimpan juga akan bertanya dulu.'
+      ]},
+      { heading: 'Dukungan Bahasa', body: [
+        'JavaScript, TypeScript, JSON, CSS, dan HTML menampilkan kesalahan dan saran tanpa memasang apa pun lagi.',
+        'Python, Rust, Go, C, C++, C#, PHP, Ruby, Lua, Bash, YAML, dan Dockerfile melakukannya dengan program gratisnya sendiri ("server bahasa"). Buka berkas dan lihat bilah status: "?" di samping bahasa berarti program itu belum ada, dan mengekliknya menampilkan perintah pemasangannya.',
+        'Saat berjalan: kesalahan saat mengetik, saran, bantuan saat mengarahkan kursor ke nama, Buka Definisi (F12), Cari Referensi (Shift+F12), Ganti Nama (F2), dan Format Dokumen (Shift+Alt+F). Yang ditawarkan tiap bahasa bergantung pada programnya.'
       ]},
       { heading: 'Pencarian', body: [
         'Gunakan panel Cari untuk menemukan teks di seluruh ruang kerja.',
@@ -375,6 +396,11 @@ const id: Locale = {
         'Setiap entri menampilkan file yang terlibat, baris yang ditambah/dihapus, dan diff lengkap. Setiap entri hanya punya satu keputusan: Pertahankan (biarkan konten baru di disk) atau Batalkan (kembalikan semua file di entri itu ke kondisi sebelumnya) — setelah diputuskan, pilihan itu final.',
         'Jika perubahan menyentuh file .html, tombol "Pratinjau langsung" membuka perbandingan sebelum/sesudah berdampingan, masing-masing dijalankan oleh server lokal sungguhan — klik tautan di salah satu panel untuk menjelajahi halaman lain proyek dan melihat bagaimana seluruh situs berubah.'
       ]},
+      { heading: 'Ekstensi', body: [
+        'Panel Ekstensi mencari di Open VSX, registri terbuka ekstensi untuk VS Code, lalu memasang tema dan cuplikannya. Tombol folder memasang berkas .vsix yang sudah Anda miliki.',
+        'Klik tema untuk memakainya: tema mewarnai kode, terminal, dan seluruh jendela. Untuk kembali, klik lagi, atau pilih Gelap atau Terang di Pengaturan.',
+        'Cuplikan muncul di antara saran saat Anda mengetik. Ekstensi yang perlu menjalankan kode tidak berfungsi di sini: hanya tema dan cuplikannya yang disimpan ke disk.'
+      ]},
       { heading: 'Pengaturan', body: [
         'Beralih antara tema gelap dan terang, dan ubah bahasa antarmuka.',
         'Menu bawaan editor kode (cari, klik kanan, palet perintah) berganti bahasa setelah aplikasi dimulai ulang; menu ini tidak diterjemahkan ke bahasa Hindi, Arab, dan Indonesia.',
@@ -413,7 +439,9 @@ const id: Locale = {
         { keys: 'Ctrl+C', description: 'Salin' },
         { keys: 'Ctrl+V', description: 'Tempel' },
         { keys: 'Ctrl+F', description: 'Temukan' },
-        { keys: 'Ctrl+H', description: 'Ganti' }
+        { keys: 'Ctrl+H', description: 'Ganti' },
+        { keys: 'F2', description: 'Ganti Nama di Semua Tempat' },
+        { keys: 'Shift+Alt+F', description: 'Format Dokumen' }
       ]},
       { heading: 'Seleksi', items: [
         { keys: 'Ctrl+A', description: 'Pilih Semua' },
@@ -431,7 +459,9 @@ const id: Locale = {
         { keys: 'Ctrl+PageDown', description: 'Editor Berikutnya' },
         { keys: 'Ctrl+PageUp', description: 'Editor Sebelumnya' },
         { keys: 'Ctrl+G', description: 'Ke Baris/Kolom…' },
-        { keys: 'Ctrl+Shift+O', description: 'Ke Simbol…' }
+        { keys: 'Ctrl+Shift+O', description: 'Ke Simbol…' },
+        { keys: 'F12', description: 'Buka Definisi' },
+        { keys: 'Shift+F12', description: 'Cari Referensi' }
       ]},
       { heading: 'Jalankan', items: [
         { keys: 'Ctrl+F5', description: 'Jalankan Tanpa Debugging — menjalankan file aktif di terminal (Python, Node/JS/TS, Go, PHP, Ruby, Java, skrip shell/batch)' },

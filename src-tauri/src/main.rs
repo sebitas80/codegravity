@@ -5,10 +5,12 @@ mod ai;
 mod catalog;
 mod commands;
 mod config;
+mod extensions;
 mod files;
 mod git;
 mod http;
 mod live_server;
+mod lsp;
 mod record_preview;
 mod search;
 mod secrets;
@@ -25,6 +27,7 @@ fn main() {
         .plugin(tauri_plugin_updater::Builder::new().build())
         .manage(update::Found::default())
         .manage(shell::Runs::default())
+        .manage(lsp::Servers::default())
         .manage(window::Unsaved::default())
         .manage(terminal::Terminals::default())
         .manage(live_server::LiveServer::default())

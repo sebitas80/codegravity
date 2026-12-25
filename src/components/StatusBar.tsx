@@ -8,6 +8,7 @@ import { useExplorerStore } from '@/stores/explorerStore'
 import { useUpdateStore } from '@/stores/updateStore'
 import { relativeTo } from '@/utils/path'
 import type { LLMProvider } from '@/types'
+import LanguageStatus from './LanguageStatus'
 import ContextMenu, { type ContextMenuEntry } from './ContextMenu'
 
 interface StatusBarProps {
@@ -121,6 +122,7 @@ export default function StatusBar({ workspacePath, provider, username }: StatusB
             <span>{updating === null ? `${t('update.available')} ${newVersion}` : `${t('update.downloading')} ${updating}%`}</span>
           </button>
         )}
+        <LanguageStatus />
         <span style={{ color: color }} className="font-medium">
           ● {provider.toUpperCase()}
         </span>

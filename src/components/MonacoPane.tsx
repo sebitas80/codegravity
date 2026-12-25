@@ -3,7 +3,9 @@ import MonacoEditor from '@monaco-editor/react'
 import { editor as monacoEditor, Uri } from 'monaco-editor'
 import '@/monaco-setup'
 import { useEditorStore, type OpenFile, type EditorPane as PaneId } from '@/stores/editorStore'
-import { useSettingsStore } from '@/stores/settingsStore'
+import { useMonacoTheme } from '@/extensions/useMonacoTheme'
+import { startSnippets } from '@/extensions/snippets'
+import { startLanguageServers } from '@/lsp/client'
 import { getMonacoLanguage } from '@/lib/monacoLanguage'
 import { registerEditor } from '@/lib/monacoRef'
 
@@ -28,12 +30,15 @@ useEditorStore.subscribe(state => {
   })
 })
 
+startSnippets()
+startLanguageServers()
+
 export default function MonacoPane({ file, pane }: { file: OpenFile; pane: PaneId }) {
   const setFileContent   = useEditorStore(s => s.setFileContent)
   const pendingReveal    = useEditorStore(s => s.pendingReveal)
   const setPendingReveal = useEditorStore(s => s.setPendingReveal)
   const setActivePane    = useEditorStore(s => s.setActivePane)
-  const theme = useSettingsStore(s => s.theme)
+  const theme = useMonacoTheme()
 
   const editorRef = useRef<monacoEditor.IStandaloneCodeEditor | null>(null)
   const [ready, setReady] = useState(false)
@@ -71,7 +76,7 @@ export default function MonacoPane({ file, pane }: { file: OpenFile; pane: PaneI
       keepCurrentModel
       language={getMonacoLanguage(file.name)}
       value={file.content}
-      theme={theme === 'dark' ? 'vs-dark' : 'light'}
+      theme={theme}
       onChange={value => setFileContent(file.path, value ?? '')}
       onMount={ed => {
         editorRef.current = ed

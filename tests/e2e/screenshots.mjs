@@ -151,6 +151,15 @@ try {
   await js(`[...document.querySelectorAll('[title="index.html"]')][0].click()`); await sleep(1500)
   await shot('source-control')
 
+  // The only picture that needs the internet: a theme from Open VSX.
+  await js(`[...document.querySelectorAll('.lucide-x')].at(-1)?.closest('button')?.click()`)
+  await click('forecast.ts', 'span').catch(() => {})
+  await button('Extensions'); await until(`!!document.querySelector('button[title="Install"]')`, 15000)
+  await js(`document.querySelector('input[placeholder^="Search ext"]').focus()`); await type('catppuccin'); await sleep(2500)
+  await js(`document.querySelector('[title="Catppuccin.catppuccin-vsc"] button').click()`)
+  await until(`document.body.innerText.includes('Catppuccin Mocha')`, 20000); await click('Catppuccin Mocha', 'span'); await sleep(1000)
+  await shot('themes')
+
   await click('forecast.ts', 'span').catch(() => {}); await sleep(500)
   await js(`await window.codegravity.saveConfig({ ...(await window.codegravity.loadConfig()).config, provider: 'claude', model: 'claude-opus-5-6', modelAuto: true, theme: 'light' })`)
   app.stop()

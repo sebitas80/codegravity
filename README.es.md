@@ -95,9 +95,22 @@ CodeGravity pasa solo al más nuevo de la misma familia.
 
 - [Monaco](https://microsoft.github.io/monaco-editor/), el editor que usa VS Code: resaltado, detección de
   errores, varios cursores y paleta de comandos.
+- Errores, sugerencias, ir a la definición, referencias, renombrar y formatear. JavaScript, TypeScript, JSON,
+  CSS y HTML traen incluido lo que admiten. Python, Rust, Go, C, C++, C#, PHP, Ruby, Lua, Bash, YAML y
+  Dockerfile usan su propio servidor de lenguaje, gratuito: la barra de estado avisa si falta y te da el comando
+  para instalarlo.
 - Se divide a la derecha o abajo, y cada mitad tiene sus pestañas.
 - Vista previa de imágenes, video, audio, PDF, Word, Excel y PowerPoint.
 - Lee bien los archivos Windows-1252: los acentos de los archivos viejos no se rompen.
+
+### Temas y snippets
+
+El panel Extensiones busca en [Open VSX](https://open-vsx.org), el registro abierto de extensiones de VS Code,
+e instala sus temas y snippets. Un tema colorea el código, la terminal y toda la ventana.
+
+![Un tema de Open VSX en uso](docs/images/themes.png)
+
+Las extensiones que necesitan ejecutar código no funcionan acá. Su código ni siquiera se guarda en tu disco.
 
 ### Control de versiones
 
@@ -122,7 +135,7 @@ La interfaz, la documentación de la app y la lista de atajos están en 14 idiom
 
 ## Primeros pasos
 
-1. Descargá `CodeGravity-Setup-0.3.0.exe` de la
+1. Descargá `CodeGravity-Setup-0.4.0.exe` de la
    [última versión](https://github.com/sebitas80/codegravity/releases/latest) y ejecutalo. Se instala solo
    para tu usuario, sin pedir permisos de administrador.
 2. El instalador no está firmado, así que Windows puede mostrar "Windows protegió su PC". Elegí **Más
@@ -167,7 +180,8 @@ La lista completa está en **Ayuda → Atajos de teclado**.
   leerlas.
 - **Tu código** va únicamente al proveedor de IA que elijas, y solo cuando usás el agente.
 - **Sin telemetría.** Aparte de tu proveedor, la app solo consulta models.dev, por la lista de modelos,
-  y GitHub, por si hay una versión nueva (se apaga en **Configuración**). No envía claves ni datos personales.
+  GitHub, por si hay una versión nueva (se apaga en **Configuración**), y open-vsx.org, cuando abrís el panel
+  Extensiones. No envía claves ni datos personales.
 - La configuración está en `~/.codegravity`. **Configuración → Cerrar sesión** la borra.
 
 ## Compilarlo vos

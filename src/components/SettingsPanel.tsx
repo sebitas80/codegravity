@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { X, Moon, Sun, ChevronDown, Check, Eye, EyeOff, BrushCleaning, LogOut, Download, Upload } from 'lucide-react'
+import { useExtensionsStore } from '@/stores/extensionsStore'
 import { useSettingsStore, getDisplayModelStatus } from '@/stores/settingsStore'
 import { useModelsStore, modelsFor, workingModels } from '@/stores/modelsStore'
 import { saveConfig, selectFolder, clearConfig, exportApiKeys, importApiKeys } from '@/services/ipc-client'
@@ -140,7 +141,8 @@ export default function SettingsPanel({ onClose }: { onClose: () => void }) {
 
   function handleTheme(v: Theme) {
     setTheme(v)
-    persist()
+    // Leaves the theme of an extension, if one was in use, and saves.
+    void useExtensionsStore.getState().applyTheme('', null)
   }
 
   function handleProvider(p: LLMProvider) {

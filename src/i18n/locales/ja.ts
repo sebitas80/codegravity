@@ -287,7 +287,23 @@ const ja: Locale = {
     'agent.permission.write': 'ファイルの変更',
     'agent.permission.run': 'コマンドの実行',
     'agent.permissionsHint': 'パスワードやキーを含むファイルを読む前には必ず確認します。コマンドは、このコンピューターであなたにできることを何でも実行できます。モデルを信頼できる場合のみ確認を無効にしてください。',
-    'agent.stepLimit': '40 ステップで停止しました。続ける場合はそう伝えてください。'
+    'agent.stepLimit': '40 ステップで停止しました。続ける場合はそう伝えてください。',
+    'lsp.running': '言語サポートは有効です',
+    'lsp.starting': '言語サポートを起動中…',
+    'lsp.missing': '言語サポートを利用できません。クリックして入手方法を確認',
+    'lsp.howTo': 'この言語のエラー、候補、定義を表示するには無料のプログラムが必要ですが、インストールされていないか起動しませんでした。このコマンドでインストールし、完了したら「再試行」を押してください。',
+    'lsp.install': 'ターミナルでインストール',
+    'lsp.retry': '再試行',
+    'extensions.themes': 'テーマ',
+    'extensions.snippets': 'スニペット',
+    'extensions.installed': 'インストール済み',
+    'extensions.install': 'インストール',
+    'extensions.remove': 'アンインストール',
+    'extensions.fromFile': '.vsix ファイルからインストール',
+    'extensions.none': '見つかりませんでした',
+    'extensions.about': 'オープンなレジストリ Open VSX にある、VS Code 用のテーマとスニペットです。コードの実行が必要な拡張機能はここでは動きません。',
+    'extensions.unsupported': 'この拡張機能には、ここで使えるテーマやスニペットがありません。',
+    'extensions.offline': 'open-vsx.org に接続できませんでした。接続を確認してください。'
   },
   docs: {
     title: 'ドキュメント',
@@ -313,6 +329,11 @@ const ja: Locale = {
         'PDF、Word (.docx)、Excel (.xlsx/.xls/.ods)、PowerPoint (.pptx) は読み取り専用のプレビューで開きます — PDF はページごとに、Word は書式付きテキストに、Excel はシートタブ付きの表として、PowerPoint は各スライドのテキストを表示します (スライドのレイアウトは表示しません)。古いバイナリ形式 (.doc、.ppt、.odt、.odp) やその他の不明なバイナリは「開けません」と表示されます。',
         'エディターを右 (Ctrl+L) または下 (Ctrl+Alt+L) に分割できます — タブバーの分割アイコンや「…」メニューも使えます。それぞれに独自のタブがあり、「…」メニューには現在のペイン用の「すべて閉じる」と「保存済みを閉じる」もあります。',
         '未保存のファイルがある状態でウィンドウを閉じるときも、先に確認します。'
+      ]},
+      { heading: '言語サポート', body: [
+        'JavaScript、TypeScript、JSON、CSS、HTML は、何も追加せずにエラーと候補を表示します。',
+        'Python、Rust、Go、C、C++、C#、PHP、Ruby、Lua、Bash、YAML、Dockerfile は、それぞれの無料プログラム（「言語サーバー」）で同じことができます。ファイルを開いてステータスバーを見てください。言語の横の「?」は未導入を示し、クリックするとインストール用のコマンドが表示されます。',
+        '動作中は、入力中のエラー、候補、名前にマウスを重ねたときのヘルプ、定義へ移動（F12）、参照の検索（Shift+F12）、名前の変更（F2）、ドキュメントのフォーマット（Shift+Alt+F）が使えます。使える機能は各言語のプログラムによって異なります。'
       ]},
       { heading: '検索', body: [
         '検索パネルでワークスペース全体のテキストを検索できます。',
@@ -375,6 +396,11 @@ const ja: Locale = {
         '各項目には、変更されたファイル、追加/削除された行数、完全な差分が表示されます。各項目で決められるのは 1 回だけです: 保持 (新しい内容をディスクに残す) または元に戻す (その項目のすべてのファイルを元の状態に戻す) — 一度決めると変更できません。',
         '.html ファイルを含む変更では、「ライブプレビュー」ボタンで変更前と変更後を並べて比較できます。どちらも本物のローカルサーバーで動いているので、どちらのペインでもリンクをクリックしてプロジェクトの他のページを見て回り、サイト全体の変化を確認できます。'
       ]},
+      { heading: '拡張機能', body: [
+        '拡張機能パネルは、VS Code 用拡張機能のオープンなレジストリ Open VSX を検索し、テーマとスニペットをインストールします。フォルダーのボタンでは手元の .vsix ファイルをインストールできます。',
+        'テーマをクリックすると、コード、ターミナル、ウィンドウ全体の色が変わります。戻すには、もう一度クリックするか、設定でダークまたはライトを選びます。',
+        'スニペットは入力中の候補に表示されます。コードの実行が必要な拡張機能はここでは動きません。ディスクに保存されるのはテーマとスニペットだけです。'
+      ]},
       { heading: '設定', body: [
         'ダークテーマとライトテーマを切り替え、インターフェースの言語を変更できます。',
         'コードエディター自体のメニュー (検索、右クリック、コマンドパレット) は、アプリを再起動すると言語が切り替わります。ヒンディー語、アラビア語、インドネシア語には翻訳されていません。',
@@ -413,7 +439,9 @@ const ja: Locale = {
         { keys: 'Ctrl+C', description: 'コピー' },
         { keys: 'Ctrl+V', description: '貼り付け' },
         { keys: 'Ctrl+F', description: '検索' },
-        { keys: 'Ctrl+H', description: '置換' }
+        { keys: 'Ctrl+H', description: '置換' },
+        { keys: 'F2', description: 'すべての場所で名前を変更' },
+        { keys: 'Shift+Alt+F', description: 'ドキュメントのフォーマット' }
       ]},
       { heading: '選択', items: [
         { keys: 'Ctrl+A', description: 'すべて選択' },
@@ -431,7 +459,9 @@ const ja: Locale = {
         { keys: 'Ctrl+PageDown', description: '次のエディター' },
         { keys: 'Ctrl+PageUp', description: '前のエディター' },
         { keys: 'Ctrl+G', description: '行/列へ移動…' },
-        { keys: 'Ctrl+Shift+O', description: 'シンボルへ移動…' }
+        { keys: 'Ctrl+Shift+O', description: 'シンボルへ移動…' },
+        { keys: 'F12', description: '定義へ移動' },
+        { keys: 'Shift+F12', description: '参照の検索' }
       ]},
       { heading: '実行', items: [
         { keys: 'Ctrl+F5', description: 'デバッグなしで実行 — アクティブなファイルをターミナルで実行 (Python、Node/JS/TS、Go、PHP、Ruby、Java、shell/batch スクリプト)' },
