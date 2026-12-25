@@ -9,6 +9,9 @@ export function registerEditor(pane: EditorPane, ed: editor.IStandaloneCodeEdito
   return () => { if (editors[pane] === ed) delete editors[pane] }
 }
 
+/** The code editor in front, if there is one. */
+export const activeEditor = () => editors[useEditorStore.getState().activePane]
+
 /** Run a Monaco action (id like "actions.find") on the active pane's editor. */
 export function editorAction(id: string) {
   const ed = editors[useEditorStore.getState().activePane]

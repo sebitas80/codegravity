@@ -13,6 +13,7 @@ import { renderMessage } from '@/i18n/message'
 import { useEditorStore } from '@/stores/editorStore'
 import { useExplorerStore } from '@/stores/explorerStore'
 import Dialog from './Dialog'
+import ExtensionScm from './ExtensionScm'
 import GitHistory from './GitHistory'
 import type { GitFileStatus } from '@/types'
 
@@ -290,6 +291,7 @@ export default function GitPanel() {
         )}
 
         {!error && <GitHistory key={workspacePath} workspacePath={workspacePath} version={version} />}
+        <ExtensionScm />
       </div>
 
       {discardTarget && (

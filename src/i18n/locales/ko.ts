@@ -301,7 +301,7 @@ const ko: Locale = {
     'extensions.remove': '제거',
     'extensions.fromFile': '.vsix 파일에서 설치',
     'extensions.none': '찾을 수 없습니다',
-    'extensions.about': 'VS Code용으로 만들어졌으며 공개 레지스트리 Open VSX에서 가져옵니다. 패널, 명령, 터미널이 있는 확장은 작동하지만, 프로그래밍 언어나 디버거를 추가하는 확장은 대부분 아직 작동하지 않습니다.',
+    'extensions.about': 'VS Code용, 공개 레지스트리 Open VSX에서: 테마, 언어, 디버거, 패널, 도구.',
     'extensions.unsupported': '이 확장에는 여기서 사용할 수 있는 것이 없습니다.',
     'extensions.offline': 'open-vsx.org에 연결할 수 없습니다. 연결을 확인하세요.',
     'extensions.all': '전체',
@@ -321,7 +321,32 @@ const ko: Locale = {
     'extensions.nodeByHand': 'nodejs.org에서 Node.js를 설치하고 앱을 다시 시작하세요.',
     'extensions.codeWarning': '이 확장은 자체 코드를 실행하며, 파일 읽기와 변경, 프로그램 실행, 인터넷 사용 등 이 컴퓨터에서 당신이 할 수 있는 모든 일을 할 수 있습니다. CodeGravity는 이 확장을 검토하지 않았습니다. 만든 사람을 신뢰할 때만 설치하세요.',
     'extensions.icons': '아이콘',
-    'extensions.onlyThemes': '테마만'
+    'extensions.onlyThemes': '테마만',
+    'extensions.pack': '확장 팩',
+    'extensions.languages': '언어',
+    'extensions.missing': '설치했지만 필요한 다음 확장은 설치하지 못했습니다:',
+    'extensions.gaveUp': '확장을 시작하지 못했고 이유도 알려 주지 않았습니다. 로그에 더 자세한 내용이 있을 수 있습니다.',
+    'extensions.alsoInstalls': '함께 설치됩니다:',
+    'extensions.openWith': '다음으로 열기:',
+    'debug.title': '실행 및 디버그',
+    'debug.console': '디버그 콘솔',
+    'debug.none': '이것을 디버그할 수 있는 확장이 없습니다. 확장에서 언어에 맞는 것을 찾아보세요. 예: Python Debugger, CodeLLDB.',
+    'debug.choose': '디버그 방법 선택',
+    'debug.condition': '이 조건이 참일 때만 멈춤',
+    'debug.continue': '계속',
+    'debug.pause': '일시 중지',
+    'debug.stepOver': '프로시저 단위 실행',
+    'debug.stepInto': '한 단계씩 실행',
+    'debug.stepOut': '프로시저 나가기',
+    'debug.stop': '중지',
+    'debug.variables': '변수',
+    'debug.watch': '조사식',
+    'debug.callStack': '호출 스택',
+    'debug.breakpoints': '중단점',
+    'tests.title': '테스트',
+    'tests.runAll': '모두 실행',
+    'tests.none': '이 폴더에 테스트가 없습니다',
+    'tasks.run': '작업 실행…'
   },
   docs: {
     title: '문서',
@@ -417,7 +442,9 @@ const ko: Locale = {
       { heading: '확장', body: [
         '확장 패널은 VS Code 확장의 공개 레지스트리인 Open VSX를 검색합니다. 폴더 버튼은 가지고 있는 .vsix 파일을 설치합니다.',
         '테마를 클릭하면 코드, 터미널, 창 전체의 색이 바뀝니다. 되돌리려면 다시 클릭하거나 설정에서 다크 또는 라이트를 선택하세요. 아이콘 테마는 파일과 폴더의 아이콘을 바꿉니다.',
-        '스니펫은 입력할 때 제안에 나타납니다. Claude Code, Codex, Pixel Agents(사무실에 있는 에이전트)처럼 자체 코드가 있는 확장은 왼쪽, 오른쪽 에이전트 옆, 아래 터미널 옆에 패널을 추가하고 명령을 명령 팔레트에 추가합니다. 당신과 같은 권한으로 실행되므로 설치 전에 확인을 받으며, 필요한 Node.js는 앱이 다운로드할 수 있습니다. 패널에는 확장마다 스위치, 설정, 로그가 있습니다. 언어나 디버거를 추가하는 확장은 대부분 아직 작동하지 않습니다.'
+        '스니펫은 입력할 때 제안에 나타납니다. Claude Code, Codex, Pixel Agents(사무실에 있는 에이전트)처럼 자체 코드가 있는 확장은 왼쪽, 오른쪽 에이전트 옆, 아래 터미널 옆에 패널을 추가하고 명령을 명령 팔레트에 추가합니다. 당신과 같은 권한으로 실행되므로 설치 전에 확인을 받으며, 필요한 Node.js는 앱이 다운로드할 수 있습니다. 패널에는 확장마다 스위치, 설정, 로그가 있습니다.',
+        '언어, 포맷터, 테스트, 작업, 다른 소스 제어, 특정 파일용 편집기를 추가하는 확장도 작동하며, 다른 확장이 필요하면 함께 설치됩니다. 패널을 바꿔도 다운로드는 계속되고 상태 표시줄에 진행률이 나타납니다.',
+        'Python Debugger 같은 디버그 확장이 있으면 F5가 그것을 사용합니다. 줄 번호 왼쪽을 클릭해 중단점을 놓으면 실행 및 디버그 패널에 변수, 호출 스택, 단계 실행 버튼이 나타납니다. 톱니바퀴는 launch.json을 엽니다. 아직 작동하지 않는 것도 있습니다: 노트북, VS Code에서만 실행되는 Microsoft 확장(Pylance, Copilot, C/C++), 설치되지 않은 프로그램이 필요한 확장.'
       ]},
       { heading: '설정', body: [
         '어두운 테마와 밝은 테마를 전환하고 인터페이스 언어를 바꿀 수 있습니다.',
@@ -483,7 +510,10 @@ const ko: Locale = {
       ]},
       { heading: '실행', items: [
         { keys: 'Ctrl+F5', description: '디버깅 없이 실행 — 활성 파일을 터미널에서 실행 (Python, Node/JS/TS, Go, PHP, Ruby, Java, shell/batch 스크립트)' },
-        { keys: 'F5', description: '디버깅 시작 — 위와 같음. Python은 대화형 pdb 세션으로 들어갑니다' }
+        { keys: 'F5', description: '디버깅 시작 — 위와 같음. Python은 대화형 pdb 세션으로 들어갑니다' },
+        { keys: 'F9', description: '중단점 설정 또는 제거 (디버그 확장 필요)' },
+        { keys: 'F10 / F11 / Shift+F11', description: '디버그 중: 프로시저 단위, 한 단계씩, 나가기' },
+        { keys: 'Shift+F5', description: '디버그 중지' }
       ]},
       { heading: '탐색기', items: [
         { keys: '끌어서 놓기', description: '파일이나 폴더를 다른 폴더로 옮기거나, 빈 공간에 놓아 작업 영역 루트로 되돌리기' },

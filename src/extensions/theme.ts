@@ -2,8 +2,9 @@ import type { editor } from 'monaco-editor'
 import type { ITheme } from '@xterm/xterm'
 import type { Theme } from '@/types'
 import { parseJsonc } from './json'
+import { parsePlist } from './plist'
 
-interface TokenColor {
+export interface TokenColor {
   scope?: string | string[]
   settings?: { foreground?: string; fontStyle?: string }
 }
@@ -20,11 +21,20 @@ function hex(value: unknown): string | undefined {
   return value.length > 5 ? value : '#' + [...value.slice(1)].map(c => c + c).join('')
 }
 
+/** A theme of TextMate's (.tmTheme): its first rule has the editor's own colours. */
+function fromTextMate({ settings = [] }: { settings?: { scope?: string; settings?: Record<string, string> }[] }) {
+  const own = settings.find(s => !s.scope)?.settings ?? {}
+  const names: Record<string, string> = { background: 'editor.background', foreground: 'editor.foreground', caret: 'editorCursor.foreground', selection: 'editor.selectionBackground', lineHighlight: 'editor.lineHighlightBackground', invisibles: 'editorWhitespace.foreground' }
+  return { colors: Object.fromEntries(Object.entries(names).filter(([k]) => own[k]).map(([k, name]) => [name, own[k]])), tokenColors: settings.filter(s => s.scope), include: undefined }
+}
+
 /** Reads a theme and the ones it is based on ("include"). */
 export async function readTheme(id: string, path: string, base: Theme, depth = 0): Promise<ExtensionTheme> {
   const res = await window.codegravity.extRead(id, path)
   if (!res.success) throw new Error(res.error)
-  const json = parseJsonc(res.content)
+  const json = /^\s*</.test(res.content.replace(/^\uFEFF/, '')) ? fromTextMate(parsePlist(res.content)) : parseJsonc(res.content)
+  // Some keep the code's colours in a file apart.
+  if (typeof json.tokenColors === 'string') json.tokenColors = (await readTheme(id, path.replace(/[^/\\]*$/, '') + json.tokenColors, base, depth + 1)).tokenColors
   const parent = json.include && depth < 5
     ? await readTheme(id, path.replace(/[^/\\]*$/, '') + json.include, base, depth + 1)
     : { colors: {}, tokenColors: [] }
@@ -61,7 +71,11 @@ const TOKENS: Record<string, string[]> = {
   'attribute.value': ['string.quoted.double.html', 'string'],
   delimiter: ['punctuation'],
   operator: ['keyword.operator'],
-  operators: ['keyword.operator']
+  operators: ['keyword.operator'],
+  // What language servers tell apart.
+  class: ['entity.name.type.class', 'entity.name.type', 'support.class'], struct: ['entity.name.type.struct', 'entity.name.type'], enum: ['entity.name.type.enum', 'entity.name.type'], interface: ['entity.name.type.interface', 'entity.name.type'], typeParameter: ['entity.name.type.parameter', 'entity.name.type'],
+  method: ['entity.name.function.member', 'entity.name.function'], macro: ['entity.name.function.preprocessor', 'entity.name.function'], decorator: ['entity.name.function.decorator', 'entity.name.function'], parameter: ['variable.parameter', 'variable'], property: ['variable.other.property', 'variable'], enumMember: ['variable.other.enummember', 'variable'],
+  'variable.readonly': ['variable.other.constant', 'variable'], 'property.readonly': ['variable.other.constant.property', 'variable']
 }
 
 /** The style a theme gives to a scope: its most specific rule wins and, between equals, the last one. */

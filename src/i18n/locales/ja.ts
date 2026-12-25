@@ -301,7 +301,7 @@ const ja: Locale = {
     'extensions.remove': 'アンインストール',
     'extensions.fromFile': '.vsix ファイルからインストール',
     'extensions.none': '見つかりませんでした',
-    'extensions.about': 'VS Code 用に作られ、オープンなレジストリ Open VSX から入手します。パネル、コマンド、ターミナルを持つ拡張機能は動作しますが、言語やデバッガーを追加するものの多くはまだ動作しません。',
+    'extensions.about': 'VS Code 用、オープンなレジストリ Open VSX から: テーマ、言語、デバッガー、パネル、ツール。',
     'extensions.unsupported': 'この拡張機能には、ここで使えるものがありません。',
     'extensions.offline': 'open-vsx.org に接続できませんでした。接続を確認してください。',
     'extensions.all': 'すべて',
@@ -321,7 +321,32 @@ const ja: Locale = {
     'extensions.nodeByHand': 'nodejs.org から Node.js をインストールし、アプリを再起動してください。',
     'extensions.codeWarning': 'この拡張機能は独自のコードを実行し、ファイルの読み書き、プログラムの起動、インターネットの利用など、このコンピューターであなたができることをすべて行えます。CodeGravity は内容を確認していません。作者を信頼できる場合だけインストールしてください。',
     'extensions.icons': 'アイコン',
-    'extensions.onlyThemes': 'テーマのみ'
+    'extensions.onlyThemes': 'テーマのみ',
+    'extensions.pack': 'パック',
+    'extensions.languages': '言語',
+    'extensions.missing': 'インストールしましたが、必要な次の拡張機能は入れられませんでした:',
+    'extensions.gaveUp': '拡張機能を開始できず、理由も示されませんでした。ログに詳細があるかもしれません。',
+    'extensions.alsoInstalls': '次もインストールします:',
+    'extensions.openWith': '次で開く:',
+    'debug.title': '実行とデバッグ',
+    'debug.console': 'デバッグコンソール',
+    'debug.none': 'これをデバッグできる拡張機能がありません。拡張機能で言語に合うもの（Python Debugger や CodeLLDB など）を探してください。',
+    'debug.choose': 'デバッグ方法を選択',
+    'debug.condition': 'これが真のときだけ停止',
+    'debug.continue': '続行',
+    'debug.pause': '一時停止',
+    'debug.stepOver': 'ステップオーバー',
+    'debug.stepInto': 'ステップイン',
+    'debug.stepOut': 'ステップアウト',
+    'debug.stop': '停止',
+    'debug.variables': '変数',
+    'debug.watch': 'ウォッチ',
+    'debug.callStack': 'コールスタック',
+    'debug.breakpoints': 'ブレークポイント',
+    'tests.title': 'テスト',
+    'tests.runAll': 'すべて実行',
+    'tests.none': 'このフォルダーにテストはありません',
+    'tasks.run': 'タスクを実行…'
   },
   docs: {
     title: 'ドキュメント',
@@ -417,7 +442,9 @@ const ja: Locale = {
       { heading: '拡張機能', body: [
         '拡張機能パネルは、VS Code 用拡張機能のオープンなレジストリ Open VSX を検索します。フォルダーのボタンでは手元の .vsix ファイルをインストールできます。',
         'テーマをクリックすると、コード、ターミナル、ウィンドウ全体の色が変わります。戻すには、もう一度クリックするか、設定でダークまたはライトを選びます。アイコンテーマはファイルとフォルダーのアイコンを変えます。',
-        'スニペットは入力中の候補に表示されます。Claude Code、Codex、Pixel Agents（オフィスで働くエージェントを表示）のように独自のコードを持つ拡張機能は、左側、右側のエージェントの隣、または下のターミナルの隣にパネルを追加し、コマンドをコマンドパレットに加えます。あなたと同じ権限で動くため、インストール前に確認があります。必要な Node.js はアプリがダウンロードできます。パネルには各拡張機能のスイッチ、設定、ログがあります。言語やデバッガーを追加するものの多くはまだ動作しません。'
+        'スニペットは入力中の候補に表示されます。Claude Code、Codex、Pixel Agents（オフィスで働くエージェントを表示）のように独自のコードを持つ拡張機能は、左側、右側のエージェントの隣、または下のターミナルの隣にパネルを追加し、コマンドをコマンドパレットに加えます。あなたと同じ権限で動くため、インストール前に確認があります。必要な Node.js はアプリがダウンロードできます。パネルには各拡張機能のスイッチ、設定、ログがあります。',
+        '言語、フォーマッター、テスト、タスク、別のソース管理、特定のファイル用エディターを追加する拡張機能も使えます。ほかの拡張機能が必要な場合は一緒にインストールされます。パネルを切り替えてもダウンロードは続き、進み具合はステータスバーに表示されます。',
+        'Python Debugger などのデバッグ用拡張機能があれば F5 はそれを使います。行番号の左をクリックするとブレークポイントを置け、「実行とデバッグ」パネルに変数、コールスタック、ステップ実行のボタンが表示されます。歯車は launch.json を開きます。まだ使えないもの: ノートブック、VS Code 専用の Microsoft 製拡張機能（Pylance、Copilot、C/C++）、未インストールのプログラムが必要なもの。'
       ]},
       { heading: '設定', body: [
         'ダークテーマとライトテーマを切り替え、インターフェースの言語を変更できます。',
@@ -483,7 +510,10 @@ const ja: Locale = {
       ]},
       { heading: '実行', items: [
         { keys: 'Ctrl+F5', description: 'デバッグなしで実行 — アクティブなファイルをターミナルで実行 (Python、Node/JS/TS、Go、PHP、Ruby、Java、shell/batch スクリプト)' },
-        { keys: 'F5', description: 'デバッグの開始 — 上と同じ。Python の場合は対話型の pdb セッションに入ります' }
+        { keys: 'F5', description: 'デバッグの開始 — 上と同じ。Python の場合は対話型の pdb セッションに入ります' },
+        { keys: 'F9', description: 'ブレークポイントの設定/解除（デバッグ拡張機能が必要）' },
+        { keys: 'F10 / F11 / Shift+F11', description: 'デバッグ中: ステップオーバー/イン/アウト' },
+        { keys: 'Shift+F5', description: 'デバッグを停止' }
       ]},
       { heading: 'エクスプローラー', items: [
         { keys: 'ドラッグ & ドロップ', description: 'ファイルやフォルダーを別のフォルダーに移動、または空き領域にドロップしてワークスペースのルートに戻す' },

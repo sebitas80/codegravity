@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
-import { ArrowDownCircle, GitBranch, Radio } from 'lucide-react'
+import { ArrowDownCircle, GitBranch, Loader2, Radio } from 'lucide-react'
 import { useT } from '@/i18n/useT'
 import { PROVIDER_ACCENT_COLORS } from '@/ai/providers'
 import { useEditorStore } from '@/stores/editorStore'
 import { useLiveServerStore } from '@/stores/liveServerStore'
 import { useExplorerStore } from '@/stores/explorerStore'
+import { percentOf, useInstallStore } from '@/stores/installStore'
 import { useUpdateStore } from '@/stores/updateStore'
 import { relativeTo } from '@/utils/path'
 import type { LLMProvider } from '@/types'
@@ -59,6 +60,19 @@ function ExtensionItems({ side }: { side: number }) {
       <IconText text={i.text} />
     </button>
   ))}</>
+}
+
+/** Extensions being installed, seen from any panel. */
+function Installing() {
+  const t = useT()
+  const [task, ...more] = Object.values(useInstallStore(s => s.tasks))
+  if (!task) return null
+  const percent = percentOf(task)
+  return (
+    <button onClick={() => useEditorStore.getState().setLeftPanel('extensions')} title={t('activity.extensions')} className="flex items-center gap-1 max-w-[260px] hover:opacity-80">
+      <Loader2 size={12} className="shrink-0 animate-spin" /><span className="truncate">{task.name}{more.length > 0 && ` +${more.length}`}</span>{percent !== null && <span>{percent}%</span>}
+    </button>
+  )
 }
 
 export default function StatusBar({ workspacePath, provider, username }: StatusBarProps) {
@@ -134,6 +148,7 @@ export default function StatusBar({ workspacePath, provider, username }: StatusB
             <span>{updating === null ? `${t('update.available')} ${newVersion}` : `${t('update.downloading')} ${updating}%`}</span>
           </button>
         )}
+        <Installing />
         <ExtensionItems side={2} />
         <LanguageStatus />
         <span style={{ color: color }} className="font-medium">

@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.6.0 — 2026-12-25
+
+### Added
+- Extensions of every kind: languages with their colours, suggestions, help, formatting and errors; debuggers, with
+  breakpoints, variables, call stack and console; tests, tasks, other source controls, editors for a kind of file,
+  decorations over the code, key maps such as Vim's, live output, icon fonts and menus inside menus.
+- Extensions that need others, or packs of them, are installed together.
+- `.tmTheme` themes.
+
+### Changed
+- Extensions that depend on each other share a process, so one can use what another offers.
+- An extension whose `definition` provider covers a language replaces the built-in language server for it.
+
+### Fixed
+- Installing an extension seemed to be cancelled on switching to another panel: it now goes on, the status bar shows how
+  far it is, and the question before installing appears in whatever panel is open.
+- File addresses given to extensions had one slash too many, which broke some language servers.
+- An extension's page no longer takes the keyboard from you when it finishes loading while you write.
+- Settings whose default is "nothing" reached extensions as empty lists or texts.
+
 ## 0.5.0 — 2026-12-25
 
 ### Added

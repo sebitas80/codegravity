@@ -14,7 +14,8 @@ export interface ViewContainer {
   views: { id: string; name: string; type: 'webview' | 'tree'; when?: string }[]
 }
 
-export interface Command { extension: InstalledExtension; id: string; title: string; icon?: string; enablement?: string }
+/** `short` is the title without its category. */
+export interface Command { extension: InstalledExtension; id: string; title: string; short: string; icon?: string; enablement?: string }
 
 const list = (value: unknown): any[] => Array.isArray(value) ? value : []
 const PLACES = { activitybar: 'left', secondarySidebar: 'right', panel: 'bottom' } as const
@@ -39,22 +40,39 @@ export function commandsOf(extension: InstalledExtension): Command[] {
   return list(extension.contributes.commands).filter(c => typeof c?.command === 'string').map(c => {
     const icon = typeof c.icon === 'string' ? c.icon : c.icon?.dark
     const category = extension.text(c.category), title = extension.text(c.title)
-    return { extension, id: c.command, title: category ? `${category}: ${title}` : title, icon, enablement: c.enablement }
+    return { extension, id: c.command, title: category ? `${category}: ${title}` : title, short: extension.text(c.shortTitle) || title, icon, enablement: c.enablement }
   })
 }
 
 export interface MenuEntry { command: Command; group: string; order: number }
 
-/** The commands of one of VS Code's menus, such as "view/title", that apply now. */
-export function menuOf(extension: InstalledExtension, menu: string, extra: Record<string, unknown> = {}): MenuEntry[] {
+/** The commands of one of VS Code's menus, such as "view/title", that apply now. Those of a menu inside it come too, after its name. */
+export function menuOf(extension: InstalledExtension, menu: string, extra: Record<string, unknown> = {}, depth = 0): MenuEntry[] {
   const commands = new Map(commandsOf(extension).map(c => [c.id, c]))
-  return list(extension.contributes.menus?.[menu])
+  const inner = depth > 3 ? [] : list(extension.contributes.menus?.[menu]).filter(m => m.submenu && matches(m.when, extra)).flatMap(m => {
+    const label = extension.text(list(extension.contributes.submenus).find(s => s.id === m.submenu)?.label)
+    return menuOf(extension, m.submenu, extra, depth + 1).map(e => ({ ...e, group: `submenu ${m.submenu}`, command: { ...e.command, short: label ? `${label}: ${e.command.short}` : e.command.short } }))
+  })
+  const own = list(extension.contributes.menus?.[menu])
     .filter(m => commands.has(m.command) && matches(m.when, extra) && matches(commands.get(m.command)!.enablement, extra))
     .map(m => {
       const [group, order] = String(m.group ?? '').split('@')
       return { command: commands.get(m.command)!, group, order: Number(order ?? 0) }
     })
-    .sort((a, b) => a.order - b.order)
+    .sort((a, b) => rank(a.group).localeCompare(rank(b.group)) || a.order - b.order)
+  return [...own, ...inner]
+}
+/** "navigation" goes before the rest, which are in the order of their names. */
+const rank = (group: string) => group === 'navigation' ? '' : group || '~'
+
+/** The menu that a place of the window shows for extensions, separated by groups. */
+export function menuItems(entries: MenuEntry[], run: (command: string) => void) {
+  return entries.flatMap((m, i) => [...(i && entries[i - 1].group !== m.group ? [{ separator: true as const }] : []), { label: m.command.short, onClick: () => run(m.command.id) }])
+}
+
+/** What an empty view says: texts with buttons and links. */
+export function welcomeOf(extension: InstalledExtension, view: string): { text: string; enablement?: string }[] {
+  return list(extension.contributes.viewsWelcome).filter(w => w?.view === view && matches(w.when)).map(w => ({ text: extension.text(w.contents), enablement: w.enablement }))
 }
 
 export function paletteOf(extension: InstalledExtension): Command[] {

@@ -301,7 +301,7 @@ const fr: Locale = {
     'extensions.remove': 'Désinstaller',
     'extensions.fromFile': 'Installer depuis un fichier .vsix',
     'extensions.none': 'Aucun résultat',
-    'extensions.about': 'Conçues pour VS Code, depuis Open VSX, son registre ouvert. Les extensions avec panneaux, commandes et terminaux fonctionnent ; celles qui ajoutent un langage ou un débogueur, pour la plupart, pas encore.',
+    'extensions.about': 'Conçues pour VS Code, depuis Open VSX, son registre ouvert : thèmes, langages, débogueurs, panneaux et outils.',
     'extensions.unsupported': 'Cette extension ne contient rien d\'utilisable ici.',
     'extensions.offline': 'Impossible de joindre open-vsx.org. Vérifiez votre connexion.',
     'extensions.all': 'Toutes',
@@ -321,7 +321,32 @@ const fr: Locale = {
     'extensions.nodeByHand': 'Installez Node.js depuis nodejs.org et relancez l\'application.',
     'extensions.codeWarning': 'Cette extension exécute son propre code, qui peut faire tout ce que vous pouvez faire sur cet ordinateur : lire et modifier des fichiers, lancer des programmes et utiliser internet. CodeGravity ne l\'a pas vérifiée. Installez-la seulement si vous faites confiance à son auteur.',
     'extensions.icons': 'icônes',
-    'extensions.onlyThemes': 'Seulement ses thèmes'
+    'extensions.onlyThemes': 'Seulement ses thèmes',
+    'extensions.pack': 'pack',
+    'extensions.languages': 'Langages',
+    'extensions.missing': 'Installée, mais ces autres dont elle a besoin n\'ont pas pu l\'être :',
+    'extensions.gaveUp': 'L\'extension n\'a pas pu démarrer et n\'a pas dit pourquoi. Son journal en dit peut-être plus.',
+    'extensions.alsoInstalls': 'Elle installe aussi :',
+    'extensions.openWith': 'Ouvrir avec',
+    'debug.title': 'Exécuter et déboguer',
+    'debug.console': 'Console de débogage',
+    'debug.none': 'Aucune extension installée ne peut déboguer ceci. Cherchez-en une pour votre langage dans Extensions, par exemple Python Debugger ou CodeLLDB.',
+    'debug.choose': 'Choisissez avec quoi déboguer',
+    'debug.condition': 'S\'arrêter seulement si ceci est vrai',
+    'debug.continue': 'Continuer',
+    'debug.pause': 'Pause',
+    'debug.stepOver': 'Pas à pas principal',
+    'debug.stepInto': 'Pas à pas détaillé',
+    'debug.stepOut': 'Pas à pas sortant',
+    'debug.stop': 'Arrêter',
+    'debug.variables': 'Variables',
+    'debug.watch': 'Espion',
+    'debug.callStack': 'Pile des appels',
+    'debug.breakpoints': 'Points d\'arrêt',
+    'tests.title': 'Tests',
+    'tests.runAll': 'Tout exécuter',
+    'tests.none': 'Aucun test trouvé dans ce dossier',
+    'tasks.run': 'Exécuter une tâche…'
   },
   docs: {
     title: 'Documentation',
@@ -417,7 +442,9 @@ const fr: Locale = {
       { heading: 'Extensions', body: [
         'Le panneau Extensions cherche dans Open VSX, le registre ouvert d\'extensions pour VS Code. Le bouton dossier installe un fichier .vsix que vous avez déjà.',
         'Cliquez sur un thème pour l\'utiliser : il colore le code, le terminal et toute la fenêtre. Cliquez de nouveau, ou choisissez Sombre ou Clair dans les paramètres, pour revenir. Les thèmes d’icônes changent les icônes des fichiers et des dossiers.',
-        'Les snippets apparaissent parmi les suggestions pendant la saisie. Les extensions avec leur propre code, comme Claude Code, Codex ou Pixel Agents (vos agents dans un bureau), ajoutent des panneaux à gauche, à droite près de l\'agent ou en bas près du terminal, et leurs commandes à la palette. Elles s\'exécutent avec vos propres droits : une confirmation est donc demandée avant l\'installation. Elles ont besoin de Node.js, que l\'application peut télécharger. Chacune a dans le panneau un interrupteur, ses paramètres et son journal. La plupart de celles qui ajoutent un langage ou un débogueur ne fonctionnent pas encore.'
+        'Les snippets apparaissent parmi les suggestions pendant la saisie. Les extensions avec leur propre code, comme Claude Code, Codex ou Pixel Agents (vos agents dans un bureau), ajoutent des panneaux à gauche, à droite près de l\'agent ou en bas près du terminal, et leurs commandes à la palette. Elles s\'exécutent avec vos propres droits : une confirmation est donc demandée avant l\'installation. Elles ont besoin de Node.js, que l\'application peut télécharger. Chacune a dans le panneau un interrupteur, ses paramètres et son journal.',
+        'Celles qui ajoutent un langage, un formateur, des tests, des tâches, un autre contrôle de source ou un éditeur pour un type de fichier fonctionnent aussi, et si l\'une en requiert d\'autres, elles sont installées avec elle. Le téléchargement continue quand vous changez de panneau : la barre d\'état montre son avancement.',
+        'Avec une extension de débogage, comme Python Debugger, F5 l\'utilise : cliquez à gauche du numéro de ligne pour poser un point d\'arrêt ; le panneau Exécuter et déboguer montre les variables, la pile des appels et les boutons pour avancer pas à pas. L\'engrenage ouvre launch.json. Certaines ne peuvent pas encore fonctionner : les notebooks, celles de Microsoft réservées à VS Code (Pylance, Copilot, C/C++) et celles qui requièrent un programme non installé.'
       ]},
       { heading: 'Paramètres', body: [
         'Basculez entre thème sombre et clair, et changez la langue de l\'interface.',
@@ -483,7 +510,10 @@ const fr: Locale = {
       ]},
       { heading: 'Exécution', items: [
         { keys: 'Ctrl+F5', description: 'Exécuter Sans Débogage — lance le fichier actif dans le terminal (Python, Node/JS/TS, Go, PHP, Ruby, Java, scripts shell/batch)' },
-        { keys: 'F5', description: 'Démarrer le Débogage — pareil que ci-dessus ; pour Python, ouvre plutôt une session pdb interactive' }
+        { keys: 'F5', description: 'Démarrer le Débogage — pareil que ci-dessus ; pour Python, ouvre plutôt une session pdb interactive' },
+        { keys: 'F9', description: 'Poser ou retirer un point d\'arrêt (avec une extension de débogage)' },
+        { keys: 'F10 / F11 / Shift+F11', description: 'En débogage : pas principal, détaillé ou sortant' },
+        { keys: 'Shift+F5', description: 'Arrêter le débogage' }
       ]},
       { heading: 'Explorateur', items: [
         { keys: 'Glisser-déposer', description: 'Déplacer un fichier ou dossier dans un autre dossier, ou le déposer dans la zone vide pour le remettre à la racine de l\'espace de travail' },

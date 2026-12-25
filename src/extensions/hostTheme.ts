@@ -1,7 +1,7 @@
 import { useExtensionsStore } from '@/stores/extensionsStore'
 import { useSettingsStore } from '@/stores/settingsStore'
 import { loadMonacoPane } from '@/lib/loadMonaco'
-import { toMonacoTheme } from './theme'
+import { enabledExtensions } from './languageIds'
 
 export interface HostTheme { kind: 'dark' | 'light'; variables: Record<string, string> }
 
@@ -24,14 +24,14 @@ export async function hostTheme(): Promise<HostTheme> {
   // Monaco writes its colours, which are most of VS Code's, in a style sheet.
   await loadMonacoPane()
   const { editor } = await import('monaco-editor')
-  if (theme) try { editor.defineTheme('extension', toMonacoTheme(theme)) } catch { /* it's not applied to the code either */ }
-  editor.setTheme(theme ? 'extension' : kind === 'dark' ? 'vs-dark' : 'vs')
+  editor.setTheme((await import('./useMonacoTheme')).defineMonacoTheme())
   if (!document.querySelector('.monaco-colors')) editor.create(document.createElement('div')).dispose()
   for (const sheet of document.querySelectorAll('.monaco-colors')) for (const [, name, value] of sheet.textContent!.matchAll(/(--vscode-[\w-]+): *([^;}]+)/g)) variables[name] = value.trim()
   const app = getComputedStyle(document.documentElement)
   const own = (name: string) => app.getPropertyValue(`--${name}`).trim()
   for (const [name, from] of Object.entries(FROM_APP)) if (theme || !variables[`--vscode-${name}`]) variables[`--vscode-${name}`] = own(from)
   for (const [name, value] of Object.entries(TERMINAL)) variables[`--vscode-terminal-ansi${name}`] = value
+  for (const e of enabledExtensions()) for (const c of [e.contributes.colors ?? []].flat()) if (typeof c?.defaults?.[kind] === 'string') variables[`--vscode-${String(c.id).replace(/\./g, '-')}`] = c.defaults[kind].startsWith('#') ? c.defaults[kind] : variables[`--vscode-${c.defaults[kind].replace(/\./g, '-')}`] ?? ''
   for (const [name, value] of Object.entries(theme?.colors ?? {})) variables[`--vscode-${name.replace(/\./g, '-')}`] = value
   Object.assign(variables, {
     '--vscode-font-family': "'Segoe UI', system-ui, sans-serif", '--vscode-font-size': '13px', '--vscode-font-weight': 'normal',

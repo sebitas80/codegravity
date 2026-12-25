@@ -1,8 +1,9 @@
-import { Files, Search, History, GitBranch, Puzzle, Bot, TerminalSquare, Settings } from 'lucide-react'
+import { Files, FlaskConical, Bug, Search, History, GitBranch, Puzzle, Bot, TerminalSquare, Settings } from 'lucide-react'
 import { useEditorStore, type LeftPanel } from '@/stores/editorStore'
 import { useT } from '@/i18n/useT'
 import type { TranslationKey } from '@/i18n/translations'
 import { useHostsStore } from '@/extensions/host'
+import { useExtensionsStore } from '@/stores/extensionsStore'
 import { ExtensionIcon, useContainers } from './ExtensionViews'
 
 const TOP_ITEMS: { id: LeftPanel; icon: React.ElementType; labelKey: TranslationKey }[] = [
@@ -12,6 +13,10 @@ const TOP_ITEMS: { id: LeftPanel; icon: React.ElementType; labelKey: Translation
   { id: 'git',         icon: GitBranch, labelKey: 'activity.sourceControl' },
   { id: 'extensions',  icon: Puzzle,    labelKey: 'activity.extensions'    }
 ]
+
+/** These two only appear once an extension can do something there. */
+const DEBUG = { id: 'debug', icon: Bug, labelKey: 'debug.title' } as const
+const TESTS = { id: 'tests', icon: FlaskConical, labelKey: 'tests.title' } as const
 
 function BarBtn({
   active, onClick, title, color = '#007acc', children
@@ -45,6 +50,8 @@ export default function ActivityBar() {
   const t = useT()
   const containers      = useContainers('left')
   const badges          = useHostsStore(s => s.badges)
+  const hasTests        = useHostsStore(s => s.tests.length > 0)
+  const hasDebuggers    = useExtensionsStore(s => s.installed.some(e => e.code && e.contributes.debuggers))
   const leftPanel       = useEditorStore(s => s.leftPanel)
   const agentPanelOpen  = useEditorStore(s => s.agentPanelOpen)
   const terminalVisible = useEditorStore(s => s.terminalVisible)
@@ -58,7 +65,7 @@ export default function ActivityBar() {
     <div className="w-12 shrink-0 bg-bg-secondary border-r border-border-color flex flex-col items-center py-1">
       {/* Top: left-panel toggles */}
       <div className="flex flex-col items-center gap-0.5 flex-1 min-h-0 overflow-y-auto pt-1">
-        {TOP_ITEMS.map(({ id, icon: Icon, labelKey }) => (
+        {[...TOP_ITEMS, ...(hasDebuggers ? [DEBUG] : []), ...(hasTests ? [TESTS] : [])].map(({ id, icon: Icon, labelKey }) => (
           <BarBtn
             key={id}
             active={leftPanel === id}

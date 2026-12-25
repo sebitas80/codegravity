@@ -1,4 +1,6 @@
 import * as monaco from 'monaco-editor'
+import { basename } from '@/utils/path'
+import { languageIdOf, toMonacoId } from '@/extensions/languageIds'
 
 // Build an extension/filename -> Monaco languageId map from Monaco's own
 // registry, so EVERY language Monaco ships with is highlighted automatically.
@@ -14,7 +16,11 @@ function buildLanguageMaps() {
   }
 }
 
-export function getMonacoLanguage(name: string): string {
+/** The one Monaco has for a file: that of an extension, if one defines it, or its own. */
+export function getMonacoLanguage(path: string): string {
+  const id = languageIdOf(path), known = id && toMonacoId(id)
+  if (known && known !== 'plaintext' && monaco.languages.getLanguages().some(l => l.id === known)) return known
+  const name = basename(path)
   if (!langByExt || !langByFilename) buildLanguageMaps()
   const lower = name.toLowerCase()
   if (langByFilename![lower]) return langByFilename![lower]

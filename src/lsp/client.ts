@@ -183,6 +183,15 @@ export class LspClient {
 const clients = new Map<string, LspClient>()
 const idleTimers = new Map<string, ReturnType<typeof setTimeout>>()
 
+/** Languages that an extension takes care of. */
+let covered = new Set<string>()
+export function setCovered(languages: Set<string>) {
+  if ([...languages].join() === [...covered].join()) return
+  covered = languages
+  for (const client of [...clients.values()]) if (client.server.languages.every(l => covered.has(l))) client.stop()
+  updateServers()
+}
+
 /** Starts and stops servers as files open and close. */
 export function updateServers() {
   const { workspacePath } = useSettingsStore.getState()
@@ -197,7 +206,7 @@ export function updateServers() {
   }
   const { status } = useLspStore.getState()
   for (const server of LANGUAGE_SERVERS) {
-    const needed = models.some(m => server.languages.includes(m.getLanguageId()))
+    const needed = models.some(m => server.languages.includes(m.getLanguageId()) && !covered.has(m.getLanguageId()))
     const running = clients.get(server.name)
     if (running && !needed && !idleTimers.has(server.name)) {
       idleTimers.set(server.name, setTimeout(() => { idleTimers.delete(server.name); running.stop() }, IDLE_MS))

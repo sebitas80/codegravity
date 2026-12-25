@@ -301,7 +301,7 @@ const pt: Locale = {
     'extensions.remove': 'Desinstalar',
     'extensions.fromFile': 'Instalar de um arquivo .vsix',
     'extensions.none': 'Nada encontrado',
-    'extensions.about': 'Feitas para o VS Code, do Open VSX, seu registro aberto. Funcionam as que trazem painéis, comandos e terminais; as que adicionam uma linguagem de programação ou um depurador, em sua maioria, ainda não.',
+    'extensions.about': 'Feitas para o VS Code, do Open VSX, seu registro aberto: temas, linguagens, depuradores, painéis e ferramentas.',
     'extensions.unsupported': 'Esta extensão não tem nada que possa ser usado aqui.',
     'extensions.offline': 'Não foi possível acessar open-vsx.org. Verifique sua conexão.',
     'extensions.all': 'Todas',
@@ -321,7 +321,32 @@ const pt: Locale = {
     'extensions.nodeByHand': 'Instale o Node.js em nodejs.org e reinicie o aplicativo.',
     'extensions.codeWarning': 'Esta extensão executa código próprio, que pode fazer tudo o que você pode fazer neste computador: ler e alterar arquivos, abrir programas e usar a internet. O CodeGravity não a revisou. Instale só se confiar em quem a faz.',
     'extensions.icons': 'ícones',
-    'extensions.onlyThemes': 'Só os temas'
+    'extensions.onlyThemes': 'Só os temas',
+    'extensions.pack': 'pacote',
+    'extensions.languages': 'Linguagens',
+    'extensions.missing': 'Instalada, mas não foi possível instalar estas outras de que precisa:',
+    'extensions.gaveUp': 'A extensão não conseguiu iniciar e não disse por quê. Talvez o registro diga mais.',
+    'extensions.alsoInstalls': 'Também instala:',
+    'extensions.openWith': 'Abrir com',
+    'debug.title': 'Executar e depurar',
+    'debug.console': 'Console de depuração',
+    'debug.none': 'Nenhuma extensão instalada consegue depurar isto. Procure uma para a sua linguagem em Extensões, por exemplo Python Debugger ou CodeLLDB.',
+    'debug.choose': 'Escolha com o que depurar',
+    'debug.condition': 'Parar só quando isto for verdadeiro',
+    'debug.continue': 'Continuar',
+    'debug.pause': 'Pausar',
+    'debug.stepOver': 'Passar por cima',
+    'debug.stepInto': 'Entrar',
+    'debug.stepOut': 'Sair',
+    'debug.stop': 'Parar',
+    'debug.variables': 'Variáveis',
+    'debug.watch': 'Inspeção',
+    'debug.callStack': 'Pilha de chamadas',
+    'debug.breakpoints': 'Pontos de interrupção',
+    'tests.title': 'Testes',
+    'tests.runAll': 'Executar todos',
+    'tests.none': 'Nenhum teste encontrado nesta pasta',
+    'tasks.run': 'Executar uma tarefa…'
   },
   docs: {
     title: 'Documentação',
@@ -417,7 +442,9 @@ const pt: Locale = {
       { heading: 'Extensões', body: [
         'O painel Extensões pesquisa no Open VSX, o registro aberto de extensões para o VS Code. O botão da pasta instala um arquivo .vsix que você já tenha.',
         'Clique em um tema para usá-lo: ele colore o código, o terminal e a janela toda. Para voltar, clique de novo ou escolha Escuro ou Claro nas configurações. Os temas de ícones mudam os ícones de arquivos e pastas.',
-        'Os snippets aparecem entre as sugestões enquanto você digita. Extensões com código próprio, como Claude Code, Codex ou Pixel Agents (seus agentes em um escritório), adicionam painéis à esquerda, à direita junto ao agente ou embaixo junto ao terminal, e seus comandos à Paleta de comandos. Elas rodam com as suas permissões, por isso há uma pergunta antes de instalar, e precisam do Node.js, que o aplicativo pode baixar. Cada uma tem no painel um interruptor, suas configurações e seu registro. A maioria das que adicionam uma linguagem ou um depurador ainda não funciona.'
+        'Os snippets aparecem entre as sugestões enquanto você digita. Extensões com código próprio, como Claude Code, Codex ou Pixel Agents (seus agentes em um escritório), adicionam painéis à esquerda, à direita junto ao agente ou embaixo junto ao terminal, e seus comandos à Paleta de comandos. Elas rodam com as suas permissões, por isso há uma pergunta antes de instalar, e precisam do Node.js, que o aplicativo pode baixar. Cada uma tem no painel um interruptor, suas configurações e seu registro.',
+        'As que adicionam uma linguagem, um formatador, testes, tarefas, outro controle de versão ou um editor para um tipo de arquivo também funcionam, e se uma precisa de outras elas são instaladas juntas. O download continua quando você muda de painel: a barra de status mostra o andamento.',
+        'Com uma extensão de depuração, como Python Debugger, o F5 a usa: clique à esquerda do número da linha para pôr um ponto de interrupção, e o painel Executar e depurar mostra as variáveis, a pilha de chamadas e os botões para avançar passo a passo. A engrenagem abre o launch.json. Algumas ainda não funcionam: notebooks, as da Microsoft que só rodam no VS Code (Pylance, Copilot, C/C++) e as que precisam de um programa não instalado.'
       ]},
       { heading: 'Configurações', body: [
         'Alterne entre tema escuro e claro, e mude o idioma da interface.',
@@ -483,7 +510,10 @@ const pt: Locale = {
       ]},
       { heading: 'Executar', items: [
         { keys: 'Ctrl+F5', description: 'Executar sem Depuração — roda o arquivo ativo no terminal (Python, Node/JS/TS, Go, PHP, Ruby, Java, scripts de shell/batch)' },
-        { keys: 'F5', description: 'Iniciar Depuração — igual ao anterior; para Python abre uma sessão interativa do pdb' }
+        { keys: 'F5', description: 'Iniciar Depuração — igual ao anterior; para Python abre uma sessão interativa do pdb' },
+        { keys: 'F9', description: 'Pôr ou tirar um ponto de interrupção (com uma extensão de depuração)' },
+        { keys: 'F10 / F11 / Shift+F11', description: 'Ao depurar: passar por cima, entrar ou sair' },
+        { keys: 'Shift+F5', description: 'Parar a depuração' }
       ]},
       { heading: 'Explorador', items: [
         { keys: 'Arrastar e soltar', description: 'Mover um arquivo ou pasta para outra pasta, ou soltar na área vazia para devolvê-lo à raiz do workspace' },

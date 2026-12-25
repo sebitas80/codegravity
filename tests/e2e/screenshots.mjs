@@ -9,7 +9,7 @@ import { launch, sleep, git, freshDir } from './lib.mjs'
 process.env.PROMPT = 'weather-app$G '
 const images = fileURLToPath(new URL('../../docs/images/', import.meta.url))
 // At the top of the drive, so the pictures show a short path that says nothing about this computer.
-const demo = path.join(path.parse(images).root, 'codegravity-demo')
+const demo = path.join(path.parse(images).root, 'codegravity-example')
 if (fs.existsSync(demo)) throw new Error(`${demo} already exists: move it away first`)
 const ws = path.join(demo, 'weather-app')
 const put = (name, text) => { const file = path.join(ws, name); fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, text) }
@@ -99,9 +99,9 @@ const model = http.createServer((req, res) => {
     res.end(JSON.stringify({ choices: [{ message: { content: replies.shift() }, finish_reason: 'stop' }] }))
   })
 })
-await new Promise((ok, bad) => { model.once('error', bad); model.listen(11434, 'localhost', ok) })
+await new Promise((ok, bad) => { model.once('error', bad); model.listen(11435, 'localhost', ok) })
 
-const settings = { username: 'demo', nickname: 'demo', workspacePath: ws, provider: 'ollama', model: 'llama3.2', theme: 'dark', language: 'en', modelAuto: false }
+const settings = { username: 'demo', nickname: 'demo', workspacePath: ws, provider: 'ollama', apiKeys: { ollama: 'http://localhost:11435' }, model: 'llama3.2', theme: 'dark', language: 'en', modelAuto: false }
 let app
 try {
   app = await launch('screenshots-welcome', 9340, null)
@@ -187,6 +187,19 @@ try {
   await app.until(`document.body.innerText.includes('runs its own code')`, 20000); await app.click('Install', 'button')
   await app.until(`document.body.innerText.includes('Running')`, 40000); await app.click('Pixel Agents', '[role=tab]'); await sleep(6000)
   await app.shot(path.join(images, 'extensions.png'))
+
+  await app.js(`const i = [...document.querySelectorAll('input')].find(i => i.placeholder.startsWith('Search extensions')); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(i, 'js-debug'); i.dispatchEvent(new Event('input', { bubbles: true }))`)
+  await app.until(`!!document.querySelector('[title="ms-vscode.js-debug"] button')`, 20000)
+  await app.js(`document.querySelector('[title="ms-vscode.js-debug"] button').click()`)
+  await app.until(`document.body.innerText.includes('runs its own code')`, 20000); await app.click('Install', 'button')
+  await app.until(`!!document.querySelector('button[title="Run and debug"]')`, 60000)
+  fs.mkdirSync(path.join(ws, '.vscode'), { recursive: true })
+  fs.writeFileSync(path.join(ws, '.vscode', 'launch.json'), '{ "configurations": [{ "type": "pwa-node", "request": "launch", "name": "Forecast", "program": "${workspaceFolder}/src/main.js", "skipFiles": ["<node_internals>/**"] }] }')
+  await app.js(`document.querySelector('button[title="Explorer"]').click()`); await app.click('main.js', 'span'); await sleep(1200)
+  const spot = await app.js(`const m = document.querySelector('.monaco-editor .glyph-margin').getBoundingClientRect(), l = [...document.querySelectorAll('.monaco-editor .view-line')].find(l => l.innerText.includes('console.log')).getBoundingClientRect(); return { x: m.x + 9, y: l.y + 9 }`)
+  await app.clickAt(spot.x, spot.y); await app.key('F5')
+  await app.until(`document.querySelector('.debug-line') && document.body.innerText.includes('day:')`, 30000); await sleep(1500)
+  await app.shot(path.join(images, 'debugging.png'))
   console.log(fs.readdirSync(images).join(', '))
 } catch (err) { console.error(err); await app?.shot(path.join(images, '..', '..', 'tests', 'e2e', '.run', 'failed.png')).catch(() => {}); process.exitCode = 1 }
 finally {

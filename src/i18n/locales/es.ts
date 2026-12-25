@@ -301,7 +301,7 @@ const es: Locale = {
     'extensions.remove': 'Desinstalar',
     'extensions.fromFile': 'Instalar desde un archivo .vsix',
     'extensions.none': 'No se encontró nada',
-    'extensions.about': 'Hechas para VS Code, desde Open VSX, su registro abierto. Funcionan las que traen paneles, comandos y terminales; las que agregan un lenguaje de programación o un depurador, en su mayoría, todavía no.',
+    'extensions.about': 'Hechas para VS Code, desde Open VSX, su registro abierto: temas, lenguajes, depuradores, paneles y herramientas.',
     'extensions.unsupported': 'Esta extensión no tiene nada que se pueda usar acá.',
     'extensions.offline': 'No se pudo conectar con open-vsx.org. Revisá tu conexión.',
     'extensions.all': 'Todas',
@@ -321,7 +321,32 @@ const es: Locale = {
     'extensions.nodeByHand': 'Instalá Node.js desde nodejs.org y reiniciá la aplicación.',
     'extensions.codeWarning': 'Esta extensión ejecuta su propio código, que puede hacer todo lo que podés hacer vos en esta computadora: leer y cambiar archivos, abrir programas y usar internet. CodeGravity no la revisó. Instalala solo si confiás en quien la hace.',
     'extensions.icons': 'iconos',
-    'extensions.onlyThemes': 'Solo sus temas'
+    'extensions.onlyThemes': 'Solo sus temas',
+    'extensions.pack': 'paquete',
+    'extensions.languages': 'Lenguajes',
+    'extensions.missing': 'Se instaló, pero no se pudieron instalar estas otras que necesita:',
+    'extensions.gaveUp': 'La extensión no pudo arrancar y no dijo por qué. Quizás su registro diga más.',
+    'extensions.alsoInstalls': 'También instala:',
+    'extensions.openWith': 'Abrir con',
+    'debug.title': 'Ejecutar y depurar',
+    'debug.console': 'Consola de depuración',
+    'debug.none': 'Ninguna extensión instalada puede depurar esto. Buscá una para tu lenguaje en Extensiones, por ejemplo Python Debugger o CodeLLDB.',
+    'debug.choose': 'Elegí con qué depurar',
+    'debug.condition': 'Frenar solo cuando esto sea verdadero',
+    'debug.continue': 'Continuar',
+    'debug.pause': 'Pausar',
+    'debug.stepOver': 'Paso a paso por encima',
+    'debug.stepInto': 'Entrar',
+    'debug.stepOut': 'Salir',
+    'debug.stop': 'Detener',
+    'debug.variables': 'Variables',
+    'debug.watch': 'Inspección',
+    'debug.callStack': 'Pila de llamadas',
+    'debug.breakpoints': 'Puntos de interrupción',
+    'tests.title': 'Pruebas',
+    'tests.runAll': 'Ejecutar todas',
+    'tests.none': 'No se encontraron pruebas en esta carpeta',
+    'tasks.run': 'Ejecutar una tarea…'
   },
   docs: {
     title: 'Documentación',
@@ -417,7 +442,9 @@ const es: Locale = {
       { heading: 'Extensiones', body: [
         'El panel Extensiones busca en Open VSX, el registro abierto de extensiones para VS Code. El botón de la carpeta instala un archivo .vsix que ya tengas.',
         'Hacé clic en un tema para usarlo: colorea el código, la terminal y toda la ventana. Para volver, hacé clic de nuevo o elegí Oscuro o Claro en Configuración. Los temas de iconos cambian los iconos de archivos y carpetas.',
-        'Los snippets aparecen entre las sugerencias mientras escribís. Las extensiones con código propio, como Claude Code, Codex o Pixel Agents (tus agentes en una oficina), agregan paneles a la izquierda, a la derecha junto al agente o abajo junto a la terminal, y sus comandos a la Paleta de comandos. Se ejecutan con tus mismos permisos, por eso se te pregunta antes de instalar una, y necesitan Node.js, que la aplicación puede descargar. Cada una tiene en el panel un interruptor, su configuración y su registro. La mayoría de las que agregan un lenguaje o un depurador todavía no funcionan.'
+        'Los snippets aparecen entre las sugerencias mientras escribís. Las extensiones con código propio, como Claude Code, Codex o Pixel Agents (tus agentes en una oficina), agregan paneles a la izquierda, a la derecha junto al agente o abajo junto a la terminal, y sus comandos a la Paleta de comandos. Se ejecutan con tus mismos permisos, por eso se te pregunta antes de instalar una, y necesitan Node.js, que la aplicación puede descargar. Cada una tiene en el panel un interruptor, su configuración y su registro.',
+        'También funcionan las que agregan un lenguaje, un formateador, pruebas, tareas, otro control de versiones o un editor para un tipo de archivo, y si una necesita otras se instalan juntas. La descarga sigue aunque cambies de panel: la barra de estado muestra cuánto falta.',
+        'Con una extensión que depura, como Python Debugger, F5 la usa: hacé clic a la izquierda del número de línea para poner un punto de interrupción, y el panel Ejecutar y depurar muestra las variables, la pila de llamadas y los botones para ir paso a paso. El engranaje abre launch.json. Algunas todavía no pueden funcionar: los cuadernos (notebooks), las de Microsoft que solo corren en VS Code (Pylance, Copilot, C/C++) y las que necesitan un programa que no tengas instalado.'
       ]},
       { heading: 'Configuración', body: [
         'Cambiá entre tema oscuro y claro, y cambiá el idioma de la interfaz.',
@@ -483,7 +510,10 @@ const es: Locale = {
       ]},
       { heading: 'Ejecutar', items: [
         { keys: 'Ctrl+F5', description: 'Ejecutar sin Depurar — corre el archivo activo en la terminal (Python, Node/JS/TS, Go, PHP, Ruby, Java, scripts de shell/batch)' },
-        { keys: 'F5', description: 'Iniciar Depuración — igual que arriba; para Python abre una sesión interactiva de pdb en su lugar' }
+        { keys: 'F5', description: 'Iniciar Depuración — igual que arriba; para Python abre una sesión interactiva de pdb en su lugar' },
+        { keys: 'F9', description: 'Poner o quitar un punto de interrupción (con una extensión que depure)' },
+        { keys: 'F10 / F11 / Shift+F11', description: 'Al depurar: avanzar por encima, entrar o salir' },
+        { keys: 'Shift+F5', description: 'Detener la depuración' }
       ]},
       { heading: 'Explorador', items: [
         { keys: 'Arrastrar y soltar', description: 'Mover un archivo o carpeta a otra carpeta, o soltarlo en el área vacía para devolverlo a la raíz del workspace' },

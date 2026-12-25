@@ -301,7 +301,7 @@ const de: Locale = {
     'extensions.remove': 'Deinstallieren',
     'extensions.fromFile': 'Aus einer .vsix-Datei installieren',
     'extensions.none': 'Nichts gefunden',
-    'extensions.about': 'Für VS Code gemacht, aus Open VSX, dem offenen Verzeichnis. Erweiterungen mit Bereichen, Befehlen und Terminals funktionieren; solche für eine Programmiersprache oder einen Debugger meist noch nicht.',
+    'extensions.about': 'Für VS Code gemacht, aus Open VSX, dem offenen Verzeichnis: Themes, Sprachen, Debugger, Bereiche und Werkzeuge.',
     'extensions.unsupported': 'Diese Erweiterung enthält nichts, was hier nutzbar ist.',
     'extensions.offline': 'open-vsx.org ist nicht erreichbar. Prüfe deine Verbindung.',
     'extensions.all': 'Alle',
@@ -321,7 +321,32 @@ const de: Locale = {
     'extensions.nodeByHand': 'Installiere Node.js von nodejs.org und starte die App neu.',
     'extensions.codeWarning': 'Diese Erweiterung führt eigenen Code aus, der auf diesem Computer alles tun kann, was du kannst: Dateien lesen und ändern, Programme starten und das Internet nutzen. CodeGravity hat sie nicht geprüft. Installiere sie nur, wenn du dem Hersteller vertraust.',
     'extensions.icons': 'Symbole',
-    'extensions.onlyThemes': 'Nur die Themes'
+    'extensions.onlyThemes': 'Nur die Themes',
+    'extensions.pack': 'Paket',
+    'extensions.languages': 'Sprachen',
+    'extensions.missing': 'Installiert, aber diese benötigten Erweiterungen ließen sich nicht installieren:',
+    'extensions.gaveUp': 'Die Erweiterung konnte nicht starten und nannte keinen Grund. Vielleicht steht mehr in ihrem Protokoll.',
+    'extensions.alsoInstalls': 'Installiert außerdem:',
+    'extensions.openWith': 'Öffnen mit',
+    'debug.title': 'Ausführen und debuggen',
+    'debug.console': 'Debug-Konsole',
+    'debug.none': 'Keine installierte Erweiterung kann das debuggen. Suche unter Erweiterungen eine für deine Sprache, etwa Python Debugger oder CodeLLDB.',
+    'debug.choose': 'Womit debuggen?',
+    'debug.condition': 'Nur anhalten, wenn dies wahr ist',
+    'debug.continue': 'Fortsetzen',
+    'debug.pause': 'Anhalten',
+    'debug.stepOver': 'Prozedurschritt',
+    'debug.stepInto': 'Einzelschritt',
+    'debug.stepOut': 'Ausführen bis Rücksprung',
+    'debug.stop': 'Beenden',
+    'debug.variables': 'Variablen',
+    'debug.watch': 'Überwachen',
+    'debug.callStack': 'Aufrufliste',
+    'debug.breakpoints': 'Haltepunkte',
+    'tests.title': 'Tests',
+    'tests.runAll': 'Alle ausführen',
+    'tests.none': 'Keine Tests in diesem Ordner gefunden',
+    'tasks.run': 'Aufgabe ausführen…'
   },
   docs: {
     title: 'Dokumentation',
@@ -417,7 +442,9 @@ const de: Locale = {
       { heading: 'Erweiterungen', body: [
         'Der Bereich Erweiterungen durchsucht Open VSX, das offene Verzeichnis für VS-Code-Erweiterungen. Die Ordner-Schaltfläche installiert eine vorhandene .vsix-Datei.',
         'Klicke auf ein Theme, um es zu verwenden: Es färbt den Code, das Terminal und das ganze Fenster. Klicke erneut darauf oder wähle in den Einstellungen Dunkel oder Hell, um zurückzukehren. Symbol-Themes ändern die Symbole von Dateien und Ordnern.',
-        'Snippets erscheinen beim Tippen in den Vorschlägen. Erweiterungen mit eigenem Code, wie Claude Code, Codex oder Pixel Agents (deine Agenten in einem Büro), fügen Bereiche links, rechts neben dem Agenten oder unten neben dem Terminal hinzu und ihre Befehle zur Befehlspalette. Sie laufen mit deinen Rechten, deshalb wirst du vor der Installation gefragt, und brauchen Node.js, das die App herunterladen kann. Jede hat im Bereich einen Schalter, ihre Einstellungen und ihr Protokoll. Die meisten, die eine Sprache oder einen Debugger hinzufügen, funktionieren noch nicht.'
+        'Snippets erscheinen beim Tippen in den Vorschlägen. Erweiterungen mit eigenem Code, wie Claude Code, Codex oder Pixel Agents (deine Agenten in einem Büro), fügen Bereiche links, rechts neben dem Agenten oder unten neben dem Terminal hinzu und ihre Befehle zur Befehlspalette. Sie laufen mit deinen Rechten, deshalb wirst du vor der Installation gefragt, und brauchen Node.js, das die App herunterladen kann. Jede hat im Bereich einen Schalter, ihre Einstellungen und ihr Protokoll.',
+        'Auch Erweiterungen für Sprachen, Formatierung, Tests, Aufgaben, andere Versionsverwaltungen oder eigene Editoren für Dateitypen funktionieren; benötigt eine weitere, werden sie mitinstalliert. Der Download läuft weiter, wenn du den Bereich wechselst: Die Statusleiste zeigt den Fortschritt.',
+        'Mit einer Debug-Erweiterung wie Python Debugger nutzt F5 diese: Klicke links neben die Zeilennummer, um einen Haltepunkt zu setzen; der Bereich Ausführen und debuggen zeigt Variablen, Aufrufliste und die Schaltflächen für Einzelschritte. Das Zahnrad öffnet launch.json. Einige funktionieren noch nicht: Notebooks, Microsoft-Erweiterungen nur für VS Code (Pylance, Copilot, C/C++) und solche, die ein nicht installiertes Programm brauchen.'
       ]},
       { heading: 'Einstellungen', body: [
         'Wechseln Sie zwischen dunklem und hellem Design und ändern Sie die Sprache der Oberfläche.',
@@ -483,7 +510,10 @@ const de: Locale = {
       ]},
       { heading: 'Ausführen', items: [
         { keys: 'Ctrl+F5', description: 'Ohne Debuggen Ausführen — führt die aktive Datei im Terminal aus (Python, Node/JS/TS, Go, PHP, Ruby, Java, Shell-/Batch-Skripte)' },
-        { keys: 'F5', description: 'Debuggen Starten — wie oben; bei Python öffnet sich stattdessen eine interaktive pdb-Sitzung' }
+        { keys: 'F5', description: 'Debuggen Starten — wie oben; bei Python öffnet sich stattdessen eine interaktive pdb-Sitzung' },
+        { keys: 'F9', description: 'Haltepunkt setzen oder entfernen (mit einer Debug-Erweiterung)' },
+        { keys: 'F10 / F11 / Shift+F11', description: 'Beim Debuggen: Prozedurschritt, Einzelschritt oder Rücksprung' },
+        { keys: 'Shift+F5', description: 'Debuggen beenden' }
       ]},
       { heading: 'Explorer', items: [
         { keys: 'Ziehen & Ablegen', description: 'Eine Datei oder einen Ordner in einen anderen Ordner verschieben, oder im leeren Bereich ablegen, um sie zurück in die Arbeitsbereich-Wurzel zu verschieben' },

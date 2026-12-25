@@ -5,7 +5,7 @@ import { useExplorerStore } from './explorerStore'
 
 export type TerminalPosition = 'bottom' | 'left' | 'right'
 /** One added by an extension is "view:" and its container's key (see extensions/contributions.ts). */
-export type LeftPanel = 'explorer' | 'search' | 'agentRecord' | 'git' | 'extensions' | `view:${string}`
+export type LeftPanel = 'explorer' | 'search' | 'agentRecord' | 'git' | 'extensions' | 'debug' | 'tests' | `view:${string}`
 export type SplitDirection = 'none' | 'right' | 'down'
 export type EditorPane = 'primary' | 'split'
 
@@ -18,9 +18,14 @@ export interface OpenFile {
   /** For kind 'diff': the older version (`content` is the newer one) and the file both belong to. */
   original?: string
   diffOf?: string
+  /** For the page of an extension's own editor: the file it shows. */
+  source?: string
   /** A text that isn't a file on disk: an extension made it. */
   readOnly?: boolean
 }
+
+/** What extensions add to saving, set by extensions/host.ts. */
+export const saving = { before: async (_path: string): Promise<void> => {}, webview: async (_path: string): Promise<boolean> => false }
 
 const SIDEBAR_MIN = 160, SIDEBAR_MAX = 480
 const AGENT_MIN = 220, AGENT_MAX = 900
@@ -50,6 +55,7 @@ interface EditorState {
   rightView: string
   bottomView: string
   paletteOpen: boolean
+  tasksOpen: boolean
   terminalVisible: boolean
   terminalPosition: TerminalPosition
   settingsOpen: boolean
@@ -136,6 +142,7 @@ export const useEditorStore = create<EditorState>((set, get) => ({
   rightView: '',
   bottomView: '',
   paletteOpen: false,
+  tasksOpen: false,
   terminalVisible: true,
   terminalPosition: 'bottom',
   settingsOpen: false,
@@ -247,9 +254,12 @@ export const useEditorStore = create<EditorState>((set, get) => ({
   }),
 
   saveFile: async (path) => {
-    const file = get().openFiles.find(f => f.path === path)
-    if (!file || file.kind !== 'text' || file.readOnly) return false
+    if (get().openFiles.find(f => f.path === path)?.kind === 'webview') return saving.webview(path)
+    if (!get().openFiles.some(f => f.path === path && f.kind === 'text' && !f.readOnly)) return false
     if (revealing.has(path)) return true
+    await saving.before(path)
+    const file = get().openFiles.find(f => f.path === path)
+    if (!file) return false
     const res = await window.codegravity.fsWriteFile(path, file.content)
     if (!res.success) useExplorerStore.getState().setOpError(res.error || path)
     // Anything typed while the write was in progress is still unsaved.
@@ -258,7 +268,7 @@ export const useEditorStore = create<EditorState>((set, get) => ({
   },
 
   saveAll: async () => {
-    const dirty = get().openFiles.filter(f => f.isDirty && f.kind === 'text')
+    const dirty = get().openFiles.filter(f => f.isDirty && (f.kind === 'text' || f.kind === 'webview'))
     let allSaved = true
     for (const f of dirty) allSaved = await get().saveFile(f.path) && allSaved
     return allSaved

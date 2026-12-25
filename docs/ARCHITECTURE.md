@@ -121,7 +121,8 @@ the protocol and Monaco.
 VS Code themes name pieces of code with TextMate scopes and Monaco has far fewer names, so the match is close but not
 exact. `icons.ts` does the same for icon themes.
 
-An extension with code runs in its own Node.js process, never inside the window. `src-tauri/host/host.cjs` is the
+An extension with code runs in a Node.js process of its own, shared only with the ones it depends on, never inside the
+window. `src-tauri/host/host.cjs` is the
 program that process runs: it loads the extension and gives it the `vscode` module. It talks to the window through
 `host.rs`, with the same framing language servers use.
 
@@ -130,8 +131,16 @@ program that process runs: it loads the extension and gives it the `vscode` modu
 - `contributions.ts` reads the panels, commands, menus and shortcuts from `package.json`, and `when.ts` their conditions.
 - The pages of an extension are served by its own process on 127.0.0.1, each under a secret address, and shown in a
   frame that can't reach the app.
-- What `host.cjs` doesn't have does nothing and is written down in the extension's log as "not available". Language
-  providers and debuggers are the main ones missing.
+- `languages.cjs` turns the providers an extension registers into messages, and `src/extensions/providers.ts` offers them
+  to Monaco. `grammars.ts` registers the contributed languages and paints them with their TextMate grammars.
+- `debug.cjs` speaks the Debug Adapter Protocol with each debugger; `src/extensions/debug.ts` keeps the breakpoints and
+  what `DebugPanel.tsx` shows.
+- `git.cjs` is the API of VS Code's Git extension, and `workbench.cjs` has tasks, tests, source controls, custom editors
+  and sign-in.
+- `editorBridge.ts` is the code editor as extensions see it: selections, edits, snippets, decorations.
+- `installStore.ts` installs, outside any panel, so that nothing on screen can interrupt it.
+- What the host doesn't have does nothing and is written down in the extension's log as "not available". Notebooks,
+  comments and chat are the main ones missing.
 
 There is no sandbox: like in VS Code, an extension can do whatever the person can. That's why installing one asks first.
 

@@ -9,6 +9,9 @@ import FileIcon from './FileIcon'
 import { openFileInEditor } from '@/utils/openFileInEditor'
 import { joinPath, basename, dirname, relativeTo } from '@/utils/path'
 import { useT } from '@/i18n/useT'
+import { menuItems as entriesOf, menuOf } from '@/extensions/contributions'
+import { customEditorsOf, openCustomEditor, runAnywhere } from '@/extensions/host'
+import { enabledExtensions, languageIdOf } from '@/extensions/languageIds'
 import ContextMenu, { type ContextMenuEntry } from './ContextMenu'
 import InputDialog from './InputDialog'
 import Dialog from './Dialog'
@@ -83,7 +86,16 @@ function TreeNode({ entry, depth, ancestorHidden = false }: { entry: FileEntry; 
     await deleteEntry(entry.path)
   }
 
-  const menuItems: ContextMenuEntry[] = [
+  /** What extensions add, looked up when the menu opens. */
+  function extensionItems(): ContextMenuEntry[] {
+    const about = { explorerResourceIsFolder: entry.isDirectory, resourceScheme: 'file', resourceFilename: entry.name, resourceExtname: entry.isDirectory ? '' : /\.[^.]*$/.exec(entry.name)?.[0] ?? '', resourcePath: entry.path, resourceLangId: entry.isDirectory ? undefined : languageIdOf(entry.path), filesExplorerFocus: true, resourceSet: true, isFileSystemResource: true }
+    const uri = { $mid: 1, scheme: 'file', authority: '', path: '/' + entry.path.replace(/\\/g, '/').replace(/^\//, ''), query: '', fragment: '' }
+    const own = entriesOf(enabledExtensions().filter(e => e.code).flatMap(e => menuOf(e, 'explorer/context', about)), id => runAnywhere(id, [uri, [uri]]))
+    const editors = entry.isDirectory ? [] : customEditorsOf(entry.name).map(c => ({ label: `${t('extensions.openWith')} ${c.title}`, onClick: () => void openCustomEditor(entry.path, c.viewType) }))
+    return [...editors, ...own].length ? [...editors, ...own, { separator: true }] : []
+  }
+  const menuItems: ContextMenuEntry[] = !menu ? [] : [
+    ...extensionItems(),
     ...(isHtml ? [{ label: t('statusbar.openWithLiveServer'), onClick: openWithLiveServer }, { separator: true as const }] : []),
     { label: t('explorer.rename'), onClick: () => setRenaming(true) },
     { label: t('explorer.duplicate'), onClick: () => setDuplicating(true) },

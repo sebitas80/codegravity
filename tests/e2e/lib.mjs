@@ -23,9 +23,11 @@ export function freshDir(name) {
   return dir
 }
 
-export async function launch(name, port, config) {
+/** `prepare` gets the settings folder before the app starts. */
+export async function launch(name, port, config, prepare) {
   const cfg = freshDir(name + '-cfg'), profile = freshDir(name + '-profile')
   if (config) fs.writeFileSync(path.join(cfg, 'config.json'), JSON.stringify(config))
+  prepare?.(cfg)
   const env = {
     ...process.env, CODEGRAVITY_CONFIG_DIR: cfg, CODEGRAVITY_NO_BROWSER: '1',
     WEBVIEW2_USER_DATA_FOLDER: profile, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=${port}`
@@ -64,8 +66,8 @@ export async function launch(name, port, config) {
     while (Date.now() < end) { const v = await js(`return (${expression})`).catch(() => null); if (v) return v; await sleep(120) }
     return null
   }
-  const CODES = { ',': 'Comma', '`': 'Backquote', PageDown: 'PageDown', PageUp: 'PageUp', Enter: 'Enter', Escape: 'Escape' }
-  const VK = { ',': 188, '`': 192, PageDown: 34, PageUp: 33, Enter: 13, Escape: 27, Backspace: 8, Home: 36, End: 35, ArrowRight: 39, ArrowDown: 40 }
+  const CODES = { ',': 'Comma', '/': 'Slash', '`': 'Backquote', PageDown: 'PageDown', PageUp: 'PageUp', Enter: 'Enter', Escape: 'Escape' }
+  const VK = { ',': 188, '/': 191, ' ': 32, '`': 192, PageDown: 34, PageUp: 33, Enter: 13, Escape: 27, Backspace: 8, Home: 36, End: 35, ArrowLeft: 37, ArrowRight: 39, ArrowDown: 40 }
   async function key(k, mods = '') {
     const modifiers = (mods.includes('alt') ? 1 : 0) | (mods.includes('ctrl') ? 2 : 0) | (mods.includes('shift') ? 8 : 0)
     const letter = /^[a-z]$/i.test(k)

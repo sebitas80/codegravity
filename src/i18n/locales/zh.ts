@@ -301,7 +301,7 @@ const zh: Locale = {
     'extensions.remove': '卸载',
     'extensions.fromFile': '从 .vsix 文件安装',
     'extensions.none': '未找到任何内容',
-    'extensions.about': '为 VS Code 制作，来自其开放注册表 Open VSX。带有面板、命令和终端的扩展可以使用；添加编程语言或调试器的扩展大多还不行。',
+    'extensions.about': '为 VS Code 制作，来自其开放注册表 Open VSX：主题、语言、调试器、面板和工具。',
     'extensions.unsupported': '此扩展没有可在此使用的内容。',
     'extensions.offline': '无法连接 open-vsx.org。请检查网络连接。',
     'extensions.all': '全部',
@@ -321,7 +321,32 @@ const zh: Locale = {
     'extensions.nodeByHand': '请从 nodejs.org 安装 Node.js 并重启应用。',
     'extensions.codeWarning': '此扩展会运行自己的代码，能在这台电脑上做你能做的一切：读取和修改文件、启动程序、访问互联网。CodeGravity 未审核过它。仅在信任其作者时安装。',
     'extensions.icons': '图标',
-    'extensions.onlyThemes': '仅安装主题'
+    'extensions.onlyThemes': '仅安装主题',
+    'extensions.pack': '扩展包',
+    'extensions.languages': '语言',
+    'extensions.missing': '已安装，但它需要的这些扩展无法安装：',
+    'extensions.gaveUp': '扩展无法启动，也没有说明原因。它的日志里可能有更多信息。',
+    'extensions.alsoInstalls': '还会安装：',
+    'extensions.openWith': '打开方式：',
+    'debug.title': '运行和调试',
+    'debug.console': '调试控制台',
+    'debug.none': '没有已安装的扩展可以调试它。请在“扩展”中查找适合你语言的扩展，例如 Python Debugger 或 CodeLLDB。',
+    'debug.choose': '选择调试方式',
+    'debug.condition': '仅当此条件为真时停止',
+    'debug.continue': '继续',
+    'debug.pause': '暂停',
+    'debug.stepOver': '单步跳过',
+    'debug.stepInto': '单步进入',
+    'debug.stepOut': '单步跳出',
+    'debug.stop': '停止',
+    'debug.variables': '变量',
+    'debug.watch': '监视',
+    'debug.callStack': '调用堆栈',
+    'debug.breakpoints': '断点',
+    'tests.title': '测试',
+    'tests.runAll': '全部运行',
+    'tests.none': '此文件夹中没有找到测试',
+    'tasks.run': '运行任务…'
   },
   docs: {
     title: '文档',
@@ -417,7 +442,9 @@ const zh: Locale = {
       { heading: '扩展', body: [
         '“扩展”面板搜索 Open VSX（VS Code 扩展的开放注册表）。文件夹按钮可安装你已有的 .vsix 文件。',
         '点击主题即可使用：它会为代码、终端和整个窗口着色。再次点击，或在设置中选择深色或浅色，即可恢复。图标主题会更改文件和文件夹的图标。',
-        '代码片段会在输入时出现在建议中。带有自己代码的扩展，如 Claude Code、Codex 或 Pixel Agents（在办公室里看到你的智能体），会在左侧、右侧智能体旁或下方终端旁添加面板，并把命令加入命令面板。它们以你的权限运行，因此安装前会询问你；它们需要 Node.js，应用可以为你下载。每个扩展在面板中都有开关、设置和日志。添加语言或调试器的扩展大多还不能用。'
+        '代码片段会在输入时出现在建议中。带有自己代码的扩展，如 Claude Code、Codex 或 Pixel Agents（在办公室里看到你的智能体），会在左侧、右侧智能体旁或下方终端旁添加面板，并把命令加入命令面板。它们以你的权限运行，因此安装前会询问你；它们需要 Node.js，应用可以为你下载。每个扩展在面板中都有开关、设置和日志。',
+        '添加语言、格式化、测试、任务、其他源代码管理或某类文件专用编辑器的扩展也能使用；如果它依赖其他扩展，会一并安装。切换面板时下载会继续，状态栏显示进度。',
+        '安装了调试扩展（如 Python Debugger）后，F5 会使用它：点击行号左侧设置断点，“运行和调试”面板显示变量、调用堆栈和单步按钮。齿轮打开 launch.json。有些扩展仍无法使用：笔记本、只能在 VS Code 中运行的微软扩展（Pylance、Copilot、C/C++），以及需要你未安装的程序的扩展。'
       ]},
       { heading: '设置', body: [
         '在深色和浅色主题之间切换，并更改界面语言。',
@@ -483,7 +510,10 @@ const zh: Locale = {
       ]},
       { heading: '运行', items: [
         { keys: 'Ctrl+F5', description: '以非调试模式运行 — 在终端中运行当前文件（Python、Node/JS/TS、Go、PHP、Ruby、Java、shell/batch 脚本）' },
-        { keys: 'F5', description: '开始调试 — 同上；对于 Python 会进入交互式 pdb 会话' }
+        { keys: 'F5', description: '开始调试 — 同上；对于 Python 会进入交互式 pdb 会话' },
+        { keys: 'F9', description: '设置或移除断点（需要调试扩展）' },
+        { keys: 'F10 / F11 / Shift+F11', description: '调试时：单步跳过、进入或跳出' },
+        { keys: 'Shift+F5', description: '停止调试' }
       ]},
       { heading: '资源管理器', items: [
         { keys: '拖放', description: '把文件或文件夹移入另一个文件夹，或拖到空白区域移回工作区根目录' },

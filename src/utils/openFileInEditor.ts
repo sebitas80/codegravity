@@ -1,4 +1,5 @@
 import { useEditorStore } from '@/stores/editorStore'
+import { customEditorsOf, openCustomEditor } from '@/extensions/host'
 import { getFileKind } from './fileKind'
 
 /**
@@ -11,6 +12,10 @@ import { getFileKind } from './fileKind'
 export async function openFileInEditor(path: string, name: string) {
   const openFile = useEditorStore.getState().openFile
   const { kind, mime } = getFileKind(name)
+
+  // An extension's own editor for these files, if it's the one to open them.
+  const [own] = customEditorsOf(name, true)
+  if (own && await openCustomEditor(path, own.viewType).catch(() => false)) return
 
   if (kind === 'binary') {
     openFile({ path, name, content: '', isDirty: false, kind: 'binary' })

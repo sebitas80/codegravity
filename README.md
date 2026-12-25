@@ -121,11 +121,18 @@ agents working in an office:
 
 ![Pixel Agents running below the editor](docs/images/extensions.png)
 
-- They can add panels, tabs, commands, shortcuts, terminals and status bar items.
+- They can add panels, tabs, commands, shortcuts, terminals, languages, formatters, debuggers, tests, tasks, source
+  controls and editors for a kind of file. If one needs others, they are installed with it.
+- A download goes on while you work in another panel; the status bar shows how far it is.
 - They run with your same permissions, so CodeGravity asks before installing one. Each has a switch, its settings
   and its log.
 - They need Node.js 20 or newer. If you don't have it, CodeGravity offers to download it from nodejs.org.
-- Most of the ones that add a programming language or a debugger don't work yet.
+- Tried in the app, among others: Python and its debugger, JavaScript Debugger, Java, Ruff, ESLint, Prettier, YAML,
+  Svelte, Vue, Dart, Vim, GitLens, Git Graph, draw.io, REST Client, Code Runner, Error Lens and Code Spell Checker.
+
+With an extension that debugs, `F5` stops at your breakpoints and shows the variables:
+
+![Debugging JavaScript](docs/images/debugging.png)
 
 ### Source control
 
@@ -138,7 +145,7 @@ changed side by side, browse the history commit by commit, and let the AI write 
 
 - A real terminal, docked at the bottom, left or right.
 - **F5** and **Ctrl+F5** run the open file: Python, JavaScript, TypeScript, Go, PHP, Ruby, Java and
-  shell scripts. For Python, F5 opens the `pdb` debugger.
+  shell scripts. For Python, F5 opens the `pdb` debugger, or the one of the extension you have installed.
 - **Go Live** serves your folder, opens the browser, and reloads it whenever you save.
 
 ### In your language
@@ -151,7 +158,7 @@ Bahasa Indonesia.
 
 ## Getting started
 
-1. Download `CodeGravity-Setup-0.5.0.exe` from the
+1. Download `CodeGravity-Setup-0.6.0.exe` from the
    [latest release](https://github.com/sebitas80/codegravity/releases/latest) and run it. It installs
    for your user only, so it doesn't ask for administrator rights.
 2. The installer isn't signed, so Windows may show "Windows protected your PC". Choose **More info**,
@@ -183,6 +190,7 @@ already has; the installer adds it if it's missing. Source control needs [Git](h
 | Go | `Ctrl+PageDown` / `Ctrl+PageUp` | Next / previous editor |
 | | `Ctrl+G` / `Ctrl+Shift+O` | Go to line / symbol |
 | Run | `F5` / `Ctrl+F5` | Debug / run |
+| Debug | `F9` / `F10` / `F11` / `Shift+F5` | Breakpoint / step over / step into / stop |
 | Terminal | `Ctrl+C` / `Ctrl+V` | Copy the selection (or interrupt) / paste |
 | Source control | `Ctrl+Enter` | Commit, from the message box |
 | Agent | `Enter` / `Shift+Enter` | Send / new line |
@@ -226,11 +234,13 @@ help, and the [Changelog](CHANGELOG.md) what changed.
 - Windows is the only system it has been built and tested on. The code avoids depending on it where it
   can, but on macOS and Linux the API keys would not be encrypted yet.
 - PowerPoint previews show each slide's text, not its design.
-- F5 is not a graphical debugger: there are no breakpoints in the margin.
+- Breakpoints and variables need an extension that debugs your language; without one, F5 only runs the file or `pdb`.
+- Some extensions can't work: notebooks such as Jupyter, Microsoft's that only run in VS Code (Pylance, Copilot, C/C++)
+  and the ones that rely on a part of VS Code that CodeGravity doesn't have. Each one's log says what it missed.
 
 ## License
 
-[GNU AGPL v3](LICENSE). CodeGravity is open source: you can install, modify, share and build plugins. If you distribute a modified version, or let people use it over a network, you must offer its source under the same license.
+[GNU AGPL v3](LICENSE); the parts by others are in [Third-party notices](THIRD-PARTY-NOTICES.md). CodeGravity is open source: you can install, modify, share and build plugins. If you distribute a modified version, or let people use it over a network, you must offer its source under the same license.
 
 ### Credit
 

@@ -1,11 +1,10 @@
 import * as monaco from 'monaco-editor'
 import { useExtensionsStore } from '@/stores/extensionsStore'
 import { parseJsonc } from './json'
+import { toMonacoId } from './languageIds'
 
 interface Snippet { prefix?: string | string[]; body?: string | string[]; description?: string | string[]; scope?: string }
 
-/** Monaco has one language where VS Code has two. */
-const MONACO_IDS: Record<string, string> = { javascriptreact: 'javascript', typescriptreact: 'typescript', shellscript: 'shell', jsonc: 'json' }
 const text = (value: string | string[] | undefined, between: string) => Array.isArray(value) ? value.join(between) : value ?? ''
 
 let registered: monaco.IDisposable[] = []
@@ -22,7 +21,7 @@ async function register() {
       for (const [name, snippet] of Object.entries(file)) {
         if (!snippet?.body) continue
         for (const target of (language ?? snippet.scope ?? '').split(',').map(l => l.trim()).filter(Boolean)) {
-          const id = MONACO_IDS[target] ?? target
+          const id = toMonacoId(target)
           const items = byLanguage.get(id) ?? byLanguage.set(id, new Map()).get(id)!
           for (const prefix of [snippet.prefix ?? []].flat()) {
             items.set(`${prefix}\n${name}`, {

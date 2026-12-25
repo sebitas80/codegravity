@@ -300,7 +300,7 @@ export const enUi = {
   'extensions.remove': 'Uninstall',
   'extensions.fromFile': 'Install from a .vsix file',
   'extensions.none': 'Nothing found',
-  'extensions.about': 'Made for VS Code, from Open VSX, its open registry. Extensions with panels, commands and terminals work; the ones that add a programming language or a debugger mostly don\'t yet.',
+  'extensions.about': 'Made for VS Code, from Open VSX, its open registry: themes, languages, debuggers, panels and tools.',
   'extensions.unsupported': 'This extension has nothing that can be used here.',
   'extensions.offline': 'Couldn\'t reach open-vsx.org. Check your connection.',
   'extensions.all': 'All',
@@ -320,7 +320,32 @@ export const enUi = {
   'extensions.nodeByHand': 'Install Node.js from nodejs.org and restart the app.',
   'extensions.codeWarning': 'This extension runs its own code, which can do anything you can do on this computer: read and change files, start programs and use the internet. CodeGravity hasn\'t reviewed it. Install it only if you trust who makes it.',
   'extensions.icons': 'icons',
-  'extensions.onlyThemes': 'Only its themes'
+  'extensions.onlyThemes': 'Only its themes',
+  'extensions.pack': 'pack',
+  'extensions.languages': 'Languages',
+  'extensions.missing': 'Installed, but these others it needs could not be installed:',
+  'extensions.gaveUp': 'The extension could not start and gave no reason. Its log may say more.',
+  'extensions.alsoInstalls': 'It also installs:',
+  'extensions.openWith': 'Open with',
+  'debug.title': 'Run and debug',
+  'debug.console': 'Debug console',
+  'debug.none': 'No installed extension can debug this. Look for one for your language in Extensions, for example Python Debugger or CodeLLDB.',
+  'debug.choose': 'Choose what to debug with',
+  'debug.condition': 'Stop only when this is true',
+  'debug.continue': 'Continue',
+  'debug.pause': 'Pause',
+  'debug.stepOver': 'Step over',
+  'debug.stepInto': 'Step into',
+  'debug.stepOut': 'Step out',
+  'debug.stop': 'Stop',
+  'debug.variables': 'Variables',
+  'debug.watch': 'Watch',
+  'debug.callStack': 'Call stack',
+  'debug.breakpoints': 'Breakpoints',
+  'tests.title': 'Tests',
+  'tests.runAll': 'Run all',
+  'tests.none': 'No tests found in this folder',
+  'tasks.run': 'Run a task…'
 }
 
 const en: Locale = {
@@ -420,7 +445,9 @@ const en: Locale = {
       { heading: 'Extensions', body: [
         'The Extensions panel searches Open VSX, the open registry of extensions for VS Code. The folder button installs a .vsix file you already have.',
         'Click a theme to use it: it colors the code, the terminal and the whole window. Click it again, or choose Dark or Light in Settings, to go back. Icon themes change the icons of files and folders.',
-        'Snippets show up among the suggestions as you type. Extensions with their own code, like Claude Code, Codex or Pixel Agents (your agents in an office), add panels at the left, at the right next to the agent or below next to the terminal, and their commands to the Command Palette. They run with your same permissions, so you are asked before installing one, and they need Node.js, which the app can download. Each has a switch, its settings and its log in the panel. Most of the ones that add a language or a debugger don\'t work yet.'
+        'Snippets show up among the suggestions as you type. Extensions with their own code, like Claude Code, Codex or Pixel Agents (your agents in an office), add panels at the left, at the right next to the agent or below next to the terminal, and their commands to the Command Palette. They run with your same permissions, so you are asked before installing one, and they need Node.js, which the app can download. Each has a switch, its settings and its log in the panel.',
+        'The ones that add a language, a formatter, tests, tasks, another source control or an editor for a kind of file work too, and if one needs others they are installed with it. A download goes on when you change panels: the status bar shows how far it is.',
+        'With an extension that debugs, such as Python Debugger, F5 uses it: click left of a line number to set a breakpoint, and the Run and debug panel shows the variables, the call stack and the buttons to go step by step. The gear opens launch.json. Some still can\'t work: notebooks, Microsoft\'s that only run in VS Code (Pylance, Copilot, C/C++) and the ones that need a program you don\'t have installed.'
       ]},
       { heading: 'Settings', body: [
         'Switch between dark and light themes and change the interface language.',
@@ -486,7 +513,10 @@ const en: Locale = {
       ]},
       { heading: 'Run', items: [
         { keys: 'Ctrl+F5', description: 'Run Without Debugging — runs the active file in the terminal (Python, Node/JS/TS, Go, PHP, Ruby, Java, shell/batch scripts)' },
-        { keys: 'F5', description: 'Start Debugging — same as above; for Python it drops into an interactive pdb session instead' }
+        { keys: 'F5', description: 'Start Debugging — same as above; for Python it drops into an interactive pdb session instead' },
+        { keys: 'F9', description: 'Set or remove a breakpoint (with a debugger extension)' },
+        { keys: 'F10 / F11 / Shift+F11', description: 'While debugging: step over, into or out' },
+        { keys: 'Shift+F5', description: 'Stop debugging' }
       ]},
       { heading: 'Explorer', items: [
         { keys: 'Drag & drop', description: 'Move a file or folder into another folder, or drop it in the empty area to move it back to the workspace root' },

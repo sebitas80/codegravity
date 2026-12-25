@@ -301,7 +301,7 @@ const it: Locale = {
     'extensions.remove': 'Disinstalla',
     'extensions.fromFile': 'Installa da un file .vsix',
     'extensions.none': 'Nessun risultato',
-    'extensions.about': 'Create per VS Code, da Open VSX, il suo registro aperto. Funzionano quelle con pannelli, comandi e terminali; quelle che aggiungono un linguaggio o un debugger, per lo più, non ancora.',
+    'extensions.about': 'Fatte per VS Code, da Open VSX, il suo registro aperto: temi, linguaggi, debugger, pannelli e strumenti.',
     'extensions.unsupported': 'Questa estensione non ha nulla di utilizzabile qui.',
     'extensions.offline': 'Impossibile raggiungere open-vsx.org. Controlla la connessione.',
     'extensions.all': 'Tutte',
@@ -321,7 +321,32 @@ const it: Locale = {
     'extensions.nodeByHand': 'Installa Node.js da nodejs.org e riavvia l\'app.',
     'extensions.codeWarning': 'Questa estensione esegue codice proprio, che può fare tutto ciò che puoi fare tu su questo computer: leggere e modificare file, avviare programmi e usare internet. CodeGravity non l\'ha controllata. Installala solo se ti fidi di chi la realizza.',
     'extensions.icons': 'icone',
-    'extensions.onlyThemes': 'Solo i temi'
+    'extensions.onlyThemes': 'Solo i temi',
+    'extensions.pack': 'pacchetto',
+    'extensions.languages': 'Linguaggi',
+    'extensions.missing': 'Installata, ma non è stato possibile installare queste altre di cui ha bisogno:',
+    'extensions.gaveUp': 'L\'estensione non è riuscita ad avviarsi e non ha detto perché. Il suo registro potrebbe dire di più.',
+    'extensions.alsoInstalls': 'Installa anche:',
+    'extensions.openWith': 'Apri con',
+    'debug.title': 'Esegui e debug',
+    'debug.console': 'Console di debug',
+    'debug.none': 'Nessuna estensione installata può eseguire il debug di questo. Cercane una per il tuo linguaggio in Estensioni, ad esempio Python Debugger o CodeLLDB.',
+    'debug.choose': 'Scegli con cosa eseguire il debug',
+    'debug.condition': 'Ferma solo quando questo è vero',
+    'debug.continue': 'Continua',
+    'debug.pause': 'Pausa',
+    'debug.stepOver': 'Passo successivo',
+    'debug.stepInto': 'Entra',
+    'debug.stepOut': 'Esci',
+    'debug.stop': 'Ferma',
+    'debug.variables': 'Variabili',
+    'debug.watch': 'Espressioni',
+    'debug.callStack': 'Stack di chiamate',
+    'debug.breakpoints': 'Punti di interruzione',
+    'tests.title': 'Test',
+    'tests.runAll': 'Esegui tutti',
+    'tests.none': 'Nessun test trovato in questa cartella',
+    'tasks.run': 'Esegui un\'attività…'
   },
   docs: {
     title: 'Documentazione',
@@ -417,7 +442,9 @@ const it: Locale = {
       { heading: 'Estensioni', body: [
         'Il pannello Estensioni cerca in Open VSX, il registro aperto di estensioni per VS Code. Il pulsante della cartella installa un file .vsix che hai già.',
         'Fai clic su un tema per usarlo: colora il codice, il terminale e tutta la finestra. Per tornare indietro fai di nuovo clic, oppure scegli Scuro o Chiaro nelle impostazioni. I temi di icone cambiano le icone di file e cartelle.',
-        'Gli snippet compaiono tra i suggerimenti mentre scrivi. Le estensioni con codice proprio, come Claude Code, Codex o Pixel Agents (i tuoi agenti in un ufficio), aggiungono pannelli a sinistra, a destra accanto all\'agente o in basso accanto al terminale, e i loro comandi alla Palette dei comandi. Girano con i tuoi stessi permessi, perciò ti viene chiesto prima di installarne una, e richiedono Node.js, che l\'app può scaricare. Ognuna ha nel pannello un interruttore, le impostazioni e il registro. La maggior parte di quelle che aggiungono un linguaggio o un debugger non funziona ancora.'
+        'Gli snippet compaiono tra i suggerimenti mentre scrivi. Le estensioni con codice proprio, come Claude Code, Codex o Pixel Agents (i tuoi agenti in un ufficio), aggiungono pannelli a sinistra, a destra accanto all\'agente o in basso accanto al terminale, e i loro comandi alla Palette dei comandi. Girano con i tuoi stessi permessi, perciò ti viene chiesto prima di installarne una, e richiedono Node.js, che l\'app può scaricare. Ognuna ha nel pannello un interruttore, le impostazioni e il registro.',
+        'Funzionano anche quelle che aggiungono un linguaggio, un formattatore, test, attività, un altro controllo del codice o un editor per un tipo di file, e se una ne richiede altre vengono installate insieme. Il download continua quando cambi pannello: la barra di stato mostra a che punto è.',
+        'Con un\'estensione per il debug, come Python Debugger, F5 usa quella: fai clic a sinistra del numero di riga per mettere un punto di interruzione, e il pannello Esegui e debug mostra le variabili, lo stack di chiamate e i pulsanti per procedere passo passo. L\'ingranaggio apre launch.json. Alcune non possono ancora funzionare: i notebook, quelle di Microsoft che girano solo in VS Code (Pylance, Copilot, C/C++) e quelle che richiedono un programma non installato.'
       ]},
       { heading: 'Impostazioni', body: [
         'Passa dal tema scuro a quello chiaro e cambia la lingua dell\'interfaccia.',
@@ -483,7 +510,10 @@ const it: Locale = {
       ]},
       { heading: 'Esegui', items: [
         { keys: 'Ctrl+F5', description: 'Esegui senza debug — esegue il file attivo nel terminale (Python, Node/JS/TS, Go, PHP, Ruby, Java, script shell/batch)' },
-        { keys: 'F5', description: 'Avvia debug — come sopra; per Python apre invece una sessione pdb interattiva' }
+        { keys: 'F5', description: 'Avvia debug — come sopra; per Python apre invece una sessione pdb interattiva' },
+        { keys: 'F9', description: 'Metti o togli un punto di interruzione (con un\'estensione per il debug)' },
+        { keys: 'F10 / F11 / Shift+F11', description: 'Durante il debug: passo successivo, entra o esci' },
+        { keys: 'Shift+F5', description: 'Ferma il debug' }
       ]},
       { heading: 'Esplora risorse', items: [
         { keys: 'Trascina e rilascia', description: 'Sposta un file o una cartella in un\'altra cartella, o rilascialo nell\'area vuota per riportarlo alla radice' },

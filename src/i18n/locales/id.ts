@@ -301,7 +301,7 @@ const id: Locale = {
     'extensions.remove': 'Copot',
     'extensions.fromFile': 'Pasang dari berkas .vsix',
     'extensions.none': 'Tidak ada yang ditemukan',
-    'extensions.about': 'Dibuat untuk VS Code, dari Open VSX, registri terbukanya. Ekstensi dengan panel, perintah, dan terminal berfungsi; yang menambah bahasa pemrograman atau debugger sebagian besar belum.',
+    'extensions.about': 'Dibuat untuk VS Code, dari Open VSX, registri terbukanya: tema, bahasa, debugger, panel, dan alat.',
     'extensions.unsupported': 'Ekstensi ini tidak punya apa pun yang bisa dipakai di sini.',
     'extensions.offline': 'Tidak dapat menjangkau open-vsx.org. Periksa koneksi Anda.',
     'extensions.all': 'Semua',
@@ -321,7 +321,32 @@ const id: Locale = {
     'extensions.nodeByHand': 'Pasang Node.js dari nodejs.org lalu mulai ulang aplikasi.',
     'extensions.codeWarning': 'Ekstensi ini menjalankan kodenya sendiri, yang bisa melakukan apa pun yang bisa Anda lakukan di komputer ini: membaca dan mengubah berkas, menjalankan program, dan memakai internet. CodeGravity belum memeriksanya. Pasang hanya jika Anda memercayai pembuatnya.',
     'extensions.icons': 'ikon',
-    'extensions.onlyThemes': 'Hanya temanya'
+    'extensions.onlyThemes': 'Hanya temanya',
+    'extensions.pack': 'paket',
+    'extensions.languages': 'Bahasa',
+    'extensions.missing': 'Terpasang, tetapi ekstensi lain yang dibutuhkannya gagal dipasang:',
+    'extensions.gaveUp': 'Ekstensi tidak bisa dimulai dan tidak memberi alasan. Lognya mungkin menjelaskan lebih banyak.',
+    'extensions.alsoInstalls': 'Juga memasang:',
+    'extensions.openWith': 'Buka dengan',
+    'debug.title': 'Jalankan dan debug',
+    'debug.console': 'Konsol debug',
+    'debug.none': 'Tidak ada ekstensi terpasang yang bisa men-debug ini. Cari yang sesuai bahasa Anda di Ekstensi, misalnya Python Debugger atau CodeLLDB.',
+    'debug.choose': 'Pilih cara men-debug',
+    'debug.condition': 'Berhenti hanya jika ini benar',
+    'debug.continue': 'Lanjutkan',
+    'debug.pause': 'Jeda',
+    'debug.stepOver': 'Lewati langkah',
+    'debug.stepInto': 'Masuk ke langkah',
+    'debug.stepOut': 'Keluar dari langkah',
+    'debug.stop': 'Hentikan',
+    'debug.variables': 'Variabel',
+    'debug.watch': 'Pantauan',
+    'debug.callStack': 'Tumpukan panggilan',
+    'debug.breakpoints': 'Breakpoint',
+    'tests.title': 'Tes',
+    'tests.runAll': 'Jalankan semua',
+    'tests.none': 'Tidak ada tes di folder ini',
+    'tasks.run': 'Jalankan tugas…'
   },
   docs: {
     title: 'Dokumentasi',
@@ -417,7 +442,9 @@ const id: Locale = {
       { heading: 'Ekstensi', body: [
         'Panel Ekstensi mencari di Open VSX, registri terbuka ekstensi untuk VS Code. Tombol folder memasang berkas .vsix yang sudah Anda miliki.',
         'Klik tema untuk memakainya: tema mewarnai kode, terminal, dan seluruh jendela. Untuk kembali, klik lagi, atau pilih Gelap atau Terang di Pengaturan. Tema ikon mengubah ikon berkas dan folder.',
-        'Cuplikan muncul di antara saran saat Anda mengetik. Ekstensi dengan kode sendiri, seperti Claude Code, Codex, atau Pixel Agents (agen Anda di sebuah kantor), menambah panel di kiri, di kanan di samping agen, atau di bawah di samping terminal, serta perintahnya ke Palet Perintah. Ekstensi berjalan dengan izin Anda, jadi Anda ditanya sebelum memasangnya, dan membutuhkan Node.js, yang bisa diunduh aplikasi. Masing-masing punya sakelar, pengaturan, dan log di panel. Sebagian besar yang menambah bahasa atau debugger belum berfungsi.'
+        'Cuplikan muncul di antara saran saat Anda mengetik. Ekstensi dengan kode sendiri, seperti Claude Code, Codex, atau Pixel Agents (agen Anda di sebuah kantor), menambah panel di kiri, di kanan di samping agen, atau di bawah di samping terminal, serta perintahnya ke Palet Perintah. Ekstensi berjalan dengan izin Anda, jadi Anda ditanya sebelum memasangnya, dan membutuhkan Node.js, yang bisa diunduh aplikasi. Masing-masing punya sakelar, pengaturan, dan log di panel.',
+        'Ekstensi yang menambah bahasa, pemformat, tes, tugas, kontrol sumber lain, atau editor untuk jenis berkas juga berfungsi, dan bila membutuhkan ekstensi lain, semuanya dipasang bersama. Unduhan tetap berjalan saat Anda berpindah panel: bilah status menampilkan kemajuannya.',
+        'Dengan ekstensi debug seperti Python Debugger, F5 memakainya: klik di kiri nomor baris untuk memasang breakpoint, dan panel Jalankan dan debug menampilkan variabel, tumpukan panggilan, serta tombol untuk maju selangkah demi selangkah. Roda gigi membuka launch.json. Beberapa belum bisa berfungsi: notebook, ekstensi Microsoft yang hanya berjalan di VS Code (Pylance, Copilot, C/C++), dan yang membutuhkan program yang belum terpasang.'
       ]},
       { heading: 'Pengaturan', body: [
         'Beralih antara tema gelap dan terang, dan ubah bahasa antarmuka.',
@@ -483,7 +510,10 @@ const id: Locale = {
       ]},
       { heading: 'Jalankan', items: [
         { keys: 'Ctrl+F5', description: 'Jalankan Tanpa Debugging — menjalankan file aktif di terminal (Python, Node/JS/TS, Go, PHP, Ruby, Java, skrip shell/batch)' },
-        { keys: 'F5', description: 'Mulai Debugging — sama seperti di atas; untuk Python masuk ke sesi pdb interaktif' }
+        { keys: 'F5', description: 'Mulai Debugging — sama seperti di atas; untuk Python masuk ke sesi pdb interaktif' },
+        { keys: 'F9', description: 'Pasang atau hapus breakpoint (dengan ekstensi debug)' },
+        { keys: 'F10 / F11 / Shift+F11', description: 'Saat debug: lewati, masuk, atau keluar' },
+        { keys: 'Shift+F5', description: 'Hentikan debug' }
       ]},
       { heading: 'Penjelajah', items: [
         { keys: 'Seret & lepas', description: 'Pindahkan file atau folder ke folder lain, atau lepaskan di area kosong untuk mengembalikannya ke akar ruang kerja' },

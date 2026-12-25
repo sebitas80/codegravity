@@ -103,3 +103,9 @@ button {
 .no-drag {
   -webkit-app-region: no-drag;
 }
+
+/* Debugging, painted over the code */
+.monaco-editor .debug-point { color: #e51400; cursor: pointer; display: flex !important; align-items: center; justify-content: center; }
+.monaco-editor .debug-point-off { color: var(--fg-muted); }
+.monaco-editor .debug-arrow { color: #ffcc00; display: flex !important; align-items: center; justify-content: center; }
+.monaco-editor .debug-line { background: rgba(255, 204, 0, 0.2); }

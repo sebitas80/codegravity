@@ -8,7 +8,9 @@ import { loadMonacoPane } from '@/lib/loadMonaco'
 import ContextMenu, { type ContextMenuEntry } from './ContextMenu'
 import ResizeHandle from './ResizeHandle'
 import { CommandButton, WebviewTab } from './ExtensionViews'
-import { menuOf } from '@/extensions/contributions'
+import { menuItems as entriesOf, menuOf } from '@/extensions/contributions'
+import { runAnywhere } from '@/extensions/host'
+import { enabledExtensions } from '@/extensions/languageIds'
 import { useContextStore } from '@/extensions/when'
 import { useExtensionsStore } from '@/stores/extensionsStore'
 
@@ -121,6 +123,7 @@ function PaneView({ pane }: { pane: PaneId }) {
     { label: t('editor.splitRight'), onClick: () => { setActivePane(pane); splitEditorRight() } },
     { label: t('editor.splitDown'),  onClick: () => { setActivePane(pane); splitEditorDown() } },
     ...(pane === 'split' ? [{ label: t('editor.closeSplitEditor'), onClick: closeSplitPane }] : []),
+    ...(menu ? entriesOf(enabledExtensions().filter(e => e.code).flatMap(e => menuOf(e, 'editor/title')).filter(m => m.group !== 'navigation'), id => runAnywhere(id)).reduce<ContextMenuEntry[]>((all, m) => all.length ? [...all, m] : [{ separator: true }, m], []) : []),
     { separator: true as const },
     { label: t('editor.closeAll'),   onClick: () => closeAllTabs(pane) },
     { label: t('editor.closeSaved'), onClick: () => closeSavedTabs(pane) }

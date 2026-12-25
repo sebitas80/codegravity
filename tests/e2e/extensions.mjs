@@ -1,8 +1,7 @@
 // Extensions that run code, and icon themes, from a registry made here.
 import fs from 'fs'
-import http from 'http'
 import path from 'path'
-import JSZip from 'jszip'
+import { openRegistry } from './registry.mjs'
 import { launch, check, freshDir, sleep, summary } from './lib.mjs'
 
 const ws = path.normalize(freshDir('extensions-ws'))
@@ -72,25 +71,7 @@ const packages = {
   },
   'prueba.nada': { manifest: { publisher: 'prueba', name: 'nada', displayName: 'Tema que no sirve', version: '1.0.0', contributes: { productIconThemes: [{ id: 'p' }] } }, files: {} }
 }
-const vsix = {}
-for (const [id, { manifest, files }] of Object.entries(packages)) {
-  const zip = new JSZip()
-  zip.file('extension/package.json', JSON.stringify(manifest))
-  for (const [name, text] of Object.entries(files)) zip.file('extension/' + name, text)
-  vsix[id] = await zip.generateAsync({ type: 'nodebuffer' })
-}
-const registry = http.createServer((req, res) => {
-  const base = `http://127.0.0.1:${registry.address().port}`, { pathname, searchParams } = new URL(req.url, base)
-  const json = value => res.end(JSON.stringify(value))
-  const entry = id => { const [namespace, name] = id.split('.'), m = packages[id].manifest; return { namespace, name, displayName: m.displayName, version: m.version, downloadCount: 5, url: `${base}/${namespace}/${name}`, files: { download: `${base}/vsix/${id}`, manifest: `${base}/${namespace}/${name}/1.0.0/file/package.json` } } }
-  if (pathname === '/-/search') return json({ extensions: Object.keys(packages).filter(id => searchParams.get('category') !== 'Themes' || id !== 'prueba.panel').map(entry) })
-  const [, a, b, , , last] = pathname.split('/')
-  if (a === 'vsix') { res.setHeader('content-length', vsix[b].length); return res.end(vsix[b]) }
-  if (!packages[`${a}.${b}`]) { res.statusCode = 404; return res.end() }
-  json(last === 'package.json' ? packages[`${a}.${b}`].manifest : entry(`${a}.${b}`))
-})
-await new Promise(done => registry.listen(0, '127.0.0.1', done))
-process.env.CODEGRAVITY_REGISTRY = `http://127.0.0.1:${registry.address().port}`
+const registry = await openRegistry(packages)
 
 const app = await launch('extensions', 9346, { username: 'test', workspacePath: ws, provider: 'groq', model: 'x', language: 'en', theme: 'dark' })
 const { js, until, click, key, type } = app
@@ -135,6 +116,8 @@ try {
   await key('p', 'ctrl,shift')
   await until(`!!document.querySelector('[role=listbox]')`, 5000)
   await type('prueba:'); await sleep(200)
+  await js(`document.querySelector('iframe[title="prueba.panel"]').focus()`); await sleep(200)
+  check('a page can\'t take the keyboard from who is writing', await js(`return document.activeElement.tagName === 'INPUT'`))
   check('the palette has its commands, but not the hidden ones', await js(`return ${has('Prueba: Saludar')} && !${has('Prueba: Oculto')}`))
   await key('Enter')
   await until(has('Beto'), 5000); await type('beto'); await key('Enter')

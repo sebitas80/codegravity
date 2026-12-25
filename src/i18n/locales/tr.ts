@@ -301,7 +301,7 @@ const tr: Locale = {
     'extensions.remove': 'Kaldır',
     'extensions.fromFile': '.vsix dosyasından yükle',
     'extensions.none': 'Hiçbir şey bulunamadı',
-    'extensions.about': 'VS Code için yapılmış, açık kayıt defteri Open VSX\'ten. Panel, komut ve terminal içeren uzantılar çalışır; programlama dili veya hata ayıklayıcı ekleyenlerin çoğu henüz çalışmaz.',
+    'extensions.about': 'VS Code için yapılmış, açık kayıt defteri Open VSX\'ten: temalar, diller, hata ayıklayıcılar, paneller ve araçlar.',
     'extensions.unsupported': 'Bu uzantıda burada kullanılabilecek bir şey yok.',
     'extensions.offline': 'open-vsx.org\'a ulaşılamadı. Bağlantınızı denetleyin.',
     'extensions.all': 'Tümü',
@@ -321,7 +321,32 @@ const tr: Locale = {
     'extensions.nodeByHand': 'Node.js\'i nodejs.org\'dan yükleyip uygulamayı yeniden başlatın.',
     'extensions.codeWarning': 'Bu uzantı kendi kodunu çalıştırır ve bu bilgisayarda sizin yapabildiğiniz her şeyi yapabilir: dosyaları okuyup değiştirmek, program başlatmak ve internet kullanmak. CodeGravity onu incelemedi. Yalnızca yapanına güveniyorsanız yükleyin.',
     'extensions.icons': 'simgeler',
-    'extensions.onlyThemes': 'Yalnızca temalar'
+    'extensions.onlyThemes': 'Yalnızca temalar',
+    'extensions.pack': 'paket',
+    'extensions.languages': 'Diller',
+    'extensions.missing': 'Yüklendi, ancak ihtiyaç duyduğu şu uzantılar yüklenemedi:',
+    'extensions.gaveUp': 'Uzantı başlatılamadı ve nedenini belirtmedi. Günlüğünde daha fazla bilgi olabilir.',
+    'extensions.alsoInstalls': 'Şunları da yükler:',
+    'extensions.openWith': 'Şununla aç:',
+    'debug.title': 'Çalıştır ve hata ayıkla',
+    'debug.console': 'Hata ayıklama konsolu',
+    'debug.none': 'Yüklü hiçbir uzantı bunda hata ayıklayamıyor. Uzantılar bölümünde diliniz için bir tane arayın, örneğin Python Debugger veya CodeLLDB.',
+    'debug.choose': 'Neyle hata ayıklanacağını seçin',
+    'debug.condition': 'Yalnızca bu doğruysa dur',
+    'debug.continue': 'Devam et',
+    'debug.pause': 'Duraklat',
+    'debug.stepOver': 'Üzerinden geç',
+    'debug.stepInto': 'İçine gir',
+    'debug.stepOut': 'Dışarı çık',
+    'debug.stop': 'Durdur',
+    'debug.variables': 'Değişkenler',
+    'debug.watch': 'İzleme',
+    'debug.callStack': 'Çağrı yığını',
+    'debug.breakpoints': 'Kesme noktaları',
+    'tests.title': 'Testler',
+    'tests.runAll': 'Tümünü çalıştır',
+    'tests.none': 'Bu klasörde test bulunamadı',
+    'tasks.run': 'Görev çalıştır…'
   },
   docs: {
     title: 'Belgeler',
@@ -417,7 +442,9 @@ const tr: Locale = {
       { heading: 'Uzantılar', body: [
         'Uzantılar paneli, VS Code uzantılarının açık kayıt defteri Open VSX\'te arama yapar. Klasör düğmesi, elinizdeki bir .vsix dosyasını yükler.',
         'Kullanmak için bir temaya tıklayın: kodu, terminali ve tüm pencereyi renklendirir. Geri dönmek için yeniden tıklayın ya da Ayarlar\'da Koyu veya Açık\'ı seçin. Simge temaları dosya ve klasörlerin simgelerini değiştirir.',
-        'Kod parçacıkları yazarken önerilerde görünür. Claude Code, Codex veya Pixel Agents (ajanlarınız bir ofiste) gibi kendi kodu olan uzantılar sola, sağda ajanın yanına veya altta terminalin yanına paneller, komut paletine de komutlarını ekler. Sizin izinlerinizle çalışırlar, bu yüzden yüklemeden önce size sorulur; uygulamanın indirebildiği Node.js\'e ihtiyaç duyarlar. Panelde her birinin bir anahtarı, ayarları ve günlüğü vardır. Dil veya hata ayıklayıcı ekleyenlerin çoğu henüz çalışmaz.'
+        'Kod parçacıkları yazarken önerilerde görünür. Claude Code, Codex veya Pixel Agents (ajanlarınız bir ofiste) gibi kendi kodu olan uzantılar sola, sağda ajanın yanına veya altta terminalin yanına paneller, komut paletine de komutlarını ekler. Sizin izinlerinizle çalışırlar, bu yüzden yüklemeden önce size sorulur; uygulamanın indirebildiği Node.js\'e ihtiyaç duyarlar. Panelde her birinin bir anahtarı, ayarları ve günlüğü vardır.',
+        'Dil, biçimlendirici, test, görev, başka bir kaynak denetimi veya bir dosya türü için düzenleyici ekleyen uzantılar da çalışır; biri başkalarına ihtiyaç duyuyorsa onlar da birlikte yüklenir. Panel değiştirdiğinizde indirme sürer: durum çubuğu ilerlemeyi gösterir.',
+        'Python Debugger gibi bir hata ayıklama uzantısı varsa F5 onu kullanır: kesme noktası koymak için satır numarasının soluna tıklayın; Çalıştır ve hata ayıkla paneli değişkenleri, çağrı yığınını ve adım adım ilerleme düğmelerini gösterir. Dişli launch.json dosyasını açar. Bazıları henüz çalışamaz: not defterleri, yalnızca VS Code\'da çalışan Microsoft uzantıları (Pylance, Copilot, C/C++) ve yüklü olmayan bir programa ihtiyaç duyanlar.'
       ]},
       { heading: 'Ayarlar', body: [
         'Koyu ve açık tema arasında geçiş yapın ve arayüz dilini değiştirin.',
@@ -483,7 +510,10 @@ const tr: Locale = {
       ]},
       { heading: 'Çalıştır', items: [
         { keys: 'Ctrl+F5', description: 'Hata Ayıklamadan Çalıştır — etkin dosyayı terminalde çalıştırır (Python, Node/JS/TS, Go, PHP, Ruby, Java, shell/batch betikleri)' },
-        { keys: 'F5', description: 'Hata Ayıklamayı Başlat — yukarıdakiyle aynı; Python için etkileşimli bir pdb oturumu açar' }
+        { keys: 'F5', description: 'Hata Ayıklamayı Başlat — yukarıdakiyle aynı; Python için etkileşimli bir pdb oturumu açar' },
+        { keys: 'F9', description: 'Kesme noktası koy veya kaldır (hata ayıklama uzantısıyla)' },
+        { keys: 'F10 / F11 / Shift+F11', description: 'Hata ayıklarken: üzerinden geç, içine gir veya dışarı çık' },
+        { keys: 'Shift+F5', description: 'Hata ayıklamayı durdur' }
       ]},
       { heading: 'Gezgin', items: [
         { keys: 'Sürükle ve bırak', description: 'Bir dosyayı veya klasörü başka bir klasöre taşıyın ya da çalışma alanı köküne geri taşımak için boş alana bırakın' },

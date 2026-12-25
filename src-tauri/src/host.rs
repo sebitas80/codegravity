@@ -1,6 +1,6 @@
-//! Extensions that run code. Each one gets its own Node process, which runs `host/host.cjs`: that
-//! script gives it the `vscode` module and talks to the interface (`src/extensions/host.ts`)
-//! through this module, with the same framing as a language server.
+//! Extensions that run code. Each one, with those it needs, gets its own Node process, which runs
+//! `host/host.cjs`: that script gives them the `vscode` module and talks to the interface
+//! (`src/extensions/host.ts`) through this module, with the same framing as a language server.
 
 use crate::extensions::{data_folder, folder, valid_id};
 use base64::{prelude::BASE64_STANDARD, Engine};
@@ -12,7 +12,13 @@ use tauri::{ipc::Channel, State, WebviewWindow};
 use tauri_plugin_dialog::DialogExt;
 use tokio::process::Command;
 
-const SCRIPT: &str = include_str!("../host/host.cjs");
+const SCRIPTS: [(&str, &str); 5] = [
+    ("host.cjs", include_str!("../host/host.cjs")),
+    ("languages.cjs", include_str!("../host/languages.cjs")),
+    ("debug.cjs", include_str!("../host/debug.cjs")),
+    ("git.cjs", include_str!("../host/git.cjs")),
+    ("workbench.cjs", include_str!("../host/workbench.cjs")),
+];
 /// Older ones lack things that today's extensions count on.
 const MIN_NODE: u32 = 20;
 const NODE_SITE: &str = "https://nodejs.org/dist/latest-v24.x";
@@ -92,27 +98,36 @@ fn answer(result: IoResult<()>) -> Value {
     }
 }
 
-/// Starts an extension's process under the name `key`, to be used with `lsp_send` and `lsp_stop`.
+/// Writes the scripts where Node can run them, only if they are of another version: several extensions start at once.
+fn write_scripts() -> IoResult<PathBuf> {
+    let dir = crate::config::config_dir().join("host");
+    std::fs::create_dir_all(&dir)?;
+    for (name, text) in SCRIPTS {
+        let file = dir.join(name);
+        if std::fs::read_to_string(&file).ok().as_deref() != Some(text) {
+            std::fs::write(file, text)?;
+        }
+    }
+    Ok(dir.join("host.cjs"))
+}
+
+/// Starts the process of these extensions under the name `key`, to be used with `lsp_send` and `lsp_stop`.
 #[tauri::command]
-pub async fn host_start(servers: State<'_, crate::lsp::Servers>, key: String, id: String, cwd: Option<PathBuf>, on_message: Channel<String>) -> Result<Value, ()> {
-    let extension = folder().join(&id);
-    if !valid_id(&id) || !extension.is_dir() {
+pub async fn host_start(servers: State<'_, crate::lsp::Servers>, key: String, ids: Vec<String>, cwd: Option<PathBuf>, on_message: Channel<String>) -> Result<Value, ()> {
+    if let Some(id) = ids.iter().find(|id| !valid_id(id) || !folder().join(id).is_dir()) {
         return Ok(json!({ "success": false, "error": id }));
     }
     let Some(node) = find_node().await else {
         return Ok(json!({ "success": false, "needsNode": true }));
     };
-    let script = crate::config::config_dir().join("host.cjs");
-    // Written only when it's another version: several extensions start at once.
-    if std::fs::read_to_string(&script).ok().as_deref() != Some(SCRIPT) {
-        if let Err(err) = std::fs::write(&script, SCRIPT) {
-            return Ok(json!({ "success": false, "error": err.to_string() }));
-        }
-    }
+    let script = match write_scripts() {
+        Ok(script) => script,
+        Err(err) => return Ok(json!({ "success": false, "error": err.to_string() })),
+    };
     let mut command = quiet(&node);
     command.arg(script).current_dir(cwd.filter(|dir| dir.is_dir()).unwrap_or_else(crate::config::home_dir));
     Ok(match crate::lsp::run(&servers, key, command, on_message) {
-        Ok(()) => json!({ "success": true, "extensionPath": extension, "dataDir": data_folder().join(&id) }),
+        Ok(()) => json!({ "success": true, "extensions": folder(), "data": data_folder() }),
         Err(err) => json!({ "success": false, "error": err.to_string() }),
     })
 }

@@ -1,6 +1,6 @@
 //! Extensions made for VS Code, from Open VSX (its open registry) or from a .vsix file. One that
 //! runs code (see `host.rs`) is only unpacked whole when the user has agreed to it; of any other,
-//! only the data files of its themes and snippets are kept.
+//! only its data files are kept: themes, snippets, languages, key bindings.
 
 use serde_json::{json, Value};
 use std::fs;
@@ -55,18 +55,34 @@ fn is_picture(path: &Path) -> bool {
     path.extension().is_some_and(|e| ["svg", "png", "woff", "woff2", "ttf"].contains(&e.to_string_lossy().to_lowercase().as_str()))
 }
 
+/// What this app takes from an extension without running its code.
+const DATA_KINDS: [&str; 9] = ["themes", "snippets", "iconThemes", "languages", "grammars", "keybindings", "jsonValidation", "colors", "configurationDefaults"];
+
 /// Whether it brings something that works without running its code.
 fn has_data(manifest: &Value) -> bool {
-    ["themes", "snippets", "iconThemes"].iter().any(|kind| manifest["contributes"][kind].as_array().is_some_and(|list| !list.is_empty()))
+    DATA_KINDS.iter().any(|kind| match &manifest["contributes"][kind] {
+        Value::Array(list) => !list.is_empty(),
+        Value::Object(fields) => !fields.is_empty(),
+        _ => false,
+    })
+}
+
+/// The other extensions it asks for: the ones it can't work without, or the ones it's a pack of.
+fn others(manifest: &Value, field: &str) -> Vec<String> {
+    manifest[field].as_array().into_iter().flatten().filter_map(Value::as_str).filter(|id| valid_id(id)).map(Into::into).collect()
 }
 
 fn is_data(path: &Path) -> bool {
     let name = path.to_string_lossy().to_lowercase();
-    (name.ends_with(".json") || name.ends_with(".code-snippets") || name.ends_with(".jsonc")) && !name.contains("node_modules")
+    [".json", ".jsonc", ".code-snippets", ".tmlanguage", ".tmtheme", ".plist"].iter().any(|ending| name.ends_with(ending)) && !name.contains("node_modules")
 }
 
 fn unsupported() -> Error {
     Error::other("t:extensions.unsupported")
+}
+
+fn is_pack(manifest: &Value) -> bool {
+    !others(manifest, "extensionPack").is_empty()
 }
 
 fn runs_code(manifest: &Value) -> bool {
@@ -95,7 +111,7 @@ fn unpack(vsix: impl Read + Seek, into: &Path) -> IoResult<String> {
         files.push((path, data));
     }
     let id = format!("{}.{}", manifest["publisher"].as_str().unwrap_or_default(), manifest["name"].as_str().unwrap_or_default());
-    if !valid_id(&id) || !has_data(&manifest) {
+    if !valid_id(&id) || !(has_data(&manifest) || is_pack(&manifest)) {
         return Err(unsupported());
     }
     let target = into.join(&id);
@@ -186,7 +202,8 @@ pub async fn download(url: reqwest::Url, to: &Path, on_progress: &Channel<Value>
         if done > MAX_CODE {
             return Err(unsupported());
         }
-        if done - told > 1024 * 1024 {
+        // Often enough for the percentage to move, and no more.
+        if done - told > (total.unwrap_or(u64::MAX) / 100).min(1024 * 1024) {
             told = done;
             let _ = on_progress.send(json!({ "stage": "download", "done": done, "total": total }));
         }
@@ -221,7 +238,7 @@ async fn usable(extensions: Value) -> Value {
     while let Some(look) = looks.join_next().await {
         // One that can't be looked at stays in the list.
         if let Ok((i, Some(manifest))) = look {
-            if !has_data(&manifest) && !runs_code(&manifest) {
+            if !has_data(&manifest) && !runs_code(&manifest) && !is_pack(&manifest) {
                 useless.push(i);
             }
         }
@@ -290,7 +307,7 @@ pub async fn ext_details(id: String) -> Result<Value, ()> {
             None => Value::Null,
         };
         let size = crate::ai::client().head(url).timeout(Duration::from_secs(20)).send().await.ok().and_then(|r| r.headers().get("content-length")?.to_str().ok()?.parse::<u64>().ok());
-        IoResult::Ok(json!({ "success": true, "code": runs_code(&manifest), "data": has_data(&manifest), "name": details["displayName"], "version": details["version"], "publisher": details["namespace"], "verified": details["verified"], "size": size }))
+        IoResult::Ok(json!({ "success": true, "code": runs_code(&manifest), "data": has_data(&manifest), "needs": others(&manifest, "extensionDependencies"), "pack": others(&manifest, "extensionPack"), "name": details["displayName"], "version": details["version"], "publisher": details["namespace"], "id": id, "verified": details["verified"], "size": size }))
     };
     Ok(look.await.unwrap_or_else(|err| json!({ "success": false, "error": err.to_string() })))
 }
@@ -301,7 +318,8 @@ pub fn ext_details_file(path: PathBuf) -> Value {
         let file = fs::File::open(&path)?;
         let size = file.metadata()?.len();
         let manifest = manifest_of(&mut zip::ZipArchive::new(BufReader::new(file)).map_err(|_| unsupported())?)?;
-        IoResult::Ok(json!({ "success": true, "code": runs_code(&manifest), "data": has_data(&manifest), "name": manifest["displayName"], "version": manifest["version"], "publisher": manifest["publisher"], "verified": false, "size": size }))
+        let id = format!("{}.{}", manifest["publisher"].as_str().unwrap_or_default(), manifest["name"].as_str().unwrap_or_default());
+        IoResult::Ok(json!({ "success": true, "code": runs_code(&manifest), "data": has_data(&manifest), "needs": others(&manifest, "extensionDependencies"), "pack": others(&manifest, "extensionPack"), "id": id, "name": manifest["displayName"], "version": manifest["version"], "publisher": manifest["publisher"], "verified": false, "size": size }))
     };
     look().unwrap_or_else(|err| json!({ "success": false, "error": err.to_string() }))
 }
@@ -367,9 +385,14 @@ pub fn ext_icon(id: String, path: String) -> Option<String> {
     Some(format!("data:{kind};base64,{}", BASE64_STANDARD.encode(data)))
 }
 
-/// Every installed extension's package.json, with its texts in English if it keeps them apart.
+/// Every installed extension's package.json, with its texts in `language` if it brings them.
 #[tauri::command(async)]
-pub fn ext_list() -> Value {
+pub fn ext_list(language: String) -> Value {
+    let language = match language.as_str() {
+        "zh" => "zh-cn",
+        "pt" => "pt-br",
+        other => other,
+    };
     let read = |file: PathBuf| fs::read(file).ok().and_then(|data| parse(&data));
     let list: Vec<Value> = fs::read_dir(folder())
         .into_iter()
@@ -384,7 +407,11 @@ pub fn ext_list() -> Value {
             // Extensions installed by versions before 0.5 have no code on disk.
             let code = manifest["main"].as_str().and_then(inside).map(|main| dir.path().join(main));
             let code = code.is_some_and(|main| main.is_file() || main.with_file_name(format!("{}.js", main.file_name().unwrap_or_default().to_string_lossy())).is_file());
-            Some(json!({ "code": code,  "id": dir.file_name().to_string_lossy(), "manifest": manifest, "texts": read(dir.path().join("package.nls.json")) }))
+            let mut texts = read(dir.path().join("package.nls.json")).unwrap_or_else(|| json!({}));
+            if let (Value::Object(all), Some(Value::Object(own))) = (&mut texts, read(dir.path().join(format!("package.nls.{language}.json")))) {
+                all.extend(own);
+            }
+            Some(json!({ "code": code, "id": dir.file_name().to_string_lossy(), "manifest": manifest, "texts": texts }))
         })
         .collect();
     json!({ "extensions": list })
@@ -435,6 +462,8 @@ mod tests {
         assert!(unpack(Cursor::new(&code), &dir).is_err() && !dir.join("a.c").exists());
         let evil = vsix(&[("extension/package.json", &manifest.replace("\"a\"", "\"../x\""))]);
         assert!(unpack(Cursor::new(evil), &dir).is_err());
+        let pack = vsix(&[("extension/package.json", r#"{"publisher":"a","name":"p","extensionPack":["a.b"]}"#)]);
+        assert_eq!(unpack(Cursor::new(pack), &dir).unwrap(), "a.p");
         assert_eq!(unpack_code(Cursor::new(&code), &dir, &|_, _| {}).unwrap(), "a.c");
         let sly = vsix(&[("extension/package.json", r#"{"publisher":"a","name":"d","main":"x.js"}"#), ("extension/x.js", "1"), ("extension/../../sly.js", "x")]);
         assert_eq!(unpack_code(Cursor::new(sly), &dir, &|_, _| {}).unwrap(), "a.d");

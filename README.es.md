@@ -116,11 +116,18 @@ muestra a tus agentes trabajando en una oficina:
 
 ![Pixel Agents funcionando debajo del editor](docs/images/extensions.png)
 
-- Pueden agregar paneles, pestañas, comandos, atajos, terminales y elementos en la barra de estado.
+- Pueden agregar paneles, pestañas, comandos, atajos, terminales, lenguajes, formateadores, depuradores, pruebas,
+  tareas, controles de versiones y editores para un tipo de archivo. Si una necesita otras, se instalan juntas.
+- La descarga sigue mientras trabajás en otro panel; la barra de estado muestra cuánto falta.
 - Corren con tus mismos permisos, así que CodeGravity pregunta antes de instalar una. Cada una tiene un interruptor,
   su configuración y su registro.
 - Necesitan Node.js 20 o más nuevo. Si no lo tenés, CodeGravity ofrece descargarlo de nodejs.org.
-- La mayoría de las que agregan un lenguaje de programación o un depurador todavía no funcionan.
+- Probadas en la aplicación, entre otras: Python y su depurador, JavaScript Debugger, Java, Ruff, ESLint, Prettier,
+  YAML, Svelte, Vue, Dart, Vim, GitLens, Git Graph, draw.io, REST Client, Code Runner, Error Lens y Code Spell Checker.
+
+Con una extensión que depura, `F5` frena en tus puntos de interrupción y muestra las variables:
+
+![Depurando JavaScript](docs/images/debugging.png)
 
 ### Control de versiones
 
@@ -134,7 +141,7 @@ mensaje del commit.
 
 - Una terminal real, abajo, a la izquierda o a la derecha.
 - **F5** y **Ctrl+F5** ejecutan el archivo abierto: Python, JavaScript, TypeScript, Go, PHP, Ruby, Java y
-  scripts. En Python, F5 abre el depurador `pdb`.
+  scripts. En Python, F5 abre el depurador `pdb`, o el de la extensión que tengas instalada.
 - **Go Live** sirve tu carpeta, abre el navegador y lo recarga cada vez que guardás.
 
 ### En tu idioma
@@ -145,7 +152,7 @@ La interfaz, la documentación de la app y la lista de atajos están en 14 idiom
 
 ## Primeros pasos
 
-1. Descargá `CodeGravity-Setup-0.5.0.exe` de la
+1. Descargá `CodeGravity-Setup-0.6.0.exe` de la
    [última versión](https://github.com/sebitas80/codegravity/releases/latest) y ejecutalo. Se instala solo
    para tu usuario, sin pedir permisos de administrador.
 2. El instalador no está firmado, así que Windows puede mostrar "Windows protegió su PC". Elegí **Más
@@ -177,6 +184,7 @@ falta, el instalador lo agrega. El control de versiones necesita [Git](https://g
 | Ir | `Ctrl+PageDown` / `Ctrl+PageUp` | Editor siguiente / anterior |
 | | `Ctrl+G` / `Ctrl+Shift+O` | Ir a línea / símbolo |
 | Ejecutar | `F5` / `Ctrl+F5` | Depurar / ejecutar |
+| Depurar | `F9` / `F10` / `F11` / `Shift+F5` | Punto de interrupción / avanzar / entrar / detener |
 | Terminal | `Ctrl+C` / `Ctrl+V` | Copiar la selección (o interrumpir) / pegar |
 | Control de versiones | `Ctrl+Enter` | Commit, desde el cuadro del mensaje |
 | Agente | `Enter` / `Shift+Enter` | Enviar / nueva línea |
@@ -213,7 +221,11 @@ La documentación técnica está en inglés: [arquitectura](docs/ARCHITECTURE.md
 
 - Solo se compiló y probó en Windows. En macOS y Linux las claves todavía no se cifrarían.
 - La vista previa de PowerPoint muestra el texto de cada diapositiva, no su diseño.
-- F5 no es un depurador gráfico: no hay puntos de interrupción en el margen.
+- Los puntos de interrupción y las variables necesitan una extensión que depure tu lenguaje; sin ella, F5 solo ejecuta
+  el archivo o abre `pdb`.
+- Algunas extensiones no pueden funcionar: los cuadernos como Jupyter, las de Microsoft que solo corren en VS Code
+  (Pylance, Copilot, C/C++) y las que dependen de una parte de VS Code que CodeGravity no tiene. El registro de cada
+  una dice qué le faltó.
 
 ## Licencia
 

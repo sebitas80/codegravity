@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { useExtensionsStore } from '@/stores/extensionsStore'
+import { loadMonacoPane } from '@/lib/loadMonaco'
 import { useEditorStore } from '@/stores/editorStore'
 import { useUpdateStore } from '@/stores/updateStore'
 import { useSettingsStore } from '@/stores/settingsStore'
@@ -60,6 +62,15 @@ async function runActiveFile(mode: 'run' | 'debug') {
   runInTerminal(command)
 }
 
+/** With an extension that debugs the open file, or a launch.json, it's the extension that runs it. */
+async function start(mode: 'debug' | 'run') {
+  if (useExtensionsStore.getState().installed.some(e => e.code && e.contributes.debuggers)) {
+    await loadMonacoPane()
+    if (await (await import('@/extensions/debug')).debugOrNot(mode === 'run')) return
+  }
+  await runActiveFile(mode)
+}
+
 export default function MenuBar() {
   const t = useT()
   const [open, setOpen]   = useState<number | null>(null)
@@ -94,7 +105,7 @@ export default function MenuBar() {
       const key = e.key.toLowerCase()
       const inTerminal = !!(e.target as HTMLElement | null)?.closest?.('.xterm')
 
-      if (key === 'f5' && !e.shiftKey && !e.altKey) return () => void runActiveFile(ctrl ? 'run' : 'debug')
+      if (key === 'f5' && !e.shiftKey && !e.altKey) return () => void start(ctrl ? 'run' : 'debug')
       if (ctrl && !e.altKey && !e.shiftKey && (key === '`' || e.code === 'Backquote')) return st.toggleTerminal
       if (ctrl && !e.altKey && key === 'pagedown') return () => st.cycleEditor(1)
       if (ctrl && !e.altKey && key === 'pageup') return () => st.cycleEditor(-1)
@@ -210,8 +221,9 @@ export default function MenuBar() {
         { label: t('menu.newTerminal'),    onClick: showTerminal },
         { label: t('menu.toggleTerminal'), shortcut: 'Ctrl+`', onClick: () => ed().toggleTerminal() },
         { separator: true },
-        { label: t('menu.startDebugging'),        shortcut: 'F5', onClick: () => void runActiveFile('debug') },
-        { label: t('menu.runWithoutDebugging'),  shortcut: 'Ctrl+F5', onClick: () => void runActiveFile('run') }
+        { label: t('menu.startDebugging'),        shortcut: 'F5', onClick: () => void start('debug') },
+        { label: t('menu.runWithoutDebugging'),  shortcut: 'Ctrl+F5', onClick: () => void start('run') },
+        ...(useExtensionsStore.getState().installed.some(e => e.code) ? [{ label: t('tasks.run'), onClick: () => useEditorStore.setState({ tasksOpen: true }) }] : [])
       ]
     },
     {

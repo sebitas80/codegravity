@@ -1,6 +1,7 @@
-// Runs one VS Code extension. The app starts it with Node, one process for each extension, and
-// talks to it through stdin and stdout: JSON messages preceded by "Content-Length", like a
-// language server's. What the extension gets from require('vscode') is defined here.
+// Runs VS Code extensions. The app starts it with Node, one process for each extension together
+// with those it needs, and talks to it through stdin and stdout: JSON messages preceded by "Content-Length", like a
+// language server's. What the extensions get from require('vscode') is defined
+// here and in the files next to this one.
 'use strict'
 const { spawn } = require('child_process')
 const crypto = require('crypto')
@@ -10,7 +11,7 @@ const http = require('http')
 const Module = require('module')
 const os = require('os')
 const path = require('path')
-const { pathToFileURL } = require('url')
+const { fileURLToPath, pathToFileURL } = require('url')
 
 // ───────────────────────────── Messages with the app ─────────────────────────────
 
@@ -134,9 +135,11 @@ class CancellationTokenSource {
 }
 const noToken = () => new CancellationTokenSource().token
 
-const encodePart = (text, keepSlash) => encodeURIComponent(text).replace(/[!'()*]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase()).replace(keepSlash ? /%2F/g : /$^/, '/')
+const encodePart = (text, keepSlash) => { const all = encodeURIComponent(text).replace(/[!'()*]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase()); return keepSlash ? all.replace(/%2F/g, '/') : all }
 class Uri {
   constructor(scheme, authority, uriPath, query, fragment) {
+    // Classes that extend this one may give another address whole.
+    if (scheme && typeof scheme === 'object') ({ scheme, authority, path: uriPath, query, fragment } = scheme)
     this.scheme = scheme || 'file'; this.authority = authority || ''; this.path = uriPath || ''; this.query = query || ''; this.fragment = fragment || ''
     if ((this.scheme === 'file' || this.authority) && this.path && !this.path.startsWith('/')) this.path = '/' + this.path
   }
@@ -243,10 +246,12 @@ class MarkdownString {
   appendCodeblock(t, language = '') { this.value += `\n\`\`\`${language}\n${t}\n\`\`\`\n`; return this }
 }
 class SnippetString {
-  constructor(value = '') { this.value = value }
+  constructor(value = '') { this.value = value; this._n = 1 }
   appendText(t) { this.value += t.replace(/[$}\\]/g, '\\$&'); return this }
-  appendTabstop(n = 0) { this.value += `$${n}`; return this }
-  appendPlaceholder(t, n = 1) { this.value += `\${${n}:${t}}`; return this }
+  appendTabstop(n = this._n++) { this.value += `$${n}`; return this }
+  appendPlaceholder(t, n = this._n++) { const text = typeof t === 'function' ? (() => { const inner = new SnippetString(); t(inner); return inner.value })() : t.replace(/[$}\\]/g, '\\$&'); this.value += `\${${n}:${text}}`; return this }
+  appendChoice(values, n = this._n++) { this.value += `\${${n}|${values.map(v => v.replace(/[,|\\]/g, '\\$&')).join(',')}|}`; return this }
+  appendVariable(name, fallback) { this.value += fallback ? `\${${name}:${typeof fallback === 'string' ? fallback : ''}}` : `\${${name}}`; return this }
 }
 class ThemeIcon { constructor(id, color) { this.id = id; this.color = color } }
 ThemeIcon.File = new ThemeIcon('file'); ThemeIcon.Folder = new ThemeIcon('folder')
@@ -254,30 +259,72 @@ class RelativePattern { constructor(base, pattern) { this.baseUri = typeof base 
 
 /** Classes that only hold what they are given. */
 const holder = (...fields) => class { constructor(...args) { fields.forEach((f, i) => { this[f] = args[i] }) } }
+class CancellationError extends Error { constructor() { super('Canceled'); this.name = 'Canceled' } }
 const kinds = (...names) => { const make = value => ({ value, append: p => make(value ? `${value}.${p}` : p), contains: o => o.value === value || o.value.startsWith(value + '.'), intersects: o => o.value.startsWith(value) || value.startsWith(o.value) }); const base = { Empty: make('') }; for (const [name, value] of names) base[name] = make(value); return base }
 const list = (...names) => Object.fromEntries(names.flatMap((n, i) => [[n, i], [i, n]]))
 
+let breakpointId = 0
 const plainClasses = {
   Location: class { constructor(uri, at) { this.uri = uri; this.range = at instanceof Position ? new Range(at, at) : at } },
   Diagnostic: class { constructor(range, message, severity = 0) { this.range = range; this.message = message; this.severity = severity } },
   DiagnosticRelatedInformation: holder('location', 'message'),
   ThemeColor: holder('id'), CodeLens: holder('range', 'command'), CodeAction: holder('title', 'kind'), Hover: class { constructor(contents, range) { this.contents = [contents].flat(); this.range = range } },
   CompletionItem: holder('label', 'kind'), CompletionList: class { constructor(items = [], isIncomplete) { this.items = items; this.isIncomplete = isIncomplete } },
+  CancellationError, CallHierarchyItem: holder('kind', 'name', 'detail', 'uri', 'range', 'selectionRange'), CallHierarchyIncomingCall: holder('from', 'fromRanges'), CallHierarchyOutgoingCall: holder('to', 'fromRanges'), TypeHierarchyItem: holder('kind', 'name', 'detail', 'uri', 'range', 'selectionRange'),
+  Color: holder('red', 'green', 'blue', 'alpha'), ColorInformation: holder('range', 'color'), ColorPresentation: holder('label'), DocumentHighlight: holder('range', 'kind'), SelectionRange: holder('range', 'parent'), LinkedEditingRanges: holder('ranges', 'wordPattern'), EvaluatableExpression: holder('range', 'expression'),
+  InlineValueText: holder('range', 'text'), InlineValueVariableLookup: holder('range', 'variableName', 'caseSensitiveLookup'), InlineValueEvaluatableExpression: holder('range', 'expression'), InlayHintLabelPart: holder('value'), SnippetTextEdit: class { constructor(range, snippet) { this.range = range; this.snippet = snippet } static replace(range, snippet) { return new this(range, snippet) } static insert(at, snippet) { return new this(new Range(at, at), snippet) } },
+  SemanticTokens: holder('data', 'resultId'), SemanticTokensEdit: holder('start', 'deleteCount', 'data'), SemanticTokensEdits: holder('edits', 'resultId'), DocumentDropEdit: holder('insertText', 'title', 'kind'), DocumentPasteEdit: holder('insertText', 'title', 'kind'),
+  SemanticTokensBuilder: class {
+    constructor(legend) { this._legend = legend; this._tokens = [] }
+    push(a, b, c, d, e = 0) {
+      if (typeof a === 'number') { this._tokens.push([a, b, c, d, e]); return }
+      const types = this._legend.tokenTypes, modifiers = this._legend.tokenModifiers
+      this._tokens.push([a.start.line, a.start.character, a.end.character - a.start.character, types.indexOf(b), [c ?? []].flat().reduce((bits, m) => bits | 1 << modifiers.indexOf(m), 0)])
+    }
+    build(resultId) {
+      const data = []
+      let line = 0, character = 0
+      for (const [l, c, ...rest] of this._tokens.sort((a, b) => a[0] - b[0] || a[1] - b[1])) { data.push(l - line, l === line ? c - character : c, ...rest); line = l; character = c }
+      return new plainClasses.SemanticTokens(new Uint32Array(data), resultId)
+    }
+  },
+  FileDecoration: holder('badge', 'tooltip', 'color'), TerminalLink: holder('startIndex', 'length', 'tooltip'), TerminalProfile: holder('options'),
+  TestMessage: class { constructor(message) { this.message = message } static diff(message, expected, actual) { return Object.assign(new this(message), { expectedOutput: expected, actualOutput: actual }) } }, TestMessageStackFrame: holder('label', 'uri', 'position'), TestTag: holder('id'), TestRunRequest: holder('include', 'exclude', 'profile', 'continuous', 'preserveFocus'), TestCoverageCount: holder('covered', 'total'), FileCoverage: holder('uri', 'statementCoverage', 'branchCoverage', 'declarationCoverage'), StatementCoverage: holder('executed', 'location', 'branches'), BranchCoverage: holder('executed', 'location', 'label'), DeclarationCoverage: holder('name', 'executed', 'location'),
+  DebugAdapterServer: holder('port', 'host'), DebugAdapterNamedPipeServer: holder('path'), DebugAdapterInlineImplementation: holder('implementation'), DebugThread: holder('session', 'threadId'), DebugStackFrame: holder('session', 'threadId', 'frameId'),
+  Breakpoint: class { constructor(enabled = true, condition, hitCondition, logMessage) { this.id = `b${++breakpointId}`; Object.assign(this, { enabled, condition, hitCondition, logMessage }) } },
+  TaskGroup: Object.assign(holder('id', 'label'), { Build: { id: 'build' }, Clean: { id: 'clean' }, Rebuild: { id: 'rebuild' }, Test: { id: 'test' } }),
+  LanguageModelError: class extends Error {}, McpStdioServerDefinition: holder('label', 'command', 'args', 'env', 'version'), McpHttpServerDefinition: holder('label', 'uri', 'headers', 'version'), TelemetryTrustedValue: holder('value'), NotebookCellStatusBarItem: holder('text', 'alignment'),
   DocumentLink: holder('range', 'target'), FoldingRange: holder('start', 'end', 'kind'), InlayHint: holder('position', 'label', 'kind'), InlineCompletionItem: holder('insertText', 'range', 'command'), InlineCompletionList: holder('items'),
   SymbolInformation: holder('name', 'kind', 'containerName', 'location'), DocumentSymbol: holder('name', 'detail', 'kind', 'range', 'selectionRange'), SignatureHelp: holder(), SignatureInformation: holder('label', 'documentation'), ParameterInformation: holder('label', 'documentation'),
   TreeItem: class { constructor(label, state = 0) { if (Uri.isUri(label)) this.resourceUri = label; else this.label = label; this.collapsibleState = state } },
   TabInputText: holder('uri'), TabInputTextDiff: holder('original', 'modified'), TabInputCustom: holder('uri', 'viewType'), TabInputWebview: holder('viewType'), TabInputNotebook: holder('uri', 'notebookType'), TabInputNotebookDiff: holder('original', 'modified', 'notebookType'), TabInputTerminal: holder(),
   NotebookCellData: holder('kind', 'value', 'languageId'), NotebookData: holder('cells'), NotebookRange: holder('start', 'end'), NotebookEdit: class { static replaceCells() { return {} } static insertCells() { return {} } static deleteCells() { return {} } static updateCellMetadata() { return {} } },
   NotebookCellOutput: holder('items', 'metadata'), NotebookCellOutputItem: class { constructor(data, mime) { this.data = data; this.mime = mime } static text(v, mime = 'text/plain') { return new this(Buffer.from(v), mime) } static json(v, mime = 'application/json') { return new this(Buffer.from(JSON.stringify(v)), mime) } static error(v) { return new this(Buffer.from(String(v)), 'application/vnd.code.notebook.error') } static stdout(v) { return this.text(v) } static stderr(v) { return this.text(v) } },
-  Task: holder('definition', 'scope', 'name', 'source', 'execution'), ShellExecution: holder('commandLine', 'args'), ProcessExecution: holder('process', 'args'), CustomExecution: holder('callback'),
-  DataTransferItem: holder('value'), DataTransfer: Map, SemanticTokensLegend: holder('tokenTypes', 'tokenModifiers'), DebugAdapterExecutable: holder('command', 'args'), QuickInputButtons: { Back: {} },
+  Task: class {
+    constructor(definition, scope, ...rest) {
+      // Before there were scopes, the name came right after the definition.
+      if (typeof scope === 'string') { rest.unshift(scope); scope = 2 }
+      const [name, source, execution, problemMatchers] = rest
+      Object.assign(this, { definition, scope, name, source, execution, problemMatchers: [problemMatchers ?? []].flat(), isBackground: false, presentationOptions: {}, runOptions: {}, group: undefined, detail: undefined })
+    }
+  },
+  ShellExecution: class { constructor(command, args, options) { if (Array.isArray(args)) { this.command = command; this.args = args; this.options = options } else { this.commandLine = command; this.options = args } } },
+  ProcessExecution: class { constructor(process, args, options) { this.process = process; this.args = Array.isArray(args) ? args : []; this.options = Array.isArray(args) ? options : args } }, CustomExecution: holder('callback'),
+  DataTransferItem: holder('value'), DataTransfer: Map, SemanticTokensLegend: holder('tokenTypes', 'tokenModifiers'), DebugAdapterExecutable: holder('command', 'args', 'options'), QuickInputButtons: { Back: {} },
   LanguageModelTextPart: holder('value'), LanguageModelToolCallPart: holder('callId', 'name', 'input'), LanguageModelToolResultPart: holder('callId', 'content'), LanguageModelToolResult: holder('content'), LanguageModelChatMessage: class { static User(content) { return { role: 1, content } } static Assistant(content) { return { role: 2, content } } }
 }
+Object.assign(plainClasses, {
+  SourceBreakpoint: class extends plainClasses.Breakpoint { constructor(location, ...rest) { super(...rest); this.location = location } },
+  FunctionBreakpoint: class extends plainClasses.Breakpoint { constructor(functionName, ...rest) { super(...rest); this.functionName = functionName } }
+})
+class EditKind { constructor(value) { this.value = value } append(part) { return new EditKind(this.value ? `${this.value}.${part}` : part) } contains(o) { return o.value === this.value || o.value.startsWith(this.value + '.') } intersects(o) { return this.contains(o) || o.contains(this) } }
 const enums = {
+  DocumentDropOrPasteEditKind: Object.assign(EditKind, { Empty: new EditKind(''), Text: new EditKind('text'), TextUpdateImports: new EditKind('text.updateImports') }),
   FileType: { Unknown: 0, File: 1, Directory: 2, SymbolicLink: 64 }, FilePermission: { Readonly: 1 }, FileChangeType: { Changed: 1, Created: 2, Deleted: 3 },
   ViewColumn: { Active: -1, Beside: -2, One: 1, Two: 2, Three: 3, Four: 4, Five: 5, Six: 6, Seven: 7, Eight: 8, Nine: 9 }, EndOfLine: { LF: 1, CRLF: 2 },
   ConfigurationTarget: { Global: 1, Workspace: 2, WorkspaceFolder: 3 }, DiagnosticSeverity: list('Error', 'Warning', 'Information', 'Hint'), DiagnosticTag: { Unnecessary: 1, Deprecated: 2 },
   StatusBarAlignment: { Left: 1, Right: 2 }, ProgressLocation: { SourceControl: 1, Window: 10, Notification: 15 }, ExtensionMode: { Production: 1, Development: 2, Test: 3 }, ExtensionKind: { UI: 1, Workspace: 2 }, UIKind: { Desktop: 1, Web: 2 },
+  FoldingRangeKind: { Comment: 1, Imports: 2, Region: 3 }, ShellQuoting: { Escape: 1, Strong: 2, Weak: 3 }, DebugConsoleMode: list('Separate', 'MergeWithParent'), DebugConfigurationProviderTriggerKind: { Initial: 1, Dynamic: 2 }, TestRunProfileKind: { Run: 1, Debug: 2, Coverage: 3 }, SignatureHelpTriggerKind: { Invoke: 1, TriggerCharacter: 2, ContentChange: 3 }, SymbolTag: { Deprecated: 1 }, StandardTokenType: { Other: 0, Comment: 1, String: 2, RegEx: 3 }, SyntaxTokenType: { Other: 0, Comment: 1, String: 2, RegEx: 3 }, LanguageStatusSeverity: list('Information', 'Warning', 'Error'), NotebookCellStatusBarAlignment: { Left: 1, Right: 2 }, NotebookControllerAffinity: { Default: 1, Preferred: 2 }, NotebookCellExecutionState: { Idle: 1, Pending: 2, Executing: 3 }, TerminalShellExecutionCommandLineConfidence: list('Low', 'Medium', 'High'), LanguageModelChatToolMode: { Auto: 1, Required: 2 }, InlineCompletionEndOfLifeReasonKind: list('Accepted', 'Rejected', 'Ignored'), QuickInputButtonLocation: { Title: 1, Inline: 2, Input: 3 },
   LogLevel: list('Off', 'Trace', 'Debug', 'Info', 'Warning', 'Error'), ColorThemeKind: { Light: 1, Dark: 2, HighContrast: 3, HighContrastLight: 4 }, TextEditorRevealType: list('Default', 'InCenter', 'InCenterIfOutsideViewport', 'AtTop'),
   TextEditorSelectionChangeKind: { Keyboard: 1, Mouse: 2, Command: 3 }, TextDocumentChangeReason: { Undo: 1, Redo: 2 }, TextDocumentSaveReason: { Manual: 1, AfterDelay: 2, FocusOut: 3 }, TextEditorCursorStyle: { Line: 1, Block: 2, Underline: 3 }, TextEditorLineNumbersStyle: { Off: 0, On: 1, Relative: 2 }, DecorationRangeBehavior: list('OpenOpen', 'ClosedClosed', 'OpenClosed', 'ClosedOpen'), OverviewRulerLane: { Left: 1, Center: 2, Right: 4, Full: 7 },
   TreeItemCollapsibleState: list('None', 'Collapsed', 'Expanded'), TreeItemCheckboxState: { Unchecked: 0, Checked: 1 }, QuickPickItemKind: { Separator: -1, Default: 0 }, TerminalLocation: { Panel: 1, Editor: 2 }, TerminalExitReason: { Unknown: 0, Shutdown: 1, Process: 2, User: 3, Extension: 4 },
@@ -290,9 +337,11 @@ const enums = {
 
 // ───────────────────────────── State ─────────────────────────────
 
-let init, manifest, extension, dataDir, settingsFile
-let userSettings = {}, saved = { global: {}, workspace: {} }
-const file = name => path.join(dataDir, name)
+let init, primary
+/** The extensions of this process, by their id in lower case. */
+const exts = new Map()
+/** The settings the user has written, all together: extensions read each other's. */
+let userSettings = {}
 const readJson = async (name, fallback) => { try { return JSON.parse(await fsp.readFile(name, 'utf8')) } catch { return fallback } }
 
 /** Saves one after another, and only the last state if several come together. */
@@ -322,7 +371,7 @@ const memento = (values, save) => ({
 
 // ───────────────────────────── Documents ─────────────────────────────
 
-const ev = Object.fromEntries(['openDoc', 'closeDoc', 'changeDoc', 'saveDoc', 'activeEditor', 'visibleEditors', 'selection', 'windowState', 'configuration', 'folders', 'openTerminal', 'closeTerminal', 'activeTerminal', 'theme', 'tabs', 'tabGroups', 'createFiles', 'deleteFiles', 'renameFiles', 'diagnostics'].map(name => [name, new EventEmitter()]))
+const ev = Object.fromEntries(['openDoc', 'closeDoc', 'changeDoc', 'saveDoc', 'activeEditor', 'visibleEditors', 'selection', 'windowState', 'configuration', 'folders', 'openTerminal', 'closeTerminal', 'activeTerminal', 'theme', 'tabs', 'tabGroups', 'createFiles', 'deleteFiles', 'renameFiles', 'diagnostics', 'willSave', 'visibleRanges', 'editorOptions', 'viewColumn'].map(name => [name, new EventEmitter()]))
 const samePath = p => process.platform === 'win32' ? p.toLowerCase() : p
 const docKey = uri => uri.scheme === 'file' ? 'file:' + samePath(uri.fsPath) : uri.toString()
 /** Every document the extension has seen; `shown` are the ones open in the editor. */
@@ -353,7 +402,8 @@ class TextDocument {
     for (const m of (this.lines[p.line] ?? '').matchAll(new RegExp(regex.source, flags))) if (m[0] && m.index <= p.character && m.index + m[0].length >= p.character) return new Range(p.line, m.index, p.line, m.index + m[0].length)
   }
   async save() {
-    if (this.shown) return call('document/save', { path: this.uri.fsPath })
+    if (this.shown) return call('document/save', { path: realPath(this.uri) })
+    if (this.uri.scheme === 'untitled') return false
     await workspace.fs.writeFile(this.uri, Buffer.from(this._text))
     this.isDirty = false
     return true
@@ -361,30 +411,61 @@ class TextDocument {
 }
 
 class TextEditor {
-  constructor(document) { this.document = document; this._selections = [new Selection(0, 0, 0, 0)]; this.viewColumn = 1; this.options = { tabSize: 2, insertSpaces: true } }
+  constructor(document) { this.document = document; this._selections = [new Selection(0, 0, 0, 0)]; this._visible = undefined; this.viewColumn = 1; this._options = {} }
   get selections() { return this._selections }
-  set selections(v) { this._selections = v; this.revealRange(v[0], 0, true) }
+  set selections(v) { this._selections = v; tell('editor/select', { path: realPath(this.document.uri), selections: v.map(plainSelection) }) }
   get selection() { return this._selections[0] }
   set selection(v) { this.selections = [v] }
-  get visibleRanges() { return [new Range(0, 0, this.document.lineCount - 1, 0)] }
-  async edit(callback) {
+  get visibleRanges() { return this._visible ?? [new Range(0, 0, this.document.lineCount - 1, 0)] }
+  get options() {
+    const send = change => tell('editor/options', { path: realPath(this.document.uri), options: change })
+    return new Proxy({ ...optionsOf(this.document), cursorStyle: 1, lineNumbers: 1, ...this._options }, { set: (t, k, v) => { t[k] = v; this._options[k] = v; send({ [k]: v }); return true } })
+  }
+  set options(v) { Object.assign(this._options, v); tell('editor/options', { path: realPath(this.document.uri), options: v }) }
+  async edit(callback, stops) {
     const edits = []
     callback({ replace: (at, text) => edits.push(new TextEdit(at instanceof Position ? new Range(at, at) : at, text)), insert: (at, text) => edits.push(TextEdit.insert(at, text)), delete: range => edits.push(TextEdit.delete(range)), setEndOfLine() {} })
-    await setText(this.document, applyEdits(this.document, edits))
-    return true
+    if (!edits.length) return true
+    if (!this.document.shown) { await setText(this.document, applyEdits(this.document, edits)); return true }
+    const version = this.document.version, text = applyEdits(this.document, edits)
+    const done = await call('document/edit', { path: realPath(this.document.uri), edits: edits.map(e => ({ range: e.range, text: e.newText })), before: stops?.undoStopBefore ?? true, after: stops?.undoStopAfter ?? true })
+    if (done && this.document.version === version) changed(this.document, text, true)
+    if (done?.selections) this._selections = done.selections.map(toSelection)
+    return !!done
   }
-  insertSnippet(snippet, at) { const text = snippet.value.replace(/\$\{\d+:([^}]*)\}|\$\d+|\$\{\d+\}/g, '$1'); return this.edit(b => b.replace(at ?? this.selection, text)) }
-  setDecorations() {}
-  revealRange(range, _type, select = false) { tell('editor/reveal', { path: this.document.uri.fsPath, range, select }) }
+  async insertSnippet(snippet, at) {
+    const where = at ? [at].flat().map(p => p instanceof Position ? new Selection(p, p) : new Selection(p.start, p.end)) : undefined
+    await window.showTextDocument(this.document)
+    return call('editor/snippet', { path: realPath(this.document.uri), text: snippet.value, selections: where?.map(plainSelection) })
+  }
+  setDecorations(type, items) {
+    const plain = items.map(i => i.range ? { range: i.range, hover: [i.hoverMessage ?? []].flat().map(m => typeof m === 'string' ? m : m.language ? `\`\`\`${m.language}\n${m.value}\n\`\`\`` : m.value), options: plainStyle(i.renderOptions) } : { range: i })
+    tell('decoration/set', { path: realPath(this.document.uri), type: type.key, items: plain })
+  }
+  revealRange(range, type) { tell('editor/scroll', { path: realPath(this.document.uri), range, type: type ?? 0 }) }
   show() { void window.showTextDocument(this.document) }
   hide() {}
 }
+const plainSelection = s => ({ anchor: s.anchor, active: s.active })
+const toSelection = s => new Selection(s.anchor.line, s.anchor.character, s.active.line, s.active.character)
+const optionsOf = doc => { const c = getConfiguration('editor', doc); return { tabSize: doc.tabSize ?? c.get('tabSize'), indentSize: doc.tabSize ?? c.get('tabSize'), insertSpaces: doc.insertSpaces ?? c.get('insertSpaces') } }
+/** A decoration's look, with its pictures as addresses the window can load. */
+function plainStyle(style) {
+  if (!style) return undefined
+  return JSON.parse(JSON.stringify(style, (key, value) => /^(gutterIconPath|contentIconPath)$/.test(key) && value ? pictureUrl(value) : value))
+}
+/** The address of a file for the window: only of the extension's own or of the open folder. */
+const pictureUrl = value => { const uri = typeof value === 'string' ? Uri.file(value) : value; return uri.scheme === 'data' || /^https?$/.test(uri.scheme) ? uri.toString() : `${origin()}/${secret}/file/${uri.fsPath.replace(/\\/g, '/').split('/').map(encodeURIComponent).join('/')}` }
 
 let editor
-const editors = () => editor ? [editor] : []
+const editors = () => { const seen = shownPaths.map(p => docs.get(docKey(Uri.file(p)))).filter(Boolean).map(editorOf); return editor && !seen.includes(editor) ? [editor, ...seen] : seen }
+let shownPaths = []
+const known = new WeakMap()
+/** Always the same one for the same document: extensions compare them. */
+const editorOf = doc => { if (!known.has(doc)) known.set(doc, new TextEditor(doc)); return known.get(doc) }
 const applyEdits = (doc, edits) => [...edits].map(e => ({ from: doc.offsetAt(e.range.start), to: doc.offsetAt(e.range.end), text: e.newText })).sort((a, b) => b.from - a.from || b.to - a.to).reduce((text, e) => text.slice(0, e.from) + e.text + text.slice(e.to), doc.getText())
 async function setText(doc, text) {
-  if (doc.shown) { changed(doc, text, true); await call('document/set', { path: doc.uri.fsPath, text }) }
+  if (doc.shown) { changed(doc, text, true); await call('document/set', { path: realPath(doc.uri), text }) }
   else if (doc.isUntitled) changed(doc, text, true)
   else { await workspace.fs.writeFile(doc.uri, Buffer.from(text)); changed(doc, text, false) }
 }
@@ -412,15 +493,25 @@ async function openDocument(uri) {
   return doc
 }
 const LANGUAGES = { js: 'javascript', cjs: 'javascript', mjs: 'javascript', jsx: 'javascriptreact', ts: 'typescript', mts: 'typescript', cts: 'typescript', tsx: 'typescriptreact', py: 'python', rs: 'rust', go: 'go', md: 'markdown', json: 'json', jsonc: 'jsonc', html: 'html', css: 'css', scss: 'scss', less: 'less', java: 'java', c: 'c', h: 'c', cpp: 'cpp', hpp: 'cpp', cs: 'csharp', php: 'php', rb: 'ruby', sh: 'shellscript', ps1: 'powershell', yml: 'yaml', yaml: 'yaml', xml: 'xml', sql: 'sql', lua: 'lua', swift: 'swift', kt: 'kotlin', toml: 'toml', vue: 'vue' }
-const languageOf = name => LANGUAGES[name.split('.').pop().toLowerCase()] ?? 'plaintext'
+/** `contributed` are the ones that extensions define: { names, endings }. */
+let contributed = { names: {}, endings: {} }
+function languageOf(name) {
+  const base = name.split(/[\\/]/).pop().toLowerCase(), byName = contributed.names[base] ?? { dockerfile: 'dockerfile', makefile: 'makefile' }[base]
+  if (byName) return byName
+  // The longest ending wins: "blade.php" before "php".
+  for (let dot = base.indexOf('.'); dot >= 0; dot = base.indexOf('.', dot + 1)) { const ending = base.slice(dot + 1); if (contributed.endings[ending] ?? LANGUAGES[ending]) return contributed.endings[ending] ?? LANGUAGES[ending] }
+  return 'plaintext'
+}
 
-handlers['documents'] = ({ documents, active }) => {
+handlers['documents'] = ({ documents, active, visible = [] }) => {
+  shownPaths = visible
   const seen = new Set()
   for (const d of documents) {
     const uri = Uri.file(d.path), key = docKey(uri)
     seen.add(key)
     let doc = docs.get(key)
-    if (!doc) { doc = new TextDocument(uri, d.text ?? '', languageOf(d.path)); docs.set(key, doc) }
+    if (!doc) { doc = new TextDocument(uri, d.text ?? '', d.language ?? languageOf(d.path)); docs.set(key, doc) }
+    else if (d.language && d.language !== doc.languageId) { ev.closeDoc.fire(doc); doc.languageId = d.language; ev.openDoc.fire(doc) }
     const isNew = !doc.shown
     doc.shown = true; doc.isClosed = false
     const wasDirty = doc.isDirty
@@ -432,14 +523,27 @@ handlers['documents'] = ({ documents, active }) => {
   for (const [key, doc] of docs) if (doc.shown && !seen.has(key)) { doc.shown = false; doc.isClosed = true; docs.delete(key); ev.closeDoc.fire(doc) }
   const doc = active && docs.get(docKey(Uri.file(active)))
   if (editor?.document !== (doc || undefined)) {
-    editor = doc ? new TextEditor(doc) : undefined
+    editor = doc ? editorOf(doc) : undefined
     ev.activeEditor.fire(editor); ev.visibleEditors.fire(editors())
   }
 }
-handlers['selection'] = ({ path: p, selections }) => {
-  if (!editor || docKey(Uri.file(p)) !== docKey(editor.document.uri)) return
-  editor._selections = selections.map(s => new Selection(s.anchor.line, s.anchor.character, s.active.line, s.active.character))
-  ev.selection.fire({ textEditor: editor, selections: editor.selections, kind: 2 })
+handlers['selection'] = ({ path: p, selections, visible, options, kind }) => {
+  const doc = docs.get(docKey(Uri.file(p)))
+  if (!doc) return
+  const target = editorOf(doc)
+  if (options) Object.assign(doc, options)
+  if (visible) { target._visible = visible.map(toRange); ev.visibleRanges.fire({ textEditor: target, visibleRanges: target._visible }) }
+  if (!selections) return
+  target._selections = selections.map(toSelection)
+  ev.selection.fire({ textEditor: target, selections: target.selections, kind })
+}
+handlers['document/willSave'] = async ({ path: p }) => {
+  const doc = docs.get(docKey(Uri.file(p)))
+  if (!doc) return
+  const waits = []
+  ev.willSave.fire({ document: doc, reason: 1, waitUntil: promise => waits.push(Promise.resolve(promise).catch(err => log(err?.stack ?? err))) })
+  for (const wait of waits) { const edits = await wait; if (Array.isArray(edits) && edits[0]?.range) await setText(doc, applyEdits(doc, edits)) }
+  await bag.formatOnSave(doc)
 }
 
 let tabList = []
@@ -560,9 +664,12 @@ function createFileSystemWatcher(pattern, ignoreCreate = false, ignoreChange = f
 
 const COMMON = { 'editor.fontSize': 13, 'editor.fontFamily': 'Consolas, "Courier New", monospace', 'editor.tabSize': 2, 'editor.insertSpaces': true, 'editor.wordWrap': 'off', 'editor.formatOnSave': false, 'files.exclude': { '**/.git': true }, 'files.autoSave': 'off', 'search.exclude': { '**/node_modules': true }, 'terminal.integrated.fontFamily': '', 'terminal.integrated.fontSize': 13, 'http.proxy': '', 'http.proxyStrictSSL': true, 'http.proxySupport': 'override', 'telemetry.telemetryLevel': 'off', 'window.zoomLevel': 0, 'workbench.colorTheme': '' }
 let defaults = {}
+const languageOfScope = scope => scope?.languageId ?? (Uri.isUri(scope?.uri ?? scope) ? docs.get(docKey(scope.uri ?? scope))?.languageId ?? languageOf((scope.uri ?? scope).path) : undefined)
+/** The extension a setting belongs to: the one that declares it or, failing that, the one that asks. */
+const ownerOf = (key, asking) => [...exts.values()].find(e => key in e.declared) ?? asking ?? primary
 
-function getConfiguration(section = '') {
-  const prefix = section ? section + '.' : ''
+function getConfiguration(section = '', scope, asking) {
+  const prefix = section ? section + '.' : '', language = languageOfScope(scope)
   const lookup = (from, key) => {
     if (key in from) return from[key]
     // Asking for "a.b" gives an object with everything under it.
@@ -572,33 +679,38 @@ function getConfiguration(section = '') {
     for (const k of inner) { const parts = k.slice(key.length + 1).split('.'); let at = result; for (const p of parts.slice(0, -1)) at = at[p] = typeof at[p] === 'object' && at[p] ? at[p] : {}; at[parts.at(-1)] = from[k] }
     return result
   }
-  const value = key => { const all = { ...COMMON, ...defaults, ...userSettings }; const v = key ? lookup(all, key) : undefined; return v && typeof v === 'object' ? structuredClone(v) : v }
+  const value = key => { const all = { ...COMMON, ...defaults, ...(language && defaults[`[${language}]`]), ...userSettings, ...(language && userSettings[`[${language}]`]) }; const v = key ? lookup(all, key) : undefined; return v && typeof v === 'object' ? structuredClone(v) : v }
   const api = {
     get: (key, fallback) => value(prefix + key) ?? fallback,
     has: key => value(prefix + key) !== undefined,
-    inspect: key => ({ key: prefix + key, defaultValue: lookup({ ...COMMON, ...defaults }, prefix + key), globalValue: lookup(userSettings, prefix + key), workspaceValue: undefined, workspaceFolderValue: undefined }),
+    inspect: key => ({ key: prefix + key, defaultValue: lookup({ ...COMMON, ...defaults }, prefix + key), globalValue: lookup(userSettings, prefix + key), workspaceValue: undefined, workspaceFolderValue: undefined, languageIds: [] }),
     update: async (key, v) => {
-      if (v === undefined) delete userSettings[prefix + key]
-      else userSettings[prefix + key] = v
-      await saveJson(settingsFile, userSettings)
-      configurationChanged([prefix + key])
+      const name = prefix + key, owner = ownerOf(name, asking)
+      for (const e of exts.values()) if (e !== owner && name in e.settings) { delete e.settings[name]; await saveJson(e.settingsFile, e.settings) }
+      if (v === undefined) delete owner.settings[name]
+      else owner.settings[name] = v
+      gatherSettings()
+      await saveJson(owner.settingsFile, owner.settings)
+      configurationChanged([name])
     }
   }
   const values = section ? value(section) : undefined
   return Object.freeze({ ...(values && typeof values === 'object' ? values : {}), ...api })
 }
+const gatherSettings = () => { userSettings = Object.assign({}, ...[...exts.values()].map(e => e.settings)) }
 function configurationChanged(keys) {
   if (keys.length) ev.configuration.fire({ affectsConfiguration: section => keys.some(k => k === section || k.startsWith(section + '.') || section.startsWith(k + '.')) })
   tell('configuration', { values: { ...defaults, ...userSettings } })
 }
-function watchSettings() {
-  fs.watch(dataDir, (_kind, name) => {
-    if (name !== path.basename(settingsFile)) return
+function watchSettings(ext) {
+  fs.watch(ext.dir, (_kind, name) => {
+    if (name !== path.basename(ext.settingsFile)) return
     setTimeout(async () => {
-      const now = await readJson(settingsFile, null)
+      const now = await readJson(ext.settingsFile, null)
       if (!now) return
-      const keys = [...new Set([...Object.keys(now), ...Object.keys(userSettings)])].filter(k => JSON.stringify(now[k]) !== JSON.stringify(userSettings[k]))
-      userSettings = now
+      const keys = [...new Set([...Object.keys(now), ...Object.keys(ext.settings)])].filter(k => JSON.stringify(now[k]) !== JSON.stringify(ext.settings[k]))
+      ext.settings = now
+      gatherSettings()
       if (keys.length) configurationChanged(keys)
     }, 100)
   }).on('error', () => {})
@@ -677,7 +789,7 @@ const server = http.createServer(async (req, res) => {
     if (key !== secret || req.headers.host !== `127.0.0.1:${port}`) return end(403, 'text/plain', 'Forbidden')
     if (kind === 'page') { const view = webviews.get(rest[0]); return view ? end(200, 'text/html; charset=utf-8', servePage(view)) : end(404, 'text/plain', '') }
     const wanted = await fsp.realpath(path.normalize(decodeURIComponent(rest.join('/'))))
-    const roots = [init.extensionPath, dataDir, root(), ...[...webviews.values()].flatMap(v => v.options?.localResourceRoots ?? []).map(u => u.fsPath)].filter(Boolean)
+    const roots = [...[...exts.values()].flatMap(e => [e.path, e.dir]), root(), ...[...webviews.values()].flatMap(v => v.options?.localResourceRoots ?? []).map(u => u.fsPath)].filter(Boolean)
     const allowed = (await Promise.all(roots.map(r => fsp.realpath(r).catch(() => null)))).some(r => r && within(wanted, r))
     if (!allowed) return end(403, 'text/plain', 'Forbidden')
     const type = MIME[path.extname(wanted).slice(1).toLowerCase()] ?? 'application/octet-stream'
@@ -712,7 +824,7 @@ handlers['webview/state'] = ({ handle, state }) => {
   const view = webviews.get(handle)
   if (!view) return
   view.state = state
-  if (view.id) { saved.views ??= {}; saved.views[view.id] = state; void saveJson(file('state.json'), saved) }
+  if (view.id) { (view.ext.saved.views ??= {})[view.id] = state; void view.ext.save() }
 }
 handlers['webview/link'] = ({ url }) => {
   if (url.startsWith('command:')) { const [name, args] = url.slice(8).split('?'); return commands.executeCommand(name, ...(args ? [JSON.parse(decodeURIComponent(args))].flat() : [])) }
@@ -723,9 +835,9 @@ const viewProviders = new Map(), viewWaiters = new Map(), views = new Map()
 /** The app shows a view of the extension for the first time. */
 handlers['view/open'] = async ({ id, title }) => {
   if (views.has(id)) return { handle: views.get(id).handle }
-  const { provider, options } = viewProviders.get(id) ?? await new Promise(resolve => viewWaiters.set(id, resolve))
-  const view = createWebview(options?.webviewOptions, saved.views?.[id])
-  view.id = id
+  const { provider, options, ext } = viewProviders.get(id) ?? await new Promise(resolve => viewWaiters.set(id, resolve))
+  const view = createWebview(options?.webviewOptions, ext.saved.views?.[id])
+  view.id = id; view.ext = ext
   const visibility = new EventEmitter(), disposed = new EventEmitter()
   let badge, description
   const api = {
@@ -768,16 +880,16 @@ const builtIn = {
   setContext: (key, value) => tell('context', { key, value: value ?? null }),
   noop: () => {},
   'vscode.open': async (uri, options) => { uri = Uri.isUri(uri) ? uri : Uri.parse(uri); if (/^https?$/.test(uri.scheme)) return env.openExternal(uri); if (uri.scheme === 'file') await call('editor/open', { path: realPath(uri), selection: options?.selection }); else await window.showTextDocument(uri) },
-  'vscode.openWith': uri => builtIn['vscode.open'](uri),
+  'vscode.openWith': (uri, viewType) => viewType && viewType !== 'default' ? call('custom/show', { path: realPath(uri), viewType }) : builtIn['vscode.open'](uri),
   'vscode.diff': async (left, right, title) => {
     const read = async uri => { try { return (await openDocument(uri)).getText() } catch { return '' } }
-    const key = `extension-diff:${right.scheme}:${extension.id}:${docKey(left)}:${docKey(right)}`
+    const key = `extension-diff:${right.scheme}:${primary.id}:${docKey(left)}:${docKey(right)}`
     diffs.set(key, { left, right })
     await call('editor/diff', { key, original: await read(left), content: await read(right), name: title ?? path.basename(right.path), file: path.basename(right.path) })
   },
   'vscode.openFolder': uri => call('folder/open', { path: uri ? realPath(uri) : null }),
-  'workbench.action.openSettings': () => call('editor/open', { path: settingsFile }),
-  'workbench.action.openSettingsJson': () => call('editor/open', { path: settingsFile }),
+  'workbench.action.openSettings': query => call('editor/open', { path: (exts.get(/^@ext:([\w.-]+)/.exec(query)?.[1].toLowerCase()) ?? ownerOf(String(query ?? ''))).settingsFile }),
+  'workbench.action.openSettingsJson': () => call('editor/open', { path: primary.settingsFile }),
   revealFileInOS: uri => { const p = (uri ?? editor?.document.uri)?.fsPath; if (p) start(process.platform === 'win32' ? ['explorer.exe', `/select,${p}`] : process.platform === 'darwin' ? ['open', '-R', p] : ['xdg-open', path.dirname(p)]) },
   runCommands: async ({ commands: names }) => { let result; for (const c of names) result = await (typeof c === 'string' ? commands.executeCommand(c) : commands.executeCommand(c.command, ...(c.args === undefined ? [] : [c.args]))); return result },
   'vscode.getEditorLayout': () => ({ orientation: 0, groups: [{}] })
@@ -786,18 +898,39 @@ builtIn['_workbench.open'] = builtIn['vscode.open']; builtIn['_workbench.diff'] 
 const start = ([program, ...args]) => { if (!process.env.CODEGRAVITY_NO_BROWSER) spawn(program, args, { detached: true, stdio: 'ignore' }).on('error', err => log(err.message)).unref() }
 
 const commands = {
-  registerCommand: (id, run, thisArg) => { registered.set(id, args => run.apply(thisArg, args)); return new Disposable(() => registered.delete(id)) },
+  registerCommand: (id, run, thisArg) => {
+    // Some replace what the editor does when typing.
+    const typing = /^(type|replacePreviousChar|compositionType|compositionStart|compositionEnd|paste|cut)$/.test(id)
+    registered.set(id, args => run.apply(thisArg, args))
+    if (typing) tell('override', { id, on: true })
+    return new Disposable(() => { registered.delete(id); if (typing) tell('override', { id, on: false }) })
+  },
+  registerDiffInformationCommand: () => new Disposable(),
   registerTextEditorCommand: (id, run, thisArg) => commands.registerCommand(id, (...args) => editor && editor.edit(b => run.call(thisArg, editor, b, ...args))),
   executeCommand: async (id, ...args) => {
     const own = registered.get(id)
     if (own) return own(args)
     if (builtIn[id]) return builtIn[id](...args)
-    const { found } = await call('command', { id }) ?? {}
+    // It may be one that an extension of this process registers when it starts.
+    const owner = [...exts.values()].find(e => !e.activation && (e.manifest.contributes?.commands ?? []).some?.(c => c.command === id))
+    if (owner) { await activate(owner); if (registered.has(id)) return registered.get(id)(args) }
+    const { found, result } = await call('command', { id, args: plainArgs(args) }) ?? {}
     if (!found) throw new Error(`command '${id}' not found`)
+    return result ?? undefined
   },
   getCommands: async () => [...registered.keys(), ...Object.keys(builtIn)]
 }
-handlers['command'] = ({ id, args = [] }) => { if (!registered.has(id)) throw new Error(`command '${id}' not found`); return void registered.get(id)(args)?.catch?.(err => log(err?.stack ?? err)) }
+/** What of a command's arguments can go to another process. */
+const plainArgs = args => { try { return JSON.parse(JSON.stringify(args)) } catch { return [] } }
+/** An address that comes from another process is a plain object again. */
+const revive = value => value && typeof value === 'object' ? value.$mid === 1 ? Uri.revive(value) : Array.isArray(value) ? value.map(revive) : value : value
+handlers['command'] = async ({ id, args = [], wait }) => {
+  if (!registered.has(id)) { const owner = [...exts.values()].find(e => !e.activation && (e.manifest.contributes?.commands ?? []).some?.(c => c.command === id)); if (owner) await activate(owner) }
+  if (!registered.has(id) && !builtIn[id]) throw new Error(`command '${id}' not found`)
+  const run = async () => registered.has(id) ? registered.get(id)(args.map(revive)) : builtIn[id](...args.map(revive))
+  if (wait) return plainArgs([await run() ?? null])[0]
+  run().catch(err => { if (err?.name !== 'Canceled') { log(err?.stack ?? err); void window.showErrorMessage(String(err?.message ?? err)) } })
+}
 
 // ───────────────────────────── Window ─────────────────────────────
 
@@ -806,43 +939,61 @@ function createTerminal(options = {}, shellPath, shellArgs) {
   if (typeof options === 'string') options = { name: options, shellPath, shellArgs }
   let opened, id = null, cols
   const ready = new Promise(resolve => { opened = resolve })
+  const pty = options.pty
   const terminal = {
     name: options.name ?? options.shellPath ?? 'Terminal', creationOptions: options, exitStatus: undefined, state: { isInteractedWith: false, shell: undefined }, shellIntegration: undefined, processId: ready.then(r => r?.pid),
-    sendText: (text, newLine = true) => void ready.then(r => r && tell('terminal/write', { id: r.id, data: text + (newLine ? '\r' : '') })),
+    sendText: (text, newLine = true) => void ready.then(r => r && (pty ? pty.handleInput?.(text + (newLine ? '\r' : '')) : tell('terminal/write', { id: r.id, data: text + (newLine ? '\r' : '') }))),
     show: preserveFocus => void ready.then(r => r && tell('terminal/show', { id: r.id, focus: !preserveFocus })),
     hide() {}, dispose: () => void ready.then(r => r && tell('terminal/close', { id: r.id }))
   }
   terminals.push(terminal)
   const cwd = options.cwd ? typeof options.cwd === 'string' ? options.cwd : options.cwd.fsPath : root()
-  call('terminal/create', { name: terminal.name, cwd, program: options.shellPath, args: [options.shellArgs ?? []].flat(), env: Object.fromEntries(Object.entries(options.env ?? {}).filter(([, v]) => typeof v === 'string')) }).then(r => {
+  call('terminal/create', { name: terminal.name, cwd, program: options.shellPath, args: [options.shellArgs ?? []].flat(), pty: !!pty, keep: !!options.keep, env: Object.fromEntries(Object.entries(options.env ?? {}).filter(([, v]) => typeof v === 'string')) }).then(r => {
     terminal.id = r.id
     opened(r)
+    if (pty) startPty(terminal, pty, r)
     ev.openTerminal.fire(terminal)
   }, err => { terminals.splice(terminals.indexOf(terminal), 1); opened(null); void window.showErrorMessage(err.message) })
   return terminal
 }
-handlers['terminal/closed'] = ({ id, exitCode }) => { const t = terminals.find(x => x.id === id); if (!t) return; terminals.splice(terminals.indexOf(t), 1); t.exitStatus = { code: exitCode, reason: 2 }; if (activeTerminal === t) handlers['terminal/active']({ id: null }); ev.closeTerminal.fire(t) }
+/** A terminal whose program is the extension itself. */
+const ptys = new Map()
+function startPty(terminal, pty, { id, cols, rows }) {
+  ptys.set(id, pty)
+  pty.onDidWrite(data => tell('terminal/output', { id, data }))
+  pty.onDidChangeName?.(name => tell('terminal/name', { id, name }))
+  pty.onDidClose?.(code => { tell('terminal/ended', { id, exitCode: typeof code === 'number' ? code : 0 }) })
+  try { pty.open({ columns: cols, rows }) } catch (err) { log(err?.stack ?? err) }
+}
+handlers['terminal/input'] = ({ id, data }) => ptys.get(id)?.handleInput?.(data)
+handlers['terminal/size'] = ({ id, cols, rows }) => ptys.get(id)?.setDimensions?.({ columns: cols, rows })
+handlers['terminal/exited'] = ({ id, exitCode }) => { const t = terminals.find(x => x.id === id); if (t) { t.exitStatus = { code: exitCode, reason: 2 }; t.onExit?.(exitCode) } }
+handlers['terminal/closed'] = ({ id, exitCode }) => { const t = terminals.find(x => x.id === id); if (!t) return; terminals.splice(terminals.indexOf(t), 1); ptys.get(id)?.close?.(); ptys.delete(id); t.exitStatus ??= { code: exitCode, reason: 2 }; t.onExit?.(exitCode); if (activeTerminal === t) handlers['terminal/active']({ id: null }); ev.closeTerminal.fire(t) }
 let activeTerminal
 handlers['terminal/active'] = ({ id }) => { const t = terminals.find(x => x.id === id); if (t !== activeTerminal) { activeTerminal = t; ev.activeTerminal.fire(t) } }
 
 /** Variables that every new terminal gets: how a program running there finds the extension. */
+const changes = {}
 function terminalVariables() {
-  const values = new Map(), changes = {}
+  const values = new Map()
   const change = (type, make) => (name, value) => { values.set(name, { type, value }); changes[name] = make(value, process.env[name] ?? ''); tell('terminal/env', { env: changes }) }
   return {
     persistent: true, description: undefined, getScoped() { return this }, get: name => values.get(name), forEach: f => values.forEach((v, k) => f(k, v)), [Symbol.iterator]: () => values.entries(),
     replace: change(1, value => value), append: change(2, (value, old) => old + value), prepend: change(3, (value, old) => value + old),
-    delete: name => { values.delete(name); delete changes[name]; tell('terminal/env', { env: changes }) }, clear: () => { values.clear(); for (const k of Object.keys(changes)) delete changes[k]; tell('terminal/env', { env: changes }) }
+    delete: name => { values.delete(name); delete changes[name]; tell('terminal/env', { env: changes }) }, clear: () => { for (const k of values.keys()) delete changes[k]; values.clear(); tell('terminal/env', { env: changes }) }
   }
 }
 
-function createOutputChannel(name, options) {
-  const target = file(`${name.replace(/[^\w .-]/g, '_')}.log`)
-  let buffer = '', timer, text = ''
-  const flush = () => { timer = undefined; const now = buffer; buffer = ''; try { fs.mkdirSync(dataDir, { recursive: true }); fs.appendFileSync(target, now) } catch { /* only a log */ } }
+function createOutputChannel(ext, name, options) {
+  const target = ext.file(`${name.replace(/[^\w .-]/g, '_')}.log`)
+  const key = `${ext.id}/${name}`
+  let buffer = '', timer, text = '', shown = false, fresh = '', soon
+  // Only the ones that were shown travel to the window, a little at a time.
+  const send = () => { soon = undefined; if (fresh) tell('output/append', { key, text: fresh }); fresh = '' }
+  const flush = () => { timer = undefined; const now = buffer; buffer = ''; try { fs.mkdirSync(ext.dir, { recursive: true }); fs.appendFileSync(target, now) } catch { /* only a log */ } }
   try { fs.rmSync(target, { force: true }) } catch { /* in use */ }
-  const append = value => { buffer += value; text = (text + value).slice(-100000); timer ??= setTimeout(flush, 300) }
-  const channel = { name, append, appendLine: v => append(v + '\n'), replace: v => { channel.clear(); append(v) }, clear: () => { buffer = ''; text = ''; fs.rmSync(target, { force: true }) }, show: () => { if (buffer) flush(); if (fs.existsSync(target)) void call('editor/open', { path: target }) }, hide() {}, dispose() {}, logLevel: 3, onDidChangeLogLevel: never }
+  const append = value => { buffer += value; text = (text + value).slice(-100000); timer ??= setTimeout(flush, 300); if (shown) { fresh += value; soon ??= setTimeout(send, 60) } }
+  const channel = { name, append, appendLine: v => append(v + '\n'), replace: v => { channel.clear(); append(v) }, clear: () => { buffer = ''; text = ''; fresh = ''; fs.rmSync(target, { force: true }); if (shown) tell('output/show', { key, name, text, quiet: true }) }, show: () => { shown = true; fresh = ''; tell('output/show', { key, name, text }) }, hide() { tell('output/gone', { key }) }, dispose() { if (shown) tell('output/gone', { key }); shown = false }, logLevel: 3, onDidChangeLogLevel: never }
   for (const level of ['trace', 'debug', 'info', 'warn', 'error']) channel[level] = (...args) => { if ((level === 'trace' || level === 'debug') && options?.log) return; append(`${new Date().toISOString()} [${level}] ${args.map(a => a instanceof Error ? a.stack : typeof a === 'string' ? a : safeJson(a)).join(' ')}\n`) }
   return channel
 }
@@ -857,10 +1008,10 @@ function createStatusBarItem(a, b, c) {
   return new Proxy(item, { get: (t, k) => k in t ? t[k] : fields[k], set: (_t, k, v) => { fields[k] = v; update(); return true } })
 }
 
-const showMessage = level => async (message, ...rest) => {
+const showMessage = (level, ext) => async (message, ...rest) => {
   const options = rest[0] && typeof rest[0] === 'object' && !('title' in rest[0]) ? rest.shift() : {}
   const items = rest.filter(i => i !== undefined)
-  const index = await call('message', { level, message: String(message), detail: options.detail, modal: !!options.modal, buttons: items.map(i => i.title ?? i) })
+  const index = await call('message', { from: (ext ?? primary).name, level, message: String(message), detail: options.detail, modal: !!options.modal, buttons: items.map(i => i.title ?? i) })
   return items[index]
 }
 const labelOf = i => typeof i === 'string' ? { label: i } : { label: i.label, description: i.description, detail: i.detail, picked: i.picked, separator: i.kind === -1 }
@@ -869,16 +1020,35 @@ async function showQuickPick(items, options = {}) {
   const chosen = await call('pick', { items: all.map(labelOf), title: options.title, placeholder: options.placeHolder, many: !!options.canPickMany })
   return chosen == null ? undefined : options.canPickMany ? chosen.map(i => all[i]) : all[chosen[0]]
 }
-function createQuickPick() {
-  const accept = new EventEmitter(), hide = new EventEmitter(), select = new EventEmitter(), active = new EventEmitter()
-  const pick = {
-    items: [], selectedItems: [], activeItems: [], value: '', placeholder: '', title: undefined, buttons: [], canSelectMany: false, busy: false, enabled: true,
-    onDidAccept: accept.event, onDidHide: hide.event, onDidChangeSelection: select.event, onDidChangeActive: active.event, onDidChangeValue: never, onDidTriggerButton: never, onDidTriggerItemButton: never,
-    show: () => setTimeout(async () => { const r = await showQuickPick(pick.items, { title: pick.title, placeHolder: pick.placeholder, canPickMany: pick.canSelectMany }); if (r) { pick.selectedItems = pick.activeItems = [r].flat(); active.fire(pick.activeItems); select.fire(pick.selectedItems); accept.fire({}) } hide.fire({}) }, 0),
-    hide() {}, dispose() {}
+/** Lists and boxes that stay on screen while the extension changes them. */
+const live = new Map()
+function liveInput(kind, fields, extra) {
+  const key = `q${++nextItem}`, events = Object.fromEntries(['accept', 'hide', 'value', 'selection', 'active', 'button', 'itemButton'].map(n => [n, new EventEmitter()]))
+  let shown = false, timer, sent
+  const plainButtons = buttons => (buttons ?? []).map(b => ({ icon: b === plainClasses.QuickInputButtons.Back ? 'arrow-left' : b.iconPath?.id ?? 'circle-large', tooltip: b.tooltip }))
+  const state = () => ({
+    kind, title: fields.title, placeholder: fields.placeholder, value: fields.value, password: fields.password, prompt: fields.validationMessage?.message ?? fields.validationMessage ?? fields.prompt, busy: fields.busy, many: fields.canSelectMany, buttons: plainButtons(fields.buttons),
+    ...(kind === 'pick' && { items: (sent = [...fields.items]).map(i => ({ ...labelOf(i), always: i.alwaysShow, buttons: plainButtons(i.buttons) })), chosen: fields.selectedItems.map(i => sent.indexOf(i)) })
+  })
+  const update = () => { if (shown) { clearTimeout(timer); timer = setTimeout(() => shown && tell('pick/show', { key, ...state() }), 10) } }
+  const gone = () => { if (!shown) return; shown = false; clearTimeout(timer); live.delete(key); events.hide.fire({ reason: 3 }) }
+  live.set(key, null)
+  const on = {
+    value: ({ value }) => { fields.value = value; events.value.fire(value) },
+    active: ({ index }) => { fields.activeItems = sent[index] ? [sent[index]] : []; events.active.fire(fields.activeItems) },
+    select: ({ chosen }) => { fields.selectedItems = chosen.map(i => sent[i]).filter(Boolean); events.selection.fire(fields.selectedItems) },
+    accept: ({ chosen, value }) => { if (value !== undefined) fields.value = value; if (chosen) { fields.selectedItems = chosen.map(i => sent[i]).filter(Boolean); if (!fields.canSelectMany) fields.activeItems = fields.selectedItems; events.selection.fire(fields.selectedItems) } events.accept.fire({ inBackground: false }) },
+    button: ({ index }) => events.button.fire(fields.buttons[index]), itemButton: ({ item, index }) => events.itemButton.fire({ item: sent[item], button: sent[item]?.buttons?.[index] }), hide: gone
   }
-  return pick
+  const api = {
+    show: () => { shown = true; live.set(key, on); tell('pick/show', { key, ...state() }) }, hide: () => { if (shown) { tell('pick/hide', { key }); gone() } }, dispose: () => api.hide(),
+    onDidAccept: events.accept.event, onDidHide: events.hide.event, onDidChangeValue: events.value.event, onDidTriggerButton: events.button.event, ...extra?.(events)
+  }
+  return new Proxy(api, { get: (t, k) => k in t ? t[k] : fields[k], has: (t, k) => k in t || k in fields, set: (_t, k, v) => { fields[k] = v; update(); return true } })
 }
+handlers['pick/event'] = ({ key, type, ...rest }) => live.get(key)?.[type]?.(rest)
+const createQuickPick = () => liveInput('pick', { items: [], selectedItems: [], activeItems: [], value: '', placeholder: '', title: undefined, buttons: [], canSelectMany: false, busy: false, enabled: true, ignoreFocusOut: false, matchOnDescription: true, matchOnDetail: true }, e => ({ onDidChangeSelection: e.selection.event, onDidChangeActive: e.active.event, onDidTriggerItemButton: e.itemButton.event }))
+const createInputBox = () => liveInput('input', { value: '', placeholder: '', prompt: undefined, title: undefined, password: false, buttons: [], enabled: true, busy: false, validationMessage: undefined })
 async function showInputBox(options = {}) {
   let { value } = options, problem
   for (;;) {
@@ -888,11 +1058,6 @@ async function showInputBox(options = {}) {
     problem = answer?.message ?? answer
     if (!problem || answer?.severity < 3) return value
   }
-}
-function createInputBox() {
-  const accept = new EventEmitter(), hide = new EventEmitter(), change = new EventEmitter()
-  const box = { value: '', placeholder: '', prompt: undefined, title: undefined, password: false, buttons: [], enabled: true, busy: false, onDidAccept: accept.event, onDidHide: hide.event, onDidChangeValue: change.event, onDidTriggerButton: never, show: () => setTimeout(async () => { const v = await showInputBox({ title: box.title, prompt: box.prompt, placeHolder: box.placeholder, value: box.value, password: box.password }); if (v !== undefined) { box.value = v; change.fire(v); accept.fire() } hide.fire() }, 0), hide() {}, dispose() {} }
-  return box
 }
 let nextProgress = 0
 async function withProgress(options, task) {
@@ -908,8 +1073,9 @@ const window = {
   activeNotebookEditor: undefined, visibleNotebookEditors: [], state: { focused: true, active: true }, tabGroups,
   get activeColorTheme() { return { kind: theme.kind === 'dark' ? 2 : 1 } },
   onDidChangeActiveTextEditor: ev.activeEditor.event, onDidChangeVisibleTextEditors: ev.visibleEditors.event, onDidChangeTextEditorSelection: ev.selection.event, onDidChangeWindowState: ev.windowState.event, onDidChangeActiveColorTheme: ev.theme.event,
+  registerTerminalLinkProvider: nothing, registerTerminalProfileProvider: nothing, registerFileDecorationProvider: nothing, registerWebviewPanelSerializer: nothing, onDidStartTerminalShellExecution: never, onDidEndTerminalShellExecution: never, onDidChangeActiveNotebookEditor: never, onDidChangeVisibleNotebookEditors: never, visibleNotebookEditors: [], onDidChangeTextEditorVisibleRanges: ev.visibleRanges.event, onDidChangeTextEditorOptions: ev.editorOptions.event, onDidChangeTextEditorViewColumn: ev.viewColumn.event,
   onDidOpenTerminal: ev.openTerminal.event, onDidCloseTerminal: ev.closeTerminal.event, onDidChangeActiveTerminal: ev.activeTerminal.event,
-  createTerminal, createOutputChannel, createStatusBarItem, createWebviewPanel, createQuickPick, createInputBox, showQuickPick, showInputBox, withProgress,
+  createTerminal, createStatusBarItem, createWebviewPanel, createQuickPick, createInputBox, showQuickPick, showInputBox, withProgress,
   showInformationMessage: showMessage('info'), showWarningMessage: showMessage('warning'), showErrorMessage: showMessage('error'),
   showWorkspaceFolderPick: async () => workspace.workspaceFolders?.[0],
   showOpenDialog: async (o = {}) => (await call('dialog/open', { title: o.title ?? o.openLabel, folders: !!o.canSelectFolders && !o.canSelectFiles, many: !!o.canSelectMany, filters: o.filters, folder: o.defaultUri?.fsPath }))?.map(p => Uri.file(p)),
@@ -917,16 +1083,16 @@ const window = {
   showTextDocument: async (target, options) => {
     const doc = target instanceof TextDocument ? target : await openDocument(target.uri ?? target)
     const selection = (typeof options === 'object' ? options : undefined)?.selection
-    if (doc.uri.scheme !== 'file') { await call('editor/text', { key: `extension-text:${doc.uri}`, name: path.basename(doc.uri.path) || 'Untitled', text: doc.getText() }); return new TextEditor(doc) }
+    if (doc.uri.scheme !== 'file') { await call('editor/text', { key: `extension-text:${doc.uri}`, name: path.basename(doc.uri.path) || 'Untitled', text: doc.getText() }); return editorOf(doc) }
     await call('editor/open', { path: realPath(doc.uri), selection })
-    if (editor?.document !== doc) { const e = new TextEditor(doc); if (selection) e._selections = [new Selection(selection.start, selection.end)]; return e }
-    return editor
+    const shown = editorOf(doc)
+    if (selection) shown._selections = [new Selection(selection.start, selection.end)]
+    return shown
   },
   setStatusBarMessage: (text, until) => { const key = `m${++nextItem}`; const gone = () => tell('status', { key }); tell('status', { key, text, alignment: 1 }); if (typeof until === 'number') setTimeout(gone, until); else until?.then?.(gone, gone); return new Disposable(gone) },
-  createTextEditorDecorationType: () => ({ key: `d${++nextItem}`, dispose() {} }),
-  registerWebviewViewProvider: (id, provider, options) => { const entry = { provider, options }; viewProviders.set(id, entry); viewWaiters.get(id)?.(entry); viewWaiters.delete(id); return new Disposable(() => viewProviders.delete(id)) },
+  createTextEditorDecorationType: options => { const key = `d${++nextItem}`; tell('decoration/type', { type: key, options: plainStyle(options) }); return { key, dispose: () => tell('decoration/type', { type: key }) } },
   registerUriHandler: handler => { uriHandler = handler; return new Disposable(() => { uriHandler = undefined }) },
-  createTreeView: (id, options) => { const view = treeView(id, options.treeDataProvider); return view },
+  createTreeView: (id, options) => treeView(id, options.treeDataProvider),
   registerTreeDataProvider: (id, provider) => treeView(id, provider)
 }
 let uriHandler
@@ -935,26 +1101,54 @@ handlers['window'] = ({ focused }) => { if (window.state.focused !== focused) { 
 // Lists: the app asks for the children of a node when it opens.
 const trees = new Map()
 function treeView(id, provider) {
-  const tree = { provider, nodes: new Map(), next: 0 }, visibility = new EventEmitter(), select = new EventEmitter()
+  const tree = { provider, nodes: new Map(), keys: new Map(), selection: [] }, on = Object.fromEntries(['visibility', 'selection', 'expand', 'collapse', 'check'].map(n => [n, new EventEmitter()]))
+  tree.on = on
   trees.set(id, tree)
   const off = provider.onDidChangeTreeData?.(() => tell('tree/changed', { id }))
   tell('tree/changed', { id })
-  let message, title
-  return { visible: true, selection: [], onDidChangeVisibility: visibility.event, onDidChangeSelection: select.event, onDidExpandElement: never, onDidCollapseElement: never, onDidChangeCheckboxState: never, get message() { return message }, set message(v) { message = v; tell('tree/message', { id, message: v ?? '' }) }, get title() { return title }, set title(v) { title = v }, badge: undefined, reveal: async () => {}, dispose: () => { off?.dispose?.(); trees.delete(id) } }
+  const fields = {}, field = name => ({ get: () => fields[name], set: v => { fields[name] = v; if (name === 'badge') tell('view/badge', { id, badge: v?.value ? v : null }); else tell('tree/text', { id, [name]: typeof v === 'string' ? v : v?.value ?? '' }) }, enumerable: true })
+  const reveal = async (element, options = {}) => {
+    const chain = []
+    for (let e = element; e !== undefined && e !== null; e = await provider.getParent?.(e)) chain.unshift(e)
+    let parent = null
+    const keys = []
+    for (const e of chain) { if (!tree.keys.has(e)) await handlers['tree/children']({ id, node: parent }); parent = tree.keys.get(e); if (!parent) return; keys.push(parent) }
+    tell('tree/reveal', { id, keys, select: options.select !== false, focus: !!options.focus, expand: !!options.expand })
+  }
+  const view = { visible: true, get selection() { return tree.selection }, onDidChangeVisibility: on.visibility.event, onDidChangeSelection: on.selection.event, onDidExpandElement: on.expand.event, onDidCollapseElement: on.collapse.event, onDidChangeCheckboxState: on.check.event, reveal, dispose: () => { off?.dispose?.(); if (trees.get(id) === tree) trees.delete(id) } }
+  return Object.defineProperties(view, { message: field('message'), title: field('title'), description: field('description'), badge: field('badge') })
 }
 handlers['tree/children'] = async ({ id, node }) => {
   const tree = trees.get(id)
   if (!tree) return []
-  if (node == null) tree.nodes.clear()
-  const children = await tree.provider.getChildren(node == null ? undefined : tree.nodes.get(node)) ?? []
+  const children = await tree.provider.getChildren(node == null ? undefined : tree.nodes.get(node)) ?? [], used = new Set()
   return Promise.all(children.map(async element => {
-    const item = await tree.provider.getTreeItem(element), key = String(++tree.next)
-    tree.nodes.set(key, element)
-    const label = typeof item.label === 'object' ? item.label?.label : item.label
-    return { key, label: label ?? (item.resourceUri ? path.basename(item.resourceUri.path) : ''), description: item.description === true ? '' : item.description, tooltip: item.tooltip?.value ?? item.tooltip, state: item.collapsibleState ?? 0, command: !!item.command, icon: item.iconPath?.id }
+    const item = await tree.provider.getTreeItem(element)
+    const label = (typeof item.label === 'object' ? item.label?.label : item.label) ?? (item.resourceUri ? path.basename(item.resourceUri.path) : '')
+    // The same name every time, so that what was open stays open when the list changes.
+    let key = item.id ? `#${item.id}` : `${node ?? ''}/${label}`
+    while (used.has(key)) key += '+'
+    used.add(key)
+    tree.nodes.set(key, element); tree.keys.set(element, key)
+    const icon = item.iconPath, dark = icon?.dark ?? icon
+    return {
+      key, label, description: item.description === true ? '' : item.description, tooltip: item.tooltip?.value ?? item.tooltip, state: item.collapsibleState ?? 0, command: !!item.command, context: item.contextValue, checked: typeof item.checkboxState === 'object' ? !!item.checkboxState.state : item.checkboxState === undefined ? undefined : !!item.checkboxState,
+      icon: icon?.id, color: icon?.color?.id, picture: dark && !dark.id ? pictureUrl(dark) : undefined, file: item.resourceUri && (!icon || /^(file|folder)$/.test(icon.id)) ? path.basename(item.resourceUri.path) : undefined
+    }
   }))
 }
-handlers['tree/run'] = async ({ id, node }) => { const tree = trees.get(id), element = tree?.nodes.get(node); const item = element !== undefined && await tree.provider.getTreeItem(element); if (item?.command) return void commands.executeCommand(item.command.command, ...(item.command.arguments ?? [])).catch(err => log(err?.stack ?? err)) }
+handlers['tree/run'] = async ({ id, node }) => {
+  const tree = trees.get(id), element = tree?.nodes.get(node)
+  if (element === undefined) return
+  tree.selection = [element]; tree.on.selection.fire({ selection: tree.selection })
+  let item = await tree.provider.getTreeItem(element)
+  if (!item.command && tree.provider.resolveTreeItem) item = await tree.provider.resolveTreeItem(item, element, noToken()) ?? item
+  if (item?.command) commands.executeCommand(item.command.command, ...(item.command.arguments ?? [])).catch(err => log(err?.stack ?? err))
+}
+/** One of the buttons or menu entries of a line: its command gets the line's element. */
+handlers['tree/command'] = ({ id, node, command }) => { const element = trees.get(id)?.nodes.get(node); void commands.executeCommand(command, element, undefined).catch(err => { log(err?.stack ?? err); void window.showErrorMessage(String(err?.message ?? err)) }) }
+handlers['tree/opened'] = ({ id, node, open }) => { const tree = trees.get(id), element = tree?.nodes.get(node); if (element !== undefined) tree.on[open ? 'expand' : 'collapse'].fire({ element }) }
+handlers['tree/check'] = ({ id, node, checked }) => { const tree = trees.get(id), element = tree?.nodes.get(node); if (element !== undefined) tree.on.check.fire({ items: [[element, checked ? 1 : 0]] }) }
 
 const workspace = {
   fs: vscodeFs, workspaceFolders: undefined, workspaceFile: undefined, isTrusted: true, notebookDocuments: [], trustedDomains: [],
@@ -986,7 +1180,8 @@ const workspace = {
   registerTextDocumentContentProvider: (scheme, provider) => { contentProviders.set(scheme, provider); return new Disposable(() => contentProviders.delete(scheme)) },
   registerFileSystemProvider: (scheme, provider) => { fileProviders.set(scheme, provider); return new Disposable(() => fileProviders.delete(scheme)) },
   updateWorkspaceFolders: () => false,
-  onDidOpenTextDocument: ev.openDoc.event, onDidCloseTextDocument: ev.closeDoc.event, onDidChangeTextDocument: ev.changeDoc.event, onDidSaveTextDocument: ev.saveDoc.event, onWillSaveTextDocument: never,
+  onDidOpenTextDocument: ev.openDoc.event, onDidCloseTextDocument: ev.closeDoc.event, onDidChangeTextDocument: ev.changeDoc.event, onDidSaveTextDocument: ev.saveDoc.event, onWillSaveTextDocument: ev.willSave.event, onWillCreateFiles: never, onWillRenameFiles: never, onWillDeleteFiles: never, onDidGrantWorkspaceTrust: never,
+  onDidOpenNotebookDocument: never, onDidCloseNotebookDocument: never, onDidChangeNotebookDocument: never, onDidSaveNotebookDocument: never, notebookDocuments: [], registerPortAttributesProvider: nothing,
   onDidChangeConfiguration: ev.configuration.event, onDidChangeWorkspaceFolders: ev.folders.event, onDidCreateFiles: ev.createFiles.event, onDidDeleteFiles: ev.deleteFiles.event, onDidRenameFiles: ev.renameFiles.event
 }
 
@@ -1012,20 +1207,23 @@ handlers['diagnostics'] = ({ items }) => {
   problems = items
   ev.diagnostics.fire({ uris: [...uris.values()] })
 }
-const own = new Map()
+/** What the extensions of this process have found, whole: the editor only gives back a part. */
+const collections = new Set()
 const languages = {
-  getLanguages: async () => [...new Set(Object.values(LANGUAGES))],
-  setTextDocumentLanguage: async (doc, id) => { doc.languageId = id; return doc },
-  match: (selector, doc) => [selector].flat().some(s => typeof s === 'string' ? s === '*' || s === doc.languageId : (!s.language || s.language === doc.languageId || s.language === '*') && (!s.scheme || s.scheme === doc.uri.scheme) && (!s.pattern || patternOf(s.pattern).test.test(workspace.asRelativePath(doc.uri)))) ? 10 : 0,
+  getLanguages: async () => [...new Set([LANGUAGES, contributed.endings, contributed.names].flatMap(Object.values))],
+  setTextDocumentLanguage: async (doc, id) => { if (doc.languageId === id) return doc; ev.closeDoc.fire(doc); doc.languageId = id; ev.openDoc.fire(doc); if (doc.shown) tell('document/language', { path: realPath(doc.uri), language: id }); return doc },
+  match: (selector, doc) => [selector].flat().some(s => typeof s === 'string' ? s === '*' || s === doc.languageId : (!s.language || s.language === doc.languageId || s.language === '*') && (!s.scheme || s.scheme === '*' || s.scheme === doc.uri.scheme) && (!s.pattern || patternOf(s.pattern).test.test(workspace.asRelativePath(doc.uri)))) ? 10 : 0,
   getDiagnostics: uri => {
     const all = new Map()
-    for (const i of problems) { const u = Uri.file(i.path), key = docKey(u); if (!all.has(key)) all.set(key, [u, []]); all.get(key)[1].push(Object.assign(new plainClasses.Diagnostic(toRange(i.range), i.message, i.severity), { source: i.source, code: i.code })) }
+    for (const items of collections) for (const [u, found] of items.values()) if (found.length) { const key = docKey(u); if (!all.has(key)) all.set(key, [u, []]); all.get(key)[1].push(...found) }
+    for (const i of problems) { if (i.own) continue; const u = Uri.file(i.path), key = docKey(u); if (!all.has(key)) all.set(key, [u, []]); all.get(key)[1].push(Object.assign(new plainClasses.Diagnostic(toRange(i.range), i.message, i.severity), { source: i.source, code: i.code })) }
     return uri ? all.get(docKey(uri))?.[1] ?? [] : [...all.values()]
   },
   onDidChangeDiagnostics: ev.diagnostics.event,
   createDiagnosticCollection: name => {
     const items = new Map(), id = `${++nextItem}`
-    const update = uri => { own.set(id, items); if (uri.scheme === 'file') tell('diagnostics', { owner: `${name ?? id}`, path: uri.fsPath, items: (items.get(docKey(uri))?.[1] ?? []).map(d => ({ range: d.range, message: d.message, severity: d.severity, source: d.source })) }) }
+    collections.add(items)
+    const update = uri => { if (uri.scheme === 'file') tell('diagnostics', { owner: `${name ?? id}`, path: realPath(uri), items: (items.get(docKey(uri))?.[1] ?? []).map(d => ({ range: d.range, message: d.message, severity: d.severity, source: d.source, code: typeof d.code === 'object' ? String(d.code?.value ?? '') : d.code === undefined ? undefined : String(d.code), tags: d.tags })) }) }
     const collection = { name, set: (uri, list) => { if (!Uri.isUri(uri)) { for (const [u, l] of uri) collection.set(u, l); return } items.set(docKey(uri), [uri, list ?? []]); update(uri) }, delete: uri => { items.delete(docKey(uri)); update(uri) }, clear: () => { const all = [...items.values()]; items.clear(); all.forEach(([u]) => update(u)) }, get: uri => items.get(docKey(uri))?.[1], has: uri => items.has(docKey(uri)), forEach: f => items.forEach(([u, l]) => f(u, l, collection)), dispose: () => collection.clear(), get size() { return items.size }, [Symbol.iterator]: () => items.values() }
     return collection
   },
@@ -1044,73 +1242,146 @@ const complete = (name, target) => new Proxy(target, {
   }
 })
 
-const vscode = complete('vscode', {
-  version: '1.120.0', Disposable, EventEmitter, CancellationTokenSource, Uri, Position, Range, Selection, FileSystemError, TextEdit, WorkspaceEdit, MarkdownString, SnippetString, ThemeIcon, RelativePattern, ...plainClasses, ...enums,
-  commands, env: complete('env', env), window: complete('window', window), workspace: complete('workspace', workspace), languages: complete('languages', languages),
-  extensions: { get all() { return [extension] }, getExtension: id => id.toLowerCase() === extension.id.toLowerCase() ? extension : undefined, onDidChange: never },
-  l10n: { t: (message, ...args) => { const [text, values] = typeof message === 'object' ? [message.message, message.args ?? []] : [message, args]; const from = values.length === 1 && typeof values[0] === 'object' ? values[0] : values; return text.replace(/\{(\w+)\}/g, (all, k) => from[k] ?? all) }, bundle: undefined, uri: undefined },
-  comments: { createCommentController: (id, label) => ({ id, label, createCommentThread: (uri, range, comments) => ({ uri, range, comments, dispose() {} }), dispose() {} }) },
-  authentication: { getSession: async () => undefined, getAccounts: async () => [], onDidChangeSessions: never, registerAuthenticationProvider: () => new Disposable() },
-  lm: complete('lm', { selectChatModels: async () => [], tools: [] }), chat: complete('chat', {}), scm: complete('scm', {}), debug: complete('debug', { activeDebugSession: undefined, breakpoints: [] }), tasks: complete('tasks', { taskExecutions: [], fetchTasks: async () => [] }), tests: complete('tests', {}), notebooks: complete('notebooks', {})
-})
+const comments = { createCommentController: (id, label) => ({ id, label, createCommentThread: (uri, range, found) => ({ uri, range, comments: found, dispose() {} }), dispose() {} }) }
+/** Shared by the files next to this one, which add what they define. */
+const bag = {
+  tell, call, handlers, log, commands, builtIn, registered, docs, docKey, realPath, samePath, openDocument, setText, applyEdits, optionsOf, languages, classes: { ...plainClasses, ...enums }, exts, ev, never, noToken, nothing, terminals, createTerminal, createWebview, webviews, panels, contentProviders, plainArgs, pictureUrl, readJson, saveJson, glob,
+  Disposable, EventEmitter, CancellationTokenSource, Position, Range, Uri, SnippetString, workspace, window, env, getConfiguration, root, activate, get editor() { return editor }, get primary() { return primary }, get init() { return init }
+}
+for (const part of ['languages', 'debug', 'git', 'workbench']) require(`./${part}.cjs`)(bag)
+
+/** The \`vscode\` module as one extension sees it. */
+function apiFor(ext) {
+  const mine = (base, own) => Object.assign(Object.create(base), own)
+  return complete('vscode', {
+    version: '1.120.0', Disposable, EventEmitter, CancellationTokenSource, Uri, Position, Range, Selection, FileSystemError, TextEdit, WorkspaceEdit, MarkdownString, SnippetString, ThemeIcon, RelativePattern, ...plainClasses, ...enums,
+    commands: complete('commands', commands), env: complete('env', env), languages: complete('languages', languages),
+    window: complete('window', mine(window, {
+      createOutputChannel: (name, options) => createOutputChannel(ext, name, options),
+      showInformationMessage: showMessage('info', ext), showWarningMessage: showMessage('warning', ext), showErrorMessage: showMessage('error', ext),
+      registerWebviewViewProvider: (id, provider, options) => { const entry = { provider, options, ext }; viewProviders.set(id, entry); viewWaiters.get(id)?.(entry); viewWaiters.delete(id); return new Disposable(() => viewProviders.delete(id)) }
+    })),
+    workspace: complete('workspace', mine(workspace, { getConfiguration: (section, scope) => getConfiguration(section, scope, ext) })),
+    extensions: {
+      get all() { return [...[...exts.values()].map(e => e.extension), bag.gitExtension] }, onDidChange: never,
+      getExtension: id => { const key = String(id).toLowerCase(); return key === 'vscode.git' ? bag.gitExtension : exts.get(key)?.extension }
+    },
+    l10n: { t: (message, ...args) => { const [source, values] = typeof message === 'object' ? [message.message, message.args ?? []] : [message, args]; const found = ext.bundle?.[source] ?? source, text = found.message ?? found, from = values.length === 1 && typeof values[0] === 'object' ? values[0] : values; return text.replace(/\{(\w+)\}/g, (all, k) => from[k] ?? all) }, get bundle() { return ext.bundle }, uri: undefined },
+    comments, authentication: bag.authentication, debug: complete('debug', bag.debug), tasks: complete('tasks', bag.tasks), scm: complete('scm', bag.scm), tests: complete('tests', bag.tests),
+    lm: complete('lm', { selectChatModels: async () => [], tools: [] }), chat: complete('chat', {}), notebooks: complete('notebooks', {})
+  })
+}
 
 // ───────────────────────────── Start ─────────────────────────────
 
+/** The extension that a file belongs to. */
+const extensionOf = name => { const p = samePath(name ?? ''); return [...exts.values()].find(e => within(p, samePath(e.path)) || within(p, samePath(e.realDir))) ?? primary }
 const load = Module._load
-Module._load = function (request, ...rest) { return request === 'vscode' ? vscode : load.call(this, request, ...rest) }
+Module._load = function (request, parent, ...rest) { return request === 'vscode' ? extensionOf(parent?.filename).api : load.call(this, request, parent, ...rest) }
 
-handlers['start'] = async params => {
-  init = params
-  dataDir = params.dataDir
-  await fsp.mkdir(dataDir, { recursive: true })
-  logFile = file('extension.log')
-  fs.rmSync(logFile, { force: true })
-  manifest = JSON.parse(await fsp.readFile(path.join(params.extensionPath, 'package.json'), 'utf8'))
-  settingsFile = file('settings.json')
-  for (const part of [manifest.contributes?.configuration ?? []].flat()) for (const [key, value] of Object.entries(part.properties ?? {})) defaults[key] = value.default ?? { boolean: false, string: '', number: 0, integer: 0, array: [], object: {} }[value.type]
-  userSettings = await readJson(settingsFile, null) ?? {}
-  if (!fs.existsSync(settingsFile)) await saveJson(settingsFile, userSettings)
-  saved = { global: {}, workspace: {}, ...await readJson(file('state.json'), {}) }
-  if (params.workspace) workspace.workspaceFolders = [{ uri: Uri.file(params.workspace), name: path.basename(params.workspace) || params.workspace, index: 0 }]
-  env.language = params.language
-  env.machineId = saved.machine ??= crypto.randomBytes(32).toString('hex')
-  theme = params.theme
-  await new Promise((resolve, reject) => server.once('error', reject).listen(0, '127.0.0.1', resolve))
-  port = server.address().port
-  handlers.documents(params)
+/** The same for extensions written as ES modules, whose imports don't go through `require`. */
+function serveImports() {
+  globalThis.__vscodeFor = url => extensionOf(fileURLToPath(url)).api
+  const names = Object.keys(primary.api).filter(n => /^[A-Za-z_$][\w$]*$/.test(n))
+  const resolve = `(specifier, context, next) => specifier === 'vscode' ? { url: 'codegravity-vscode:' + encodeURIComponent(context.parentURL), shortCircuit: true } : next(specifier, context)`
+  const source = `const v = globalThis.__vscodeFor(decodeURIComponent(new URL(import.meta.url).pathname)); export default v; export const { ${names.join(', ')} } = v`
+  const loader = `(url, context, next) => url.startsWith('codegravity-vscode:') ? { format: 'module', source: ${JSON.stringify(source)}, shortCircuit: true } : next(url, context)`
+  if (Module.registerHooks) Module.registerHooks({ resolve: (0, eval)(resolve), load: (0, eval)(loader) })
+  else Module.register('data:text/javascript,' + encodeURIComponent(`export const resolve = ${resolve}; export const load = ${loader}`))
+}
 
-  const save = () => saveJson(file('state.json'), saved), extensionUri = Uri.file(params.extensionPath)
+const memory = (ext, params) => {
   const workspaceKey = params.workspace ? crypto.createHash('sha1').update(samePath(params.workspace)).digest('hex') : 'none'
-  const workspaceDir = file(`workspace-${workspaceKey.slice(0, 12)}`), globalDir = file('global'), logDir = file('logs')
-  for (const dir of [workspaceDir, globalDir, logDir]) await fsp.mkdir(dir, { recursive: true })
+  const workspaceDir = ext.file(`workspace-${workspaceKey.slice(0, 12)}`), globalDir = ext.file('global'), logDir = ext.file('logs'), extensionUri = Uri.file(ext.path)
+  for (const dir of [workspaceDir, globalDir, logDir]) fs.mkdirSync(dir, { recursive: true })
   const secretsChanged = new EventEmitter()
-  const context = {
-    subscriptions: [], extensionPath: params.extensionPath, extensionUri, extensionMode: 1, asAbsolutePath: p => path.join(params.extensionPath, p),
-    globalState: memento(saved.global, save), workspaceState: memento(saved.workspace[workspaceKey] ??= {}, save),
+  return {
+    subscriptions: [], extension: ext.extension, extensionPath: ext.path, extensionUri, extensionMode: 1, asAbsolutePath: p => path.join(ext.path, p),
+    globalState: memento(ext.saved.global, ext.save), workspaceState: memento(ext.saved.workspace[workspaceKey] ??= {}, ext.save),
     globalStorageUri: Uri.file(globalDir), globalStoragePath: globalDir, storageUri: Uri.file(workspaceDir), storagePath: workspaceDir, logUri: Uri.file(logDir), logPath: logDir,
     // Encrypted by the app the same way as its own API keys.
     secrets: {
-      keys: async () => Object.keys(saved.secrets ?? {}),
-      get: async key => saved.secrets?.[key] === undefined ? undefined : await call('secret/open', { value: saved.secrets[key] }) ?? undefined,
-      store: async (key, value) => { const closed = await call('secret/close', { value }); (saved.secrets ??= {})[key] = closed; await save(); secretsChanged.fire({ key }) },
-      delete: async key => { delete saved.secrets?.[key]; await save(); secretsChanged.fire({ key }) },
+      keys: async () => Object.keys(ext.saved.secrets ?? {}),
+      get: async key => ext.saved.secrets?.[key] === undefined ? undefined : await call('secret/open', { value: ext.saved.secrets[key] }) ?? undefined,
+      store: async (key, value) => { const closed = await call('secret/close', { value }); (ext.saved.secrets ??= {})[key] = closed; await ext.save(); secretsChanged.fire({ key }) },
+      delete: async key => { delete ext.saved.secrets?.[key]; await ext.save(); secretsChanged.fire({ key }) },
       onDidChange: secretsChanged.event
     },
     environmentVariableCollection: terminalVariables(),
     languageModelAccessInformation: { onDidChange: never, canSendRequest: () => undefined }
   }
-  extension = { id: params.id, extensionUri, extensionPath: params.extensionPath, isActive: false, packageJSON: manifest, extensionKind: 1, exports: undefined, activate: async () => extension.exports }
-  context.extension = extension
-  configurationChanged([])
-  watchSettings()
-
-  let main = path.resolve(params.extensionPath, manifest.main)
-  if (!fs.existsSync(main) && fs.existsSync(main + '.js')) main += '.js'
-  const loaded = /\.mjs$/.test(main) || (manifest.type === 'module' && !/\.cjs$/.test(main)) ? await import(pathToFileURL(main)) : require(main)
-  extension.exports = await (loaded.activate ?? loaded.default?.activate)?.(context)
-  extension.isActive = true
-  const stop = async () => { try { await (loaded.deactivate ?? loaded.default?.deactivate)?.() } catch (err) { log(err?.stack ?? err) } context.subscriptions.forEach(s => { try { s?.dispose?.() } catch { /* leaving anyway */ } }) }
-  handlers['stop'] = async () => { await Promise.race([stop(), new Promise(r => setTimeout(r, 1500))]) }
-  log(`active on Node ${process.version}, ${os.platform()}`)
-  return { commands: [...registered.keys()] }
 }
+
+async function prepare({ id, path: extensionPath, dir, name }, params) {
+  const ext = { id, name, path: extensionPath, dir, settingsFile: path.join(dir, 'settings.json'), file: n => path.join(dir, n), declared: {} }
+  ext.realDir = await fsp.realpath(extensionPath)
+  ext.manifest = JSON.parse((await fsp.readFile(path.join(extensionPath, 'package.json'), 'utf8')).replace(/^﻿/, ''))
+  await fsp.mkdir(dir, { recursive: true })
+  const contributes = ext.manifest.contributes ?? {}
+  for (const part of [contributes.configuration ?? []].flat()) for (const [key, value] of Object.entries(part.properties ?? {})) ext.declared[key] = value.default !== undefined ? value.default : { boolean: false, string: '', number: 0, integer: 0, array: [], object: {} }[[value.type].flat()[0]] ?? null
+  Object.assign(defaults, ext.declared)
+  ext.settings = await readJson(ext.settingsFile, null) ?? {}
+  if (!fs.existsSync(ext.settingsFile)) await saveJson(ext.settingsFile, ext.settings)
+  ext.saved = { global: {}, workspace: {}, ...await readJson(ext.file('state.json'), {}) }
+  ext.save = () => saveJson(ext.file('state.json'), ext.saved)
+  if (typeof ext.manifest.l10n === 'string') ext.bundle = await readJson(path.join(extensionPath, ext.manifest.l10n, `bundle.l10n.${{ zh: 'zh-cn', pt: 'pt-br' }[params.language] ?? params.language}.json`), undefined)
+  ext.extension = { id, extensionUri: Uri.file(extensionPath), extensionPath, isActive: false, packageJSON: Object.assign({ id, isBuiltin: false }, ext.manifest), extensionKind: 1, exports: undefined, activate: () => activate(ext) }
+  exts.set(id.toLowerCase(), ext)
+  return ext
+}
+
+handlers['start'] = async params => {
+  init = params
+  contributed = params.languages
+  if (params.workspace) workspace.workspaceFolders = [{ uri: Uri.file(params.workspace), name: path.basename(params.workspace) || params.workspace, index: 0 }]
+  env.language = params.language
+  process.env.VSCODE_NLS_CONFIG = JSON.stringify({ locale: params.language, osLocale: params.language, availableLanguages: {} })
+  process.env.VSCODE_PID ??= String(process.ppid)
+  theme = params.theme
+  for (const e of params.extensions) { const ext = await prepare(e, params); primary ??= ext }
+  for (const ext of exts.values()) for (const [key, value] of Object.entries(ext.manifest.contributes?.configurationDefaults ?? {})) defaults[key] = key.startsWith('[') ? { ...defaults[key], ...value } : value
+  gatherSettings()
+  logFile = primary.file('extension.log')
+  fs.rmSync(logFile, { force: true })
+  env.machineId = primary.saved.machine ??= crypto.randomBytes(32).toString('hex')
+  await new Promise((resolve, reject) => server.once('error', reject).listen(0, '127.0.0.1', resolve))
+  port = server.address().port
+  handlers.documents(params)
+  for (const ext of exts.values()) { ext.api = apiFor(ext); watchSettings(ext) }
+  serveImports()
+  configurationChanged([])
+  // Newer versions of Node don't bring it any more, and old libraries still count on it.
+  require('buffer').SlowBuffer ??= Buffer
+  log(`Node ${process.version}, ${os.platform()}`)
+}
+
+/** Starts an extension, after the ones it needs. Once: later calls wait for the same start. */
+function activate(ext, asking = new Set()) {
+  return ext.activation ??= (async () => {
+    asking.add(ext)
+    for (const id of ext.manifest.extensionDependencies ?? []) {
+      const needed = exts.get(String(id).toLowerCase())
+      if (needed && !asking.has(needed)) await activate(needed, asking).catch(err => log(`${needed.id}, needed by ${ext.id}: ${err?.message ?? err}`))
+    }
+    if (ext.manifest.main) {
+      const context = ext.context = memory(ext, init)
+      let main = path.resolve(ext.path, ext.manifest.main)
+      if (!fs.existsSync(main) || fs.statSync(main).isDirectory()) main = require.resolve(main)
+      const loaded = /\.mjs$/.test(main) || (ext.manifest.type === 'module' && !/\.cjs$/.test(main)) ? await import(pathToFileURL(main)) : require(main)
+      ext.deactivate = loaded.deactivate ?? loaded.default?.deactivate
+      ext.extension.exports = await (loaded.activate ?? loaded.default?.activate)?.(context)
+    }
+    ext.extension.isActive = true
+    log(`${ext.id} is active`)
+    return ext.extension.exports
+  })()
+}
+handlers['activate'] = async ({ id }) => {
+  // Some give up without saying why, after telling the user in a message of their own.
+  try { await activate(exts.get(id.toLowerCase())) } catch (err) { log(`${id}: ${err?.stack ?? err}`); throw err ?? new Error('t:extensions.gaveUp') }
+}
+async function stop(ext) {
+  try { await ext.deactivate?.() } catch (err) { log(err?.stack ?? err) }
+  ext.context?.subscriptions.forEach(s => { try { s?.dispose?.() } catch { /* leaving anyway */ } })
+}
+handlers['stop'] = async () => { await Promise.race([Promise.all([...exts.values()].map(stop)), new Promise(r => setTimeout(r, 1500))]) }

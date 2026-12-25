@@ -18,6 +18,8 @@ fs.writeFileSync(path.join(ws, 'doc.pdf'), pdf, 'latin1')
 const app = await launch('ui', 9331, { username: 'test', nickname: '', workspacePath: ws, provider: 'claude', model: 'claude-opus-5-5', theme: 'dark', language: 'es', paidTier: {}, modelStatus: {} })
 const { js, until, key, type, click } = app
 const editorText = `document.querySelector('.monaco-editor .view-lines')?.innerText.replace(/\\u00a0/g,' ')`
+// The settings on disk, once they are as expected or after five seconds.
+const settings = async ready => { for (let i = 0; ; i++) { const c = JSON.parse(fs.readFileSync(path.join(app.cfg, 'config.json'))); if (ready(c) || i > 50) return c; await sleep(100) } }
 try {
   check('app opens on the editor', await until(`document.body.innerText.includes('a.ts')`, 15000))
   await sleep(1500)
@@ -25,14 +27,13 @@ try {
   // --- models, no API key ---
   const picker = await until(`[...document.querySelectorAll('button')].map(b => b.innerText).find(t => /OPUS/i.test(t))`, 15000)
   check('model saved by an older version moves to Opus 5.6', /5\.6/.test(picker ?? ''), picker)
-  check('and is persisted', JSON.parse(fs.readFileSync(path.join(app.cfg, 'config.json'))).model === 'claude-opus-5-6')
+  check('and is persisted', (await settings(c => c.model === 'claude-opus-5-6')).model === 'claude-opus-5-6')
   await js(`[...document.querySelectorAll('button')].find(b => /OPUS/i.test(b.innerText)).click()`)
   const list = await until(`(() => { const l = [...document.querySelectorAll('.max-h-72 button')].map(b => b.innerText.trim()); return l.length > 3 && l })()`)
   check('list is newest first', list?.[0] === 'Claude Opus 5.6', (list ?? []).slice(0, 5))
   await app.shot('shot-models.png')
   await js(`[...document.querySelectorAll('.max-h-72 button')].find(b => b.innerText.trim() === 'Claude Sonnet 5.6').click()`)
-  await sleep(300)
-  const saved = JSON.parse(fs.readFileSync(path.join(app.cfg, 'config.json')))
+  const saved = await settings(c => c.modelAuto === false)
   check('a hand-picked model is remembered as such', saved.model === 'claude-sonnet-5-6' && saved.modelAuto === false, [saved.model, saved.modelAuto])
 
   // --- editor: one undo history per file ---

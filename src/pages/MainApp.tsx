@@ -1,3 +1,4 @@
+import { lazy, Suspense, useEffect, useRef } from 'react'
 import { useSettingsStore } from '@/stores/settingsStore'
 import { useEditorStore } from '@/stores/editorStore'
 import { useExplorerStore } from '@/stores/explorerStore'
@@ -22,7 +23,14 @@ import MenuBar from '@/components/MenuBar'
 import InputDialog from '@/components/InputDialog'
 import ExtensionTerminal from '@/components/ExtensionTerminal'
 import { ContainerStack, PanelTabs, useContainers } from '@/components/ExtensionViews'
+import TestsPanel from '@/components/TestsPanel'
+import { loadMonacoPane } from '@/lib/loadMonaco'
+import { useExtensionsStore } from '@/stores/extensionsStore'
 import { useHostsStore } from '@/extensions/host'
+
+// They bring the code editor with them.
+const DebugPanel = lazy(() => loadMonacoPane().then(() => import('@/components/DebugPanel')))
+const DebugConsole = lazy(() => loadMonacoPane().then(() => import('@/components/DebugPanel')).then(m => ({ default: m.DebugConsole })))
 
 function LeftSidebar({ panel }: { panel: string }) {
   switch (panel) {
@@ -31,8 +39,18 @@ function LeftSidebar({ panel }: { panel: string }) {
     case 'agentRecord': return <AgentRecordPanel />
     case 'git':        return <GitPanel />
     case 'extensions': return <ExtensionsPanel />
+    case 'debug':      return <Suspense><DebugPanel /></Suspense>
+    case 'tests':      return <TestsPanel />
     default:           return null
   }
+}
+
+/** What an extension prints, always at its end unless the user has gone up to read. */
+function Output({ text }: { text: string }) {
+  const box = useRef<HTMLPreElement>(null)
+  const atEnd = useRef(true)
+  useEffect(() => { if (atEnd.current && box.current) box.current.scrollTop = box.current.scrollHeight }, [text])
+  return <pre ref={box} data-panel="output" onScroll={e => { const b = e.currentTarget; atEnd.current = b.scrollHeight - b.scrollTop - b.clientHeight < 20 }} className="flex-1 min-h-0 overflow-auto px-3 py-2 font-mono text-xs text-fg-primary whitespace-pre-wrap break-words select-text">{text.replace(/\x1b\[[\d;]*m/g, '')}</pre>
 }
 
 /** The terminal and, next to it, what extensions add below: their panels and the terminals they open. */
@@ -40,21 +58,28 @@ function BottomPanel() {
   const t = useT()
   const containers = useContainers('bottom')
   const terminals  = useHostsStore(s => s.terminals)
+  const outputs    = useHostsStore(s => s.outputs)
   const wanted     = useEditorStore(s => s.bottomView)
+  const debuggers  = useExtensionsStore(s => s.installed.some(e => e.code && e.contributes.debuggers))
   const show = (bottomView: string) => useEditorStore.setState({ bottomView })
   const tabs = [
     { key: '', label: t('terminal.title') },
-    ...terminals.map(s => ({ key: `terminal:${s.id}`, label: s.name, onClose: () => window.codegravity.terminalDispose(s.id) })),
+    ...(debuggers ? [{ key: 'debug-console', label: t('debug.console') }] : []),
+    ...outputs.map(o => ({ key: `output:${o.key}`, label: o.name, onClose: () => useHostsStore.setState(s => ({ outputs: s.outputs.filter(x => x !== o && x.key !== o.key) })) })),
+    ...terminals.map(s => ({ key: `terminal:${s.id}`, label: s.name, onClose: s.close })),
     ...containers.map(c => ({ key: c.key, label: c.title }))
   ]
   const active = tabs.some(tab => tab.key === wanted) ? wanted : ''
+  const output  = outputs.find(o => `output:${o.key}` === active)
   const session = terminals.find(s => `terminal:${s.id}` === active)
   return (
     <div className="flex flex-col h-full min-h-0">
       {tabs.length > 1 && <PanelTabs tabs={tabs} active={active} onPick={show} />}
       <div className="flex-1 min-h-0" hidden={active !== ''}><Terminal /></div>
+      {active === 'debug-console' && <div className="flex-1 min-h-0"><Suspense><DebugConsole /></Suspense></div>}
+      {output && <Output text={output.text} />}
       {session && <ExtensionTerminal key={session.id} session={session} />}
-      <div className="flex-1 min-h-0" hidden={!active || !!session}><ContainerStack containers={containers} active={active} /></div>
+      <div className="flex-1 min-h-0" hidden={!active || !!session || !!output || active === 'debug-console'}><ContainerStack containers={containers} active={active} /></div>
     </div>
   )
 }

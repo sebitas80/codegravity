@@ -6,7 +6,10 @@ import { useEditorStore, type OpenFile, type EditorPane as PaneId } from '@/stor
 import { useMonacoTheme } from '@/extensions/useMonacoTheme'
 import { startSnippets } from '@/extensions/snippets'
 import { startLanguageServers } from '@/lsp/client'
+import { startDebugger } from '@/extensions/debug'
 import { startEditorBridge } from '@/extensions/editorBridge'
+import { startGrammars } from '@/extensions/grammars'
+import { useLanguageStore } from '@/extensions/languageIds'
 import { getMonacoLanguage } from '@/lib/monacoLanguage'
 import { registerEditor } from '@/lib/monacoRef'
 
@@ -31,9 +34,11 @@ useEditorStore.subscribe(state => {
   })
 })
 
+startGrammars()
 startSnippets()
 startLanguageServers()
 startEditorBridge()
+startDebugger()
 
 export default function MonacoPane({ file, pane }: { file: OpenFile; pane: PaneId }) {
   const setFileContent   = useEditorStore(s => s.setFileContent)
@@ -41,6 +46,7 @@ export default function MonacoPane({ file, pane }: { file: OpenFile; pane: PaneI
   const setPendingReveal = useEditorStore(s => s.setPendingReveal)
   const setActivePane    = useEditorStore(s => s.setActivePane)
   const theme = useMonacoTheme()
+  useLanguageStore(s => s.version)
 
   const editorRef = useRef<monacoEditor.IStandaloneCodeEditor | null>(null)
   const [ready, setReady] = useState(false)
@@ -76,7 +82,7 @@ export default function MonacoPane({ file, pane }: { file: OpenFile; pane: PaneI
       height="100%"
       path={modelUri(file.path)}
       keepCurrentModel
-      language={getMonacoLanguage(file.name)}
+      language={getMonacoLanguage(file.path)}
       value={file.content}
       theme={theme}
       onChange={value => setFileContent(file.path, value ?? '')}
@@ -94,7 +100,10 @@ export default function MonacoPane({ file, pane }: { file: OpenFile; pane: PaneI
         minimap: { enabled: true },
         automaticLayout: true,
         readOnly: file.readOnly,
-        scrollBeyondLastLine: false
+        scrollBeyondLastLine: false,
+        glyphMargin: true,
+        'semanticHighlighting.enabled': true,
+        inlineSuggest: { enabled: true }
       }}
     />
   )
