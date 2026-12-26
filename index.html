@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CodeGravity</title>
+<meta name="description" content="A fast, open-source code editor for Windows, macOS and Linux with an AI agent that works with 14 providers and your local models.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="CodeGravity">
+<meta property="og:description" content="The code editor with an AI agent that finishes the job.">
+<meta property="og:type" content="website">
+<!-- These need the page's whole address: change it in the four places if it is published elsewhere. -->
+<link rel="canonical" href="https://sebitas80.github.io/codegravity/">
+<meta property="og:url" content="https://sebitas80.github.io/codegravity/">
+<meta property="og:image" content="https://sebitas80.github.io/codegravity/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CodeGravity, with its code, its terminal and its agent">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sebitas80.github.io/codegravity/img/og.png">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#agent" data-es="Saltar al contenido">Skip to content</a>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <nav>
+    <a class="brand" href="#top"><img src="img/icon.png" alt="" width="26" height="26">CodeGravity</a>
+    <div class="links">
+      <a href="#agent" data-es="Agente">Agent</a>
+      <a href="#models" data-es="Modelos">Models</a>
+      <a href="#speed" data-es="Rendimiento">Performance</a>
+      <a href="#more" data-es="Funciones">Features</a>
+    </div>
+    <button id="lang" type="button" aria-label="Cambiar a español">ES</button>
+    <a class="btn small" data-download href="https://github.com/sebitas80/codegravity/releases/latest" data-es="Descargar">Download</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero">
+    <img class="fallback" src="img/icon.png" alt="" width="300" height="300">
+    <div class="hero-copy">
+      <h1>CodeGravity</h1>
+      <p class="lead" data-es="El editor de código con un agente de IA que termina el trabajo.">The code editor with an AI agent that finishes the job.</p>
+      <div class="cta">
+        <a class="btn" data-download href="https://github.com/sebitas80/codegravity/releases/latest" data-os data-es="Descargar para Windows">Download for Windows</a>
+        <a class="more" href="https://github.com/sebitas80/codegravity" data-es="Ver en GitHub">View on GitHub</a>
+      </div>
+      <p class="fine" data-es="Gratis y de código abierto. Para Windows, macOS y Linux.">Free and open source. For Windows, macOS and Linux.</p>
+    </div>
+  </section>
+
+  <section class="pin spin" id="spin">
+    <div class="stage">
+      <h2 class="line" data-es="Se abre enseguida.">Opens right away.</h2>
+      <h2 class="line" data-es="Funciona con la IA que tú elijas.">Works with the AI you choose.</h2>
+      <h2 class="line" data-es="Y pregunta antes de tocar nada.">And asks before it touches anything.</h2>
+    </div>
+  </section>
+
+  <section class="pin parts" id="parts">
+    <div class="stage">
+      <h2 data-es="Míralo por dentro.">Take a look inside.</h2>
+      <svg id="wires" aria-hidden="true"><path/><path/><path/><path/></svg>
+      <div class="part"><b data-es="El editor">The editor</b><span data-es="Monaco, el mismo que lleva VS Code.">Monaco, the one inside VS Code.</span></div>
+      <div class="part"><b data-es="El núcleo">The core</b><span data-es="Escrito en Rust, sin un navegador dentro.">Written in Rust, with no browser packed inside.</span></div>
+      <div class="part"><b data-es="El agente">The agent</b><span data-es="Lee, edita, ejecuta y corrige.">Reads, edits, runs and fixes.</span></div>
+      <div class="part"><b data-es="Tus modelos">Your models</b><span data-es="14 proveedores, o los tuyos en local.">14 providers, or your own, locally.</span></div>
+    </div>
+  </section>
+
+  <section class="window" id="window">
+    <h2 data-es="Todo en una sola ventana.">Everything in one window.</h2>
+    <p class="lead" data-es="Archivos, código, terminal y agente. Sin saltar de una aplicación a otra.">Files, code, terminal and agent. No jumping between apps.</p>
+    <div class="tilt" id="tilt"><picture><source media="(max-width:900px)" srcset="img/editor-phone.webp" width="432" height="640"><img src="img/editor.webp" width="1240" height="780" alt="CodeGravity with the file explorer, the code, the terminal and the agent panel"></picture></div>
+  </section>
+
+  <section class="pin agent" id="agent">
+    <div class="stage">
+      <div class="steps">
+        <h2 data-es="Pídelo. El agente lo hace.">Ask for it. The agent does it.</h2>
+        <ol>
+          <li><b data-es="Entiende tu proyecto">It understands your project</b><span data-es="Busca, abre archivos y te enseña cada paso.">It searches, opens files and shows you every step.</span></li>
+          <li><b data-es="Te pide permiso">It asks for permission</b><span data-es="De fábrica pregunta antes de cada cambio y de cada comando. Tú decides qué puede hacer solo.">Out of the box it asks before every change and every command. You decide what it may do alone.</span></li>
+          <li><b data-es="Te enseña el cambio">It shows you the change</b><span data-es="Línea por línea, antes de aceptarlo. Y lo puedes deshacer más tarde.">Line by line, before you accept it. And you can undo it later.</span></li>
+          <li><b data-es="Compara antes y después">It compares before and after</b><span data-es="Las dos versiones de tu web, una al lado de la otra y con enlaces que funcionan.">Both versions of your site, side by side, with working links.</span></li>
+        </ol>
+      </div>
+      <div class="shots">
+        <picture><source media="(max-width:900px)" srcset="img/agent-steps-phone.webp" width="350" height="464"><img src="img/agent-steps.webp" width="620" height="584" alt="The agent reading files, searching the project and running it"></picture>
+        <picture><source media="(max-width:900px)" srcset="img/agent-ask-phone.webp" width="350" height="464"><img src="img/agent-ask.webp" width="620" height="584" alt="The agent asking: May I run this command?"></picture>
+        <picture><source media="(max-width:900px)" srcset="img/agent-diff-phone.webp" width="405" height="528"><img src="img/agent-diff.webp" width="699" height="560" alt="A proposed change shown line by line, with Reject and Accept buttons"></picture>
+        <picture><source media="(max-width:900px)" srcset="img/before-after-phone.webp" width="432" height="563"><img src="img/before-after.webp" width="752" height="633" alt="A web page before and after the change, side by side"></picture>
+      </div>
+    </div>
+  </section>
+
+  <section class="pin models" id="models">
+    <div class="stage">
+      <div class="models-copy">
+        <h2 data-es="Todos los modelos giran a tu alrededor.">Every model, in your orbit.</h2>
+        <p class="lead" data-es="Usa tus propias claves. Los modelos nuevos aparecen solos, sin actualizar la aplicación.">Use your own keys. New models appear by themselves, without updating the app.</p>
+      </div>
+      <ul id="orbit">
+        <li>Claude</li><li>OpenAI</li><li>Gemini</li><li>DeepSeek</li><li>Qwen</li><li>Kimi</li><li>NVIDIA NIM</li><li>Groq</li><li>OpenRouter</li><li>Mistral</li><li>Cohere</li><li>xAI</li><li>Hugging Face</li><li>Perplexity</li><li>Ollama</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="speed" id="speed">
+    <h2 data-es="Ligero de verdad.">Properly light.</h2>
+    <p class="lead" data-es="Lo reescribimos en Rust. Esto es lo que cambió frente a la primera versión, hecha con Electron.">We rewrote it in Rust. This is what changed from the first version, built with Electron.</p>
+    <div class="figures">
+      <div data-figure="installer" data-was="81.4"><strong>17.8 <small>MB</small></strong><b data-es="Instalador">Installer</b><i style="--w:21.9%"></i><span data-es="Antes, 81,4 MB">Was 81.4 MB</span></div>
+      <div data-figure="disk" data-was="262"><strong>26 <small>MB</small></strong><b data-es="En el disco">On disk</b><i style="--w:10%"></i><span data-es="Antes, 262 MB">Was 262 MB</span></div>
+      <div data-figure="start" data-was="0.94"><strong>0.70 <small>s</small></strong><b data-es="Hasta poder escribir">Until you can type</b><i style="--w:74.4%"></i><span data-es="Antes, 0,94 s">Was 0.94 s</span></div>
+      <div data-figure="memory" data-was="305"><strong>163 <small>MB</small></strong><b data-es="Memoria en reposo">Memory at rest</b><i style="--w:53.4%"></i><span data-es="Antes, 305 MB">Was 305 MB</span></div>
+    </div>
+    <p class="fine" id="measured" data-es="Versión 0.10 frente a la 0.1, en un PC con Windows 11 y un proyecto pequeño abierto. Medianas de 5 y 4 arranques. El primero tras instalar tarda unos 5 segundos.">Version 0.10 against 0.1, on one Windows 11 PC with a small project open. Medians of 5 and 4 launches. The first one after installing takes about 5 seconds.</p>
+  </section>
+
+  <section class="features" id="more">
+    <h2 data-es="Y todo lo que esperas de un editor.">And everything you expect from an editor.</h2>
+    <div class="bento">
+      <article class="wide tall git">
+        <h3 data-es="Git sin salir de la ventana">Git, without leaving the window</h3>
+        <p data-es="Prepara, confirma, sube y cambia de rama. La IA puede escribir el mensaje.">Stage, commit, push and switch branches. The AI can write the message.</p>
+        <div class="crop"><img loading="lazy" src="img/source-control.webp" width="1100" height="800" alt="The source control panel with a side by side comparison"></div>
+      </article>
+      <article class="lang">
+        <h3 data-es="Habla 14 idiomas">Speaks 14 languages</h3>
+        <p class="tongues" translate="no">English, Español, Français, Deutsch, Português, 简体中文, हिन्दी, العربية, Русский, 日本語, 한국어, Italiano, Türkçe, Bahasa Indonesia</p>
+      </article>
+      <article class="private">
+        <h3 data-es="Tu código es tuyo">Your code stays yours</h3>
+        <p data-es="Sin telemetría. Tus claves se guardan cifradas y tu código solo va al proveedor que elijas, cuando usas el agente.">No telemetry. Your keys are stored encrypted, and your code goes only to the provider you choose, when you use the agent.</p>
+      </article>
+      <article class="term">
+        <h3 data-es="Terminal de verdad">A real terminal</h3>
+        <p data-es="Pulsa F5 y ejecuta Python, JavaScript, Go, PHP, Ruby, Java y más.">Press F5 to run Python, JavaScript, Go, PHP, Ruby, Java and more.</p>
+        <pre>weather-app&gt; node src/main.js
+Mon  <i style="width:44%"></i> 22°
+Tue  <i style="width:38%"></i> 19°
+Wed  <i style="width:48%"></i> 24°</pre>
+      </article>
+      <article class="wide light">
+        <div><h3 data-es="Siempre el modelo más nuevo">Always the newest model</h3>
+        <p data-es="Las listas llegan de cada proveedor, ordenadas de más nuevo a más antiguo. En tema oscuro o claro.">Lists come from each provider, newest first. In dark or light.</p></div>
+        <div class="crop"><img loading="lazy" src="img/models-light.webp" width="1100" height="700" alt="The model list in the light theme"></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="final" id="download">
+    <div class="final-copy">
+      <h2 data-es="Déjate atraer.">Feel the pull.</h2>
+      <p class="lead"><span data-es="Gratis, de código abierto y se actualiza solo.">Free, open source, and it updates itself.</span></p>
+      <div class="cta">
+        <a class="btn" data-download href="https://github.com/sebitas80/codegravity/releases/latest" data-os data-es="Descargar para Windows">Download for Windows</a>
+        <a class="more" href="https://github.com/sebitas80/codegravity" data-es="Ver el código">See the code</a>
+      </div>
+      <p class="fine"><span id="version"></span><span data-es="El instalador aún no está firmado: si Windows muestra un aviso, elige «Más información» y «Ejecutar de todas formas».">The installer isn't signed yet: if Windows shows a warning, choose “More info”, then “Run anyway”.</span></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p data-es="CodeGravity es software libre con licencia GNU AGPL v3.">CodeGravity is free software under the GNU AGPL v3.</p>
+  <div>
+    <a href="https://github.com/sebitas80/codegravity" >GitHub</a>
+    <a href="https://github.com/sebitas80/codegravity/releases" data-es="Versiones">Releases</a>
+    <a href="https://github.com/sebitas80/codegravity/issues" data-es="Avisar de un fallo">Report a problem</a>
+    <a href="https://github.com/sebitas80/codegravity/blob/main/LICENSE" data-es="Licencia">License</a>
+  </div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>
