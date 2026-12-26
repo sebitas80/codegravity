@@ -45,6 +45,9 @@ jobs:
   macos:
     runs-on: macos-latest
     timeout-minutes: 60
+    env:
+      # These Macs have little memory, and Node sets itself too low a limit there to pack the interface.
+      NODE_OPTIONS: --max-old-space-size=4096
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
