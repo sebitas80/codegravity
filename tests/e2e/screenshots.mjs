@@ -89,6 +89,7 @@ git(ws, 'branch', 'forecast')
 const reply = `I added a warm sky gradient and a three-day forecast below the current temperature.\n<<<FILE: index.html>>>\n${after}<<<END_FILE>>>`
 const replies = [
   reply,
+  'The page is sunnier now, with the next three days below.',
   "I'll look at how the forecast is built first.\n<<<LIST: src>>>\n<<<READ: src/forecast.ts>>>\n<<<SEARCH: warmest>>>",
   'The averages look right. Let me run it to be sure.\n<<<RUN: node src/main.js>>>',
   'It works: the three days print with their temperatures.'
@@ -101,7 +102,7 @@ const model = http.createServer((req, res) => {
 })
 await new Promise((ok, bad) => { model.once('error', bad); model.listen(11435, 'localhost', ok) })
 
-const settings = { username: 'demo', nickname: 'demo', workspacePath: ws, provider: 'ollama', apiKeys: { ollama: 'http://localhost:11435' }, model: 'llama3.2', theme: 'dark', language: 'en', modelAuto: false }
+const settings = { username: 'demo', nickname: 'demo', workspacePath: ws, provider: 'ollama', apiKeys: { ollama: 'http://localhost:11435' }, model: 'llama3.2', textOnlyModels: ['ollama::llama3.2'], theme: 'dark', language: 'en', modelAuto: false }
 let app
 try {
   app = await launch('screenshots-welcome', 9340, null)

@@ -12,14 +12,14 @@
 use crate::config::{config_dir, now_ms, write_atomic};
 use regex::Regex;
 use serde::{Deserialize, Serialize};
-use serde_json::{value::RawValue, Value};
+use serde_json::{json, value::RawValue, Value};
 use std::collections::{HashMap, HashSet};
 use std::sync::LazyLock;
 use std::time::Duration;
 use tokio::sync::Mutex;
 
 const CATALOG_URL: &str = "https://models.dev/api.json";
-const CATALOG_VERSION: u32 = 1;
+const CATALOG_VERSION: u32 = 2;
 const CATALOG_TTL_MS: u64 = 60 * 60_000;
 /// After a failed download, wait this long before trying again.
 const CATALOG_RETRY_MS: u64 = 5 * 60_000;
@@ -46,6 +46,11 @@ struct CatalogModel {
     released: String,
     input_cost: Option<f64>,
     output_cost: Option<f64>,
+    cache_read_cost: Option<f64>,
+    cache_write_cost: Option<f64>,
+    /// Whether it can use tools and see images; `None` when the catalog doesn't say.
+    tools: Option<bool>,
+    images: Option<bool>,
     output: Vec<String>,
     deprecated: bool,
 }
@@ -93,6 +98,10 @@ fn parse_catalog(json: &[u8]) -> Providers {
             released: m["release_date"].as_str().unwrap_or_default().into(),
             input_cost: m["cost"]["input"].as_f64(),
             output_cost: m["cost"]["output"].as_f64(),
+            cache_read_cost: m["cost"]["cache_read"].as_f64(),
+            cache_write_cost: m["cost"]["cache_write"].as_f64(),
+            tools: m["tool_call"].as_bool(),
+            images: strings(&m["modalities"]["input"]).map(|kinds| kinds.iter().any(|kind| kind == "image")),
             output: strings(&m["modalities"]["output"]).unwrap_or_default(),
             deprecated: m["status"] == "deprecated",
         });
@@ -143,6 +152,19 @@ async fn catalog_for(provider: &str) -> Vec<CatalogModel> {
         }
     }
     cache.file.as_ref().and_then(|f| f.providers.get(provider)).cloned().unwrap_or_default()
+}
+
+pub async fn model_info(provider: &str, model: &str) -> Value {
+    if !CATALOG_IDS.iter().any(|(ours, _)| *ours == provider) {
+        return Value::Null;
+    }
+    let found = catalog_for(provider).await.into_iter().find(|m| m.id == model);
+    found.map_or(Value::Null, |m| {
+        json!({
+            "input": m.input_cost, "output": m.output_cost, "cacheRead": m.cache_read_cost, "cacheWrite": m.cache_write_cost,
+            "tools": m.tools, "images": m.images,
+        })
+    })
 }
 
 fn pattern(alternatives: &[&str]) -> Regex {
@@ -320,7 +342,6 @@ fn iso_date(days: i64) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use serde_json::json;
 
     fn ids(options: Vec<ModelOption>) -> Vec<String> {
         options.into_iter().map(|o| o.id).collect()

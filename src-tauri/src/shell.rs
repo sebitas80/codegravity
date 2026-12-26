@@ -6,12 +6,15 @@ use std::path::PathBuf;
 use std::process::Stdio;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
-use tauri::State;
+use tauri::{ipc::Channel, State};
 use tokio::io::{AsyncRead, AsyncReadExt};
 use tokio::process::{Child, Command};
 use tokio::sync::Notify;
 
 const TIMEOUT: Duration = Duration::from_secs(300);
+/// What the interface shows while a command runs, and how often.
+const LIVE_BYTES: usize = 4_000;
+const LIVE_EVERY: Duration = Duration::from_millis(300);
 /// The end of the output is what says how it went; the beginning, what was run.
 const KEEP_START: usize = 4_000;
 const KEEP_END: usize = 16_000;
@@ -81,7 +84,7 @@ fn readable(output: &[u8]) -> String {
 }
 
 #[tauri::command]
-pub async fn agent_run(runs: State<'_, Runs>, command: String, cwd: PathBuf, request_id: String) -> Result<Value, ()> {
+pub async fn agent_run(runs: State<'_, Runs>, command: String, cwd: PathBuf, request_id: String, on_output: Channel<String>) -> Result<Value, ()> {
     let mut cmd = shell(&command);
     cmd.current_dir(&cwd).env("NO_COLOR", "1").env("CI", "1").env("GIT_TERMINAL_PROMPT", "0");
     cmd.stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped()).kill_on_drop(true);
@@ -98,7 +101,23 @@ pub async fn agent_run(runs: State<'_, Runs>, command: String, cwd: PathBuf, req
     let stop = Arc::new(Notify::new());
     runs.0.lock().unwrap().insert(request_id.clone(), stop.clone());
 
+    let live = async {
+        let mut shown = 0;
+        loop {
+            tokio::time::sleep(LIVE_EVERY).await;
+            let text = {
+                let output = output.lock().unwrap();
+                if output.len() == shown {
+                    continue;
+                }
+                shown = output.len();
+                readable(&output[output.len().saturating_sub(LIVE_BYTES)..])
+            };
+            let _ = on_output.send(text);
+        }
+    };
     let (code, ended) = tokio::select! {
+        _ = live => unreachable!("it never ends by itself"),
         status = child.wait() => (status.ok().and_then(|s| s.code()).unwrap_or(-1), "exit"),
         _ = stop.notified() => (-1, "stopped"),
         _ = tokio::time::sleep(TIMEOUT) => (-1, "timeout"),

@@ -55,6 +55,10 @@ fn encode_for_disk(mut config: Config) -> Config {
     if let Some(key) = config.shift_remove("apiKey") {
         plain.insert("apiKey".into(), key);
     }
+    // Their addresses, commands and variables usually carry tokens.
+    if let Some(servers) = config.shift_remove("mcpServers") {
+        plain.insert("mcpServers".into(), servers);
+    }
     config.shift_remove("secrets");
     match secrets::encrypt(Value::Object(plain.clone()).to_string().as_bytes()) {
         Some(data) => {

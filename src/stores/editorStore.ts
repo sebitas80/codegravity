@@ -124,6 +124,7 @@ function gcPool(openFiles: OpenFile[], primaryTabs: string[], splitTabs: string[
 
 /** Files being "typed" on screen by the AI reveal: their full content is already on disk, and the partial one must never be saved over it. */
 const revealing = new Set<string>()
+export const isRevealing = (path: string) => revealing.has(path)
 export function setRevealing(path: string, on: boolean) {
   if (on) revealing.add(path)
   else revealing.delete(path)

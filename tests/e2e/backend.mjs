@@ -1,4 +1,4 @@
-// Exercises the Rust backend through the interface's own API, plus the agent against a fake local model (Ollama's port).
+// Exercises the Rust backend through the interface's own API, plus the agent with a fake local model that only writes text.
 import fs from 'fs'
 import http from 'http'
 import path from 'path'
@@ -14,7 +14,6 @@ fs.writeFileSync(path.join(ws, 'PROJECT.md'), 'x')
 fs.writeFileSync(path.join(ws, 'Dockerfile'), 'FROM needle\n')
 fs.mkdirSync(path.join(ws, 'web')); fs.writeFileSync(path.join(ws, 'web', 'index.html'), '<body>hola web</body>')
 
-// Fake Ollama, unless a real one is running on this computer.
 const seen = []
 let reply = ''
 const fake = http.createServer((req, res) => {
@@ -25,9 +24,10 @@ const fake = http.createServer((req, res) => {
     res.end(JSON.stringify({ choices: [{ message: { content: Array.isArray(reply) ? reply.shift() ?? 'fin' : reply }, finish_reason: 'stop' }] }))
   })
 })
-const fakeOk = await new Promise(r => { fake.once('error', () => r(false)); fake.listen(11434, 'localhost', () => r(true)) })
+// Any free port: a real Ollama may have its own.
+await new Promise(r => fake.listen(0, '127.0.0.1', r))
 
-const app = await launch('main', 9332, { username: 'test', nickname: '', workspacePath: ws, provider: 'ollama', model: 'fake', theme: 'dark', language: 'es', paidTier: {}, modelStatus: {} })
+const app = await launch('main', 9332, { username: 'test', nickname: '', workspacePath: ws, provider: 'ollama', model: 'fake', modelAuto: false, apiKeys: { ollama: `http://127.0.0.1:${fake.address().port}` }, textOnlyModels: ['ollama::fake'], theme: 'dark', language: 'es', paidTier: {}, modelStatus: {} })
 const { js, until, key, type, click } = app
 const api = (fn, ...a) => js(`return await window.codegravity.${fn}(${a.map(x => JSON.stringify(x)).join(',')})`)
 try {
@@ -120,7 +120,7 @@ try {
   check('Gemini errors are readable', !r.success && /key/i.test(r.error), r.error)
 
   // --- agent ---
-  if (!fakeOk) { console.log('SKIP agent tests: port 11434 is taken') } else {
+  {
     await click('code.js', 'span'); await sleep(800)
     const idle = () => until(`!document.querySelector('button[title="Detener"]')`, 10000)
     const send = async text => { await idle(); await js(`document.querySelector('textarea[placeholder*="/init"]').focus()`); await type(text); await key('Enter') }
@@ -180,7 +180,7 @@ try {
     reply = ['<<<FILE: solo.txt>>>\nhola\n<<<END_FILE>>>\n<<<RUN: type solo.txt>>>', 'Hecho sin preguntar.']
     await send('hacelo solo')
     check('with the switches off it asks nothing', await until(`document.body.innerText.includes('Hecho sin preguntar.')`, 8000) && /hola[^]*Exit code: 0/.test(lastUser()), lastUser())
-    check('the switches are saved', JSON.stringify((await api('loadConfig')).config.agentAsk) === '{"read":false,"write":false,"run":false}')
+    check('the switches are saved', JSON.stringify((await api('loadConfig')).config.agentAsk) === '{"read":false,"write":false,"run":false,"mcp":true}')
 
     reply = ['<<<RUN: ping -n 5 127.0.0.1 >nul & echo tarde> tarde.txt>>>', 'NO DEBERÍA SEGUIR']
     await send('algo largo'); await until(`!!document.querySelector('.animate-spin')`, 5000); await sleep(400)

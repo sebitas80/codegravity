@@ -105,8 +105,6 @@ const it: Locale = {
     'agent.renameSearching': 'Ricerca di riferimenti a',
     'agent.renameNoMatches': 'Nessun riferimento trovato per',
     'agent.renameFoundIn': 'Riferimenti trovati in',
-    'agent.noChangesProposed': 'L\'agente non ha proposto modifiche ai file.',
-    'agent.changesApplied': 'Modifiche applicate.',
     'agent.changesRejected': 'Modifiche rifiutate.',
     'agent.changesUndone': 'Modifiche annullate.',
     'agent.thinking': 'Sto pensando…',
@@ -346,7 +344,50 @@ const it: Locale = {
     'tests.title': 'Test',
     'tests.runAll': 'Esegui tutti',
     'tests.none': 'Nessun test trovato in questa cartella',
-    'tasks.run': 'Esegui un\'attività…'
+    'tasks.run': 'Esegui un\'attività…',
+    'agent.doing.read_file': 'Sta leggendo',
+    'agent.did.read_file': 'Ha letto',
+    'agent.doing.list_folder': 'Sta guardando',
+    'agent.did.list_folder': 'Ha guardato',
+    'agent.doing.search_text': 'Sta cercando',
+    'agent.did.search_text': 'Ha cercato',
+    'agent.doing.find_code': 'Sta cercando codice su',
+    'agent.did.find_code': 'Ha cercato codice su',
+    'agent.doing.edit_file': 'Sta modificando',
+    'agent.did.edit_file': 'Ha modificato',
+    'agent.doing.write_file': 'Sta scrivendo',
+    'agent.did.write_file': 'Ha scritto',
+    'agent.doing.run_command': 'Sta eseguendo',
+    'agent.did.run_command': 'Ha eseguito',
+    'agent.doing.mcp': 'Sta usando',
+    'agent.did.mcp': 'Ha usato',
+    'agent.ask.mcp': 'Posso usare questo strumento?',
+    'agent.permission.mcp': 'Usare gli strumenti dei server MCP',
+    'agent.noTools': 'Questo modello non può usare strumenti. Invia di nuovo il messaggio.',
+    'agent.noImages': 'Questo modello non può vedere le immagini. Scegline un altro e invia di nuovo il messaggio.',
+    'agent.notAnImage': 'Non è stato possibile aprire quel file come immagine.',
+    'agent.attachImage': 'Allega un\'immagine',
+    'agent.removeImage': 'Rimuovi',
+    'agent.emptyAnswer': 'Il modello non ha risposto nulla.',
+    'agent.limitReached': 'Hai raggiunto il limite di spesa di questo mese. Puoi cambiarlo nelle Impostazioni.',
+    'spending.title': 'Spesa per l’IA',
+    'spending.month': 'Questo mese',
+    'spending.session': 'Sessione',
+    'spending.limit': 'Fermati a (US$ al mese)',
+    'spending.noLimit': 'Nessun limite',
+    'spending.about': 'È una stima con i prezzi pubblici; fa fede la fattura del tuo provider. I modelli locali e i provider con piano Gratuito contano zero, e i modelli senza un prezzo noto aggiungono solo token. Il limite si controlla prima di ogni richiesta, quindi l’ultima può superarlo di poco.',
+    'spending.hint': 'Spesa stimata. Clicca per impostare un limite',
+    'mcp.title': 'Server MCP',
+    'mcp.add': 'Aggiungi un server',
+    'mcp.tools': 'strumenti',
+    'mcp.about': 'Danno più strumenti all’agente: un browser, documentazione, database, il tuo gestore di ticket… Incolla il JSON della pagina del server. Girano con i tuoi permessi, quindi aggiungi solo quelli di cui ti fidi.',
+    'mcp.invalid': 'Non è il JSON di un server: ognuno ha bisogno di un "command" o di una "url".',
+    'mcp.notFound': 'Questo programma non è installato:',
+    'mcp.ended': 'Il server si è chiuso.',
+    'mcp.needsAccess': 'Il server chiede una chiave: aggiungila in "headers". L’accesso dal browser non è ancora possibile.',
+    'inline.title': 'Modifica con l’IA…',
+    'inline.placeholder': 'Cosa cambio qui?',
+    'inline.noChange': 'Il modello non ha cambiato nulla.'
   },
   docs: {
     title: 'Documentazione',
@@ -371,7 +412,8 @@ const it: Locale = {
         'Immagini, video e audio si aprono in un\'anteprima nativa.',
         'PDF, Word (.docx), Excel (.xlsx/.xls/.ods) e PowerPoint (.pptx) si aprono in anteprima di sola lettura — i PDF pagina per pagina, Word come testo formattato, Excel come foglio di calcolo con schede, e PowerPoint mostra il testo di ogni diapositiva (non il layout). I vecchi formati binari (.doc, .ppt, .odt, .odp) e gli altri binari non riconosciuti mostrano invece un avviso "impossibile aprire".',
         'Dividi l\'editor a destra (Ctrl+L) o in basso (Ctrl+Alt+L) — oppure usa l\'icona di divisione / il menu "…" nella barra delle schede. Ogni metà ha le sue schede; il menu "…" offre anche Chiudi tutto e Chiudi salvati per il riquadro in cui ti trovi.',
-        'Anche chiudendo la finestra con file non salvati ti viene chiesto prima.'
+        'Anche chiudendo la finestra con file non salvati ti viene chiesto prima.',
+        'Seleziona del codice e premi Ctrl+K (o Ctrl+I, che vale anche per la riga corrente) per dire a parole cosa cambiare. La modifica appare sul posto, righe nuove in verde e vecchie in rosso: accettala o rifiutala.'
       ]},
       { heading: 'Supporto per i linguaggi', body: [
         'JavaScript, TypeScript, JSON, CSS e HTML mostrano errori e suggerimenti senza installare altro.',
@@ -414,12 +456,16 @@ const it: Locale = {
       { heading: 'Agente IA — Stato dei modelli', body: [
         'Ogni modello mostra un piccolo punto: grigio significa mai provato, blu (lampeggiante) significa che c\'è una chiamata in corso, verde significa che l\'ultima risposta è andata a buon fine, rosso significa che il provider ha rifiutato la chiamata (chiave errata, credito esaurito, modello sconosciuto).',
         'Un semplice timeout (il modello era solo lento) NON rende rosso il punto — solo un rifiuto esplicito del provider.',
-        'Le Impostazioni hanno un pulsante "Testa tutti i modelli" che invia a ogni modello elencato per quel provider un prompt di una sola parola (per risparmiare token) e aggiorna tutti i punti, e un pulsante "Azzera tutti gli indicatori dei modelli" che reimposta tutti i provider insieme.'
+        'Le Impostazioni hanno un pulsante "Testa tutti i modelli" che invia a ogni modello elencato per quel provider un prompt di una sola parola (per risparmiare token) e aggiorna tutti i punti, e un pulsante "Azzera tutti gli indicatori dei modelli" che reimposta tutti i provider insieme.',
+        'Incolla, trascina o allega immagini, come la schermata di un errore o un progetto grafico. Il modello deve poter vedere le immagini; se non può, vieni avvisato.'
       ]},
       { heading: 'Agente IA — Working Models e CodeGravity-Code', body: [
         '"Working Models" è una voce speciale nell\'elenco dei provider — non una vera API. Raccoglie ogni coppia provider+modello attualmente verde fra tutti i provider configurati, così puoi passare subito a qualcosa che sai che funziona.',
         'Anche "CodeGravity-Code" non è un singolo modello — invia la tua richiesta fino a 4 dei tuoi modelli verdi contemporaneamente e (quando ne risponde più di uno) fa giudicare le risposte a uno di loro, tenendo la migliore. Ogni modello ha 20 secondi, così un modello lento non blocca l\'intero turno.',
-        'Questa modalità "arena" consuma più token rispetto a un singolo modello (fino a 4 volte, più una chiamata di valutazione), perché più modelli rispondono alla stessa richiesta — usala quando vuoi la risposta migliore possibile e il costo extra non ti preoccupa.'
+        'Questa modalità "arena" consuma più token rispetto a un singolo modello (fino a 4 volte, più una chiamata di valutazione), perché più modelli rispondono alla stessa richiesta — usala quando vuoi la risposta migliore possibile e il costo extra non ti preoccupa.',
+        'Vedi cosa sta facendo in ogni momento, con i secondi trascorsi: la risposta mentre la scrive, il comando in esecuzione e ciò che stampa. Cambia solo le parti del file che servono; clicca sul passo per vedere le righe.',
+        'Può trovare il codice in base a ciò che fa, anche se non conosci i nomi. Questo indice si crea e resta nella memoria di questo computer; al modello vanno solo i frammenti trovati.',
+        'Ogni attività termina con ciò che ha usato, e sotto la casella del messaggio vedi la spesa stimata della sessione e del mese. Nelle Impostazioni puoi fissare un limite mensile in dollari: una volta raggiunto, l’agente si ferma.'
       ]},
       { heading: 'Agente IA — Chat', body: [
         'Digita "/" nella casella del messaggio per vedere tutti i comandi disponibili con una descrizione — Tab completa la prima corrispondenza.',
@@ -427,6 +473,10 @@ const it: Locale = {
         'Mentre l\'agente pensa, il pulsante di invio diventa un pulsante di stop — fai clic per annullare subito la richiesta (non influisce sull\'indicatore del modello).',
         'Quando l\'agente propone modifiche ai file, controlla la finestra delle differenze e scegli Accetta o Rifiuta. Se accetti, i file già aperti in una scheda si aggiornano in tempo reale con un effetto macchina da scrivere, ed Esplora risorse si aggiorna automaticamente per mostrare i nuovi file.',
         'Premi ↑ con il campo vuoto (o il cursore all\'inizio) per richiamare i messaggi inviati in precedenza uno alla volta, ↓ per tornare avanti — mentre li sfogli, accanto al campo appare un piccolo contatore "history x/y".'
+      ]},
+      { heading: 'Agente IA — Server MCP', body: [
+        'MCP è un modo standard per dare più strumenti a un agente: controllare un browser, leggere documentazione aggiornata, interrogare un database. In Impostazioni → Server MCP premi + e scegli uno dei suggerimenti, oppure incolla il JSON della pagina del server, lo stesso che usano altre app.',
+        'L’agente chiede prima di usare ogni strumento, a meno che tu non lo disattivi con il pulsante dello scudo. Girano con i tuoi permessi, e le loro risposte vanno al tuo provider di IA. La loro configurazione è salvata cifrata, perché spesso contiene chiavi. Quelli che richiedono l’accesso dal browser non funzionano ancora.'
       ]},
       { heading: 'Agente IA — Lavorare da solo', body: [
         'Chiedi un lavoro completo e l\'agente procede passo dopo passo: legge e cerca nei tuoi file, li modifica, esegue comandi come i tuoi test, legge gli errori e li corregge. Fai clic su un passaggio per vederne il risultato; il pulsante di arresto ferma tutto in una volta.',
@@ -486,7 +536,9 @@ const it: Locale = {
         { keys: 'Ctrl+F', description: 'Trova' },
         { keys: 'Ctrl+H', description: 'Sostituisci' },
         { keys: 'F2', description: 'Rinomina ovunque' },
-        { keys: 'Shift+Alt+F', description: 'Formatta documento' }
+        { keys: 'Shift+Alt+F', description: 'Formatta documento' },
+        { keys: 'Ctrl+K', description: 'Con del codice selezionato: modificarlo con l’IA' },
+        { keys: 'Ctrl+I', description: 'Modificare con l’IA la selezione o la riga corrente' }
       ]},
       { heading: 'Selezione', items: [
         { keys: 'Ctrl+A', description: 'Seleziona tutto' },
@@ -531,7 +583,8 @@ const it: Locale = {
         { keys: 'Maiusc+Invio', description: 'Nuova riga' },
         { keys: 'Tab', description: 'Completa un comando "/"' },
         { keys: '/', description: 'Mostra il menu dei comandi (/init, /refresh, /fix, /optimize, /rename, /clear)' },
-        { keys: '↑ / ↓', description: 'Richiamare i messaggi precedenti (campo vuoto o cursore all\'inizio)' }
+        { keys: '↑ / ↓', description: 'Richiamare i messaggi precedenti (campo vuoto o cursore all\'inizio)' },
+        { keys: 'Ctrl+V', description: 'Incollare un\'immagine nel messaggio' }
       ]}
     ]
   }

@@ -1,6 +1,6 @@
 {
   "name": "codegravity",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "A fast, open-source code editor with a multi-provider AI agent, built with Rust and Tauri",
   "author": "CodeGravity",
   "license": "AGPL-3.0-only",

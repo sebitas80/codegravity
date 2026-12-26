@@ -32,7 +32,7 @@ struct Match {
     column: usize,
 }
 
-fn collect_files(dir: &Path, files: &mut Vec<PathBuf>) {
+pub fn collect_files(dir: &Path, files: &mut Vec<PathBuf>) {
     let Ok(entries) = fs::read_dir(dir) else { return };
     for entry in entries.flatten() {
         let name = entry.file_name().to_string_lossy().to_lowercase();

@@ -109,3 +109,8 @@ button {
 .monaco-editor .debug-point-off { color: var(--fg-muted); }
 .monaco-editor .debug-arrow { color: #ffcc00; display: flex !important; align-items: center; justify-content: center; }
 .monaco-editor .debug-line { background: rgba(255, 204, 0, 0.2); }
+
+/* A change made with AI, over the code */
+.monaco-editor .inline-edit-target { background: rgba(0, 122, 204, 0.12); }
+.monaco-editor .inline-edit-added { background: rgba(46, 160, 67, 0.22); }
+.monaco-editor .inline-edit-removed { background: rgba(248, 81, 73, 0.2); color: var(--fg-secondary); white-space: pre; overflow: hidden; }

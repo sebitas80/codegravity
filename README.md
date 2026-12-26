@@ -51,7 +51,8 @@ private memory of all the app's processes. Run `npm run measure` to try it on yo
 ### An agent that shows its work
 
 Ask for something in plain words. The agent looks through the project, proposes edits as a diff, runs
-commands such as your tests, reads the errors and fixes them. Every step is there to open and check.
+commands such as your tests, reads the errors and fixes them. You see what it is doing as it does it, and every step is
+there to open and check. It finds code by what it does, and changes only the lines that need it.
 
 ![The agent working step by step and asking before it runs a command](docs/images/agent-steps.png)
 
@@ -62,6 +63,7 @@ The shield button chooses what it asks about first:
 | Reading and searching files | Off. Files with passwords or keys (`.env`, private keys…) are asked about always |
 | Changing files | On |
 | Running commands | On |
+| Using tools of MCP servers | On |
 
 It reads and writes only inside the open folder. Commands have no such limit, so read them before allowing
 them, and turn that question off only with a model you trust.
@@ -84,6 +86,13 @@ pages you can compare the whole site before and after, side by side, with workin
 
 There is more:
 
+- **Edit in place.** Select code, press `Ctrl+K` and say what to change. The new lines appear in green over the old
+  ones, to accept or reject.
+- **MCP servers.** Give the agent more tools, such as a browser or up-to-date documentation, from **Settings**. It asks
+  before using each one.
+- **Images.** Paste, drag or attach a screenshot or a design, with models that can see.
+- **Spending.** Each task says what it used, and you can set a monthly limit in dollars. They are estimates from public
+  prices.
 - **Model health.** A dot shows whether each model answered the last time: green, red or never tried.
 - **CodeGravity-Code** sends your request to up to four working models at once and keeps the best
   answer. It costs more, because every one of them is a real call.
@@ -158,7 +167,7 @@ Bahasa Indonesia.
 
 ## Getting started
 
-1. Download `CodeGravity-Setup-0.6.0.exe` from the
+1. Download `CodeGravity-Setup-0.7.0.exe` from the
    [latest release](https://github.com/sebitas80/codegravity/releases/latest) and run it. It installs
    for your user only, so it doesn't ask for administrator rights.
 2. The installer isn't signed, so Windows may show "Windows protected your PC". Choose **More info**,
@@ -182,6 +191,7 @@ already has; the installer adds it if it's missing. Source control needs [Git](h
 | | `Ctrl+S` / `Ctrl+K S` | Save / save all |
 | | `Ctrl+W` | Close editor |
 | Edit | `Ctrl+F` / `Ctrl+H` | Find / replace |
+| | `Ctrl+K` / `Ctrl+I` | Edit the selection / the line with AI |
 | | `Alt+↑` / `Alt+↓` | Move the line |
 | View | `Ctrl+Shift+P` | Command palette |
 | | `` Ctrl+` `` | Show or hide the terminal |
@@ -205,7 +215,7 @@ already has; the installer adds it if it's missing. Source control needs [Git](h
 - **No telemetry.** Besides your provider, the app only contacts models.dev, for the model list, GitHub, to
   look for new versions (**Settings** has a switch for that), open-vsx.org, when you open the Extensions
   panel, and nodejs.org, only if you choose to download Node.js there. No key or personal data is sent.
-- **Extensions with their own code** connect to whatever they need by themselves: see each one's privacy policy.
+- **Extensions with their own code and MCP servers** connect to whatever they need by themselves: see each one's privacy policy.
 - Settings are in `~/.codegravity`. **Settings → Log Out** deletes them.
 
 ## Build it yourself

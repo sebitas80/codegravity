@@ -22,7 +22,7 @@ pub struct Servers(Mutex<HashMap<String, UnboundedSender<String>>>);
 fn search_dirs() -> Vec<PathBuf> {
     let mut dirs: Vec<PathBuf> = std::env::var_os("PATH").map(|p| std::env::split_paths(&p).collect()).unwrap_or_default();
     let home = crate::config::home_dir();
-    dirs.extend([home.join("go/bin"), home.join(".cargo/bin"), home.join(".dotnet/tools")]);
+    dirs.extend([home.join("go/bin"), home.join(".cargo/bin"), home.join(".dotnet/tools"), home.join(".local/bin")]);
     if let Some(dir) = std::env::var_os("APPDATA") {
         dirs.push(Path::new(&dir).join("npm"));
     }
@@ -88,15 +88,51 @@ pub async fn lsp_start(servers: State<'_, Servers>, id: String, program: String,
     #[cfg(windows)]
     command.creation_flags(0x0800_0000); // CREATE_NO_WINDOW
     // The server watches this process, and leaves when it's gone.
-    Ok(match run(&servers, id, command, on_message) {
+    Ok(match run(&servers, id, command, Framing::Headers, on_message) {
         Ok(()) => json!({ "success": true, "processId": std::process::id() }),
         Err(err) => json!({ "success": false, "error": err.to_string() }),
     })
 }
 
+/// How a program marks where each message ends.
+#[derive(Clone, Copy, PartialEq)]
+pub enum Framing {
+    /// A Content-Length header, as language servers do.
+    Headers,
+    /// One message per line, as MCP servers do. When these end, the last thing they complained
+    /// about arrives as `{"complaint": "…"}`.
+    Lines,
+}
+
+async fn read_line(from: &mut (impl AsyncBufReadExt + Unpin)) -> Option<String> {
+    loop {
+        let mut line = Vec::new();
+        if from.read_until(b'\n', &mut line).await.ok()? == 0 {
+            return None;
+        }
+        let line = String::from_utf8_lossy(&line);
+        // Some print other things too, against the rules.
+        if line.trim_start().starts_with('{') {
+            return Some(line.trim().into());
+        }
+    }
+}
+
 /// Runs a program that speaks in these messages, until it ends or its entry is removed.
-pub fn run(servers: &Servers, id: String, mut command: Command, on_message: Channel<String>) -> std::io::Result<()> {
-    let mut child = command.stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::null()).spawn()?;
+pub fn run(servers: &Servers, id: String, mut command: Command, framing: Framing, on_message: Channel<String>) -> std::io::Result<()> {
+    let by_lines = framing == Framing::Lines;
+    let mut child = command.stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(if by_lines { Stdio::piped() } else { Stdio::null() }).spawn()?;
+    let complaints = child.stderr.take().map(|mut stderr| {
+        tokio::spawn(async move {
+            let (mut last, mut buffer) = (Vec::new(), [0; 4096]);
+            while let Ok(n @ 1..) = stderr.read(&mut buffer).await {
+                last.extend_from_slice(&buffer[..n]);
+                let extra = last.len().saturating_sub(2000);
+                last.drain(..extra);
+            }
+            String::from_utf8_lossy(&last).trim().to_string()
+        })
+    });
     let mut stdin = child.stdin.take().unwrap();
     let mut stdout = BufReader::new(child.stdout.take().unwrap());
     let (sender, mut outgoing) = unbounded_channel::<String>();
@@ -104,7 +140,7 @@ pub fn run(servers: &Servers, id: String, mut command: Command, on_message: Chan
 
     tokio::spawn(async move {
         let reading = async {
-            while let Some(message) = read_message(&mut stdout).await {
+            while let Some(message) = if by_lines { read_line(&mut stdout).await } else { read_message(&mut stdout).await } {
                 if on_message.send(message).is_err() {
                     break;
                 }
@@ -112,7 +148,7 @@ pub fn run(servers: &Servers, id: String, mut command: Command, on_message: Chan
         };
         let writing = async {
             while let Some(message) = outgoing.recv().await {
-                let framed = format!("Content-Length: {}\r\n\r\n{message}", message.len());
+                let framed = if by_lines { format!("{message}\n") } else { format!("Content-Length: {}\r\n\r\n{message}", message.len()) };
                 if stdin.write_all(framed.as_bytes()).await.is_err() || stdin.flush().await.is_err() {
                     break;
                 }
@@ -120,6 +156,11 @@ pub fn run(servers: &Servers, id: String, mut command: Command, on_message: Chan
         };
         tokio::select! { _ = reading => {}, _ = writing => {} }
         crate::shell::kill_tree(&mut child).await;
+        if let Some(complaints) = complaints {
+            if let Ok(Ok(complaint)) = tokio::time::timeout(std::time::Duration::from_secs(1), complaints).await {
+                let _ = on_message.send(json!({ "complaint": complaint }).to_string());
+            }
+        }
         let _ = on_message.send(String::new());
     });
     Ok(())

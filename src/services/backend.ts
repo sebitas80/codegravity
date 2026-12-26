@@ -94,6 +94,7 @@ const api: BackendAPI = {
   onTerminalExit: listener => subscribe(exitListeners, listener),
 
   searchInFiles: (query, rootPath, maxResults) => invoke('search_in_files', { query, rootPath, maxResults }),
+  codeFind: (rootPath, query, max, text) => invoke('code_find', { rootPath, query, max, text }),
 
   gitStatus: repoPath => invoke('git_status', { repoPath }),
   gitBranch: repoPath => invoke('git_branch', { repoPath }),
@@ -110,7 +111,8 @@ const api: BackendAPI = {
   gitCommitFiles: (repoPath, hash) => invoke('git_commit_files', { repoPath, hash }),
   gitDiffText: repoPath => invoke('git_diff_text', { repoPath }),
 
-  aiChat: req => invoke('ai_chat', { req }),
+  aiChat: (req, listener) => invoke('ai_chat', { req, onEvent: progress(listener ?? (() => {})) }),
+  aiModelInfo: (provider, model) => invoke('ai_model_info', { provider, model }),
   aiAbort: requestId => invoke('ai_abort', { requestId }),
   aiListModels: req => invoke('ai_list_models', { req }),
   aiOllamaLocalModels: modelsFolder => invoke('ai_ollama_local_models', { modelsFolder }),
@@ -120,7 +122,7 @@ const api: BackendAPI = {
   recordPreviewStart: (root, before, after) => invoke('record_preview_start', { root, before, after }),
   recordPreviewStop: () => invoke('record_preview_stop'),
 
-  agentRun: (command, cwd, requestId) => invoke('agent_run', { command, cwd, requestId }),
+  agentRun: (command, cwd, requestId, listener) => invoke('agent_run', { command, cwd, requestId, onOutput: progress(listener ?? (() => {})) }),
   agentRunStop: requestId => invoke('agent_run_stop', { requestId }),
 
   lspInstalled: program => invoke('lsp_installed', { program }),
@@ -133,6 +135,8 @@ const api: BackendAPI = {
     lastMessage = lastMessage.then(() => invoke('lsp_send', { id, message })).catch(err => console.error('lsp_send', err))
   },
   lspStop: id => send('lsp_stop', { id }),
+  mcpStart: (id, command, args, env, listener) => invoke('mcp_start', { id, command, args, env, onMessage: progress(listener) }),
+  mcpHttp: (url, headers, message) => invoke('mcp_http', { url, headers, message }),
 
   extSearch: (query, category) => invoke('ext_search', { query, category }),
   extDetails: id => invoke('ext_details', { id }),

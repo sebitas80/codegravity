@@ -4,7 +4,7 @@ import { useSettingsStore } from '@/stores/settingsStore'
 import { saveConfig } from '@/services/ipc-client'
 import { useT } from '@/i18n/useT'
 
-const KINDS = ['read', 'write', 'run'] as const
+const KINDS = ['read', 'write', 'run', 'mcp'] as const
 
 /** Which things the agent asks about before doing them. */
 export default function AgentPermissions() {

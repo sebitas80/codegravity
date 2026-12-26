@@ -7,12 +7,13 @@ import { useSettingsStore } from '@/stores/settingsStore'
 import { useExplorerStore } from '@/stores/explorerStore'
 import { useLiveServerStore } from '@/stores/liveServerStore'
 import { selectFolder, saveConfig } from '@/services/ipc-client'
-import { editorAction, editorTrigger } from '@/lib/monacoRef'
+import { activeEditor, editorAction, editorTrigger } from '@/lib/monacoRef'
 import { runInTerminal } from '@/lib/terminalRef'
 import { buildRunCommand } from '@/utils/runCommand'
 import { relativeTo } from '@/utils/path'
 import Dialog from './Dialog'
 import { useT } from '@/i18n/useT'
+import { translate } from '@/i18n/translate'
 
 /** Opens in the browser: the app never navigates away from itself. */
 const REPOSITORY_URL = 'https://github.com/sebitas80/codegravity'
@@ -94,6 +95,10 @@ export default function MenuBar() {
     if (!st.terminalVisible) st.toggleTerminal()
   }
 
+  function editWithAi() {
+    void loadMonacoPane().then(() => import('./InlineEdit')).then(m => m.openInlineEdit(translate))
+  }
+
   // The shortcuts shown in the menus that neither Monaco nor Editor.tsx handle themselves.
   // Capture phase, so they work wherever the focus is.
   useEffect(() => {
@@ -119,6 +124,8 @@ export default function MenuBar() {
       }
       if (!ctrl || e.altKey) return undefined
       if (e.shiftKey) return key === 'p' ? openPalette : undefined
+      const inCode = !!(e.target as HTMLElement | null)?.closest?.('.monaco-editor') && !!activeEditor()
+      if (inCode && (key === 'i' || (key === 'k' && !activeEditor()!.getSelection()?.isEmpty()))) return editWithAi
       // Not consumed: Monaco has its own Ctrl+K combinations (comment, format…).
       if (key === 'k') { chordUntil = Date.now() + 3000; return undefined }
       if (key === 'n') return () => useExplorerStore.getState().setNewItemMode('file')
@@ -169,7 +176,9 @@ export default function MenuBar() {
         { label: t('menu.paste'),  shortcut: 'Ctrl+V', onClick: () => editorAction('editor.action.clipboardPasteAction') },
         { separator: true },
         { label: t('menu.find'),    shortcut: 'Ctrl+F', onClick: () => editorAction('actions.find') },
-        { label: t('menu.replace'), shortcut: 'Ctrl+H', onClick: () => editorAction('editor.action.startFindReplaceAction') }
+        { label: t('menu.replace'), shortcut: 'Ctrl+H', onClick: () => editorAction('editor.action.startFindReplaceAction') },
+        { separator: true },
+        { label: t('inline.title'), shortcut: 'Ctrl+I', onClick: editWithAi }
       ]
     },
     {

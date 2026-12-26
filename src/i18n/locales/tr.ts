@@ -105,8 +105,6 @@ const tr: Locale = {
     'agent.renameSearching': 'Referanslar aranıyor:',
     'agent.renameNoMatches': 'Referans bulunamadı:',
     'agent.renameFoundIn': 'Referansların bulunduğu yer:',
-    'agent.noChangesProposed': 'Ajan herhangi bir dosya değişikliği önermedi.',
-    'agent.changesApplied': 'Değişiklikler uygulandı.',
     'agent.changesRejected': 'Değişiklikler reddedildi.',
     'agent.changesUndone': 'Değişiklikler geri alındı.',
     'agent.thinking': 'Düşünüyor…',
@@ -346,7 +344,50 @@ const tr: Locale = {
     'tests.title': 'Testler',
     'tests.runAll': 'Tümünü çalıştır',
     'tests.none': 'Bu klasörde test bulunamadı',
-    'tasks.run': 'Görev çalıştır…'
+    'tasks.run': 'Görev çalıştır…',
+    'agent.doing.read_file': 'Okunuyor',
+    'agent.did.read_file': 'Okundu',
+    'agent.doing.list_folder': 'Bakılıyor',
+    'agent.did.list_folder': 'Bakıldı',
+    'agent.doing.search_text': 'Aranıyor',
+    'agent.did.search_text': 'Arandı',
+    'agent.doing.find_code': 'İlgili kod aranıyor',
+    'agent.did.find_code': 'İlgili kod arandı',
+    'agent.doing.edit_file': 'Düzenleniyor',
+    'agent.did.edit_file': 'Düzenlendi',
+    'agent.doing.write_file': 'Yazılıyor',
+    'agent.did.write_file': 'Yazıldı',
+    'agent.doing.run_command': 'Çalıştırılıyor',
+    'agent.did.run_command': 'Çalıştırıldı',
+    'agent.doing.mcp': 'Kullanılıyor',
+    'agent.did.mcp': 'Kullanıldı',
+    'agent.ask.mcp': 'Bu aracı kullanabilir miyim?',
+    'agent.permission.mcp': 'MCP sunucularının araçlarını kullanma',
+    'agent.noTools': 'Bu model araç kullanamıyor. Mesajı yeniden gönderin.',
+    'agent.noImages': 'Bu model görselleri göremiyor. Başka birini seçip mesajı yeniden gönderin.',
+    'agent.notAnImage': 'Bu dosya görsel olarak açılamadı.',
+    'agent.attachImage': 'Görsel ekle',
+    'agent.removeImage': 'Kaldır',
+    'agent.emptyAnswer': 'Model hiçbir yanıt vermedi.',
+    'agent.limitReached': 'Bu ayın harcama sınırına ulaştınız. Ayarlar’dan değiştirebilirsiniz.',
+    'spending.title': 'Yapay zekâ harcaması',
+    'spending.month': 'Bu ay',
+    'spending.session': 'Oturum',
+    'spending.limit': 'Şu tutarda dur (aylık ABD doları)',
+    'spending.noLimit': 'Sınır yok',
+    'spending.about': 'Herkese açık fiyatlarla yapılan bir tahmindir; geçerli olan sağlayıcınızın faturasıdır. Yerel modeller ve Ücretsiz plandaki sağlayıcılar sıfır sayılır, fiyatı bilinmeyen modeller yalnızca token ekler. Sınır her istekten önce denetlenir, bu yüzden son istek biraz aşabilir.',
+    'spending.hint': 'Tahmini harcama. Sınır koymak için tıklayın',
+    'mcp.title': 'MCP sunucuları',
+    'mcp.add': 'Sunucu ekle',
+    'mcp.tools': 'araç',
+    'mcp.about': 'Ajana daha çok araç verirler: tarayıcı, belgeler, veritabanları, iş takip sisteminiz… Sunucunun sayfasındaki JSON’u yapıştırın. Sizin izinlerinizle çalışırlar, yalnızca güvendiklerinizi ekleyin.',
+    'mcp.invalid': 'Bu bir sunucunun JSON’u değil: her biri "command" veya "url" ister.',
+    'mcp.notFound': 'Bu program kurulu değil:',
+    'mcp.ended': 'Sunucu kapandı.',
+    'mcp.needsAccess': 'Sunucu anahtar istiyor: "headers" içine ekleyin. Tarayıcıyla oturum açma henüz desteklenmiyor.',
+    'inline.title': 'Yapay zekâ ile düzenle…',
+    'inline.placeholder': 'Burada ne değişsin?',
+    'inline.noChange': 'Model hiçbir şeyi değiştirmedi.'
   },
   docs: {
     title: 'Belgeler',
@@ -371,7 +412,8 @@ const tr: Locale = {
         'Görseller, video ve ses yerel önizlemede açılır.',
         'PDF, Word (.docx), Excel (.xlsx/.xls/.ods) ve PowerPoint (.pptx) salt okunur önizlemede açılır — PDF\'ler sayfa sayfa, Word biçimli metin olarak, Excel sayfa sekmeli bir tablo olarak gösterilir, PowerPoint ise her slaydın metnini gösterir (slayt düzenini değil). Eski ikili biçimler (.doc, .ppt, .odt, .odp) ve tanınmayan diğer ikili dosyalar bunun yerine "açılamıyor" uyarısı gösterir.',
         'Düzenleyiciyi sağa (Ctrl+L) veya aşağı (Ctrl+Alt+L) bölün — ya da sekme çubuğundaki bölme simgesini / "…" menüsünü kullanın. Her yarının kendi sekmeleri vardır; "…" menüsünde bulunduğunuz bölme için Tümünü kapat ve Kaydedilenleri kapat seçenekleri de vardır.',
-        'Kaydedilmemiş dosyalar varken pencereyi kapatmak da önce size sorar.'
+        'Kaydedilmemiş dosyalar varken pencereyi kapatmak da önce size sorar.',
+        'Kod seçip Ctrl+K’ye (veya geçerli satırda da çalışan Ctrl+I’ya) basın ve neyin değişeceğini sözcüklerle anlatın. Değişiklik yerinde görünür, yeni satırlar yeşil, eskiler kırmızıdır: kabul edin ya da reddedin.'
       ]},
       { heading: 'Dil Desteği', body: [
         'JavaScript, TypeScript, JSON, CSS ve HTML başka bir şey yüklemeden hataları ve önerileri gösterir.',
@@ -414,12 +456,16 @@ const tr: Locale = {
       { heading: 'Yapay Zekâ Ajanı — Model Durumu', body: [
         'Her modelde küçük bir nokta vardır: gri hiç denenmedi, mavi (yanıp sönen) şu anda bir çağrı sürüyor, yeşil son yanıt başarılıydı, kırmızı ise sağlayıcının çağrıyı açıkça reddettiği anlamına gelir (hatalı anahtar, kredi yok, bilinmeyen model).',
         'Yalnızca zaman aşımı (model sadece yavaştı) noktayı kırmızı YAPMAZ — yalnızca sağlayıcının açık reddi yapar.',
-        'Ayarlar\'daki "Tüm modelleri test et" düğmesi o sağlayıcının listelenen her modeline tek kelimelik bir istem (token tasarrufu için) gönderip tüm noktaları günceller; "Tüm model durum noktalarını temizle" düğmesi ise tüm sağlayıcıları bir kerede sıfırlar.'
+        'Ayarlar\'daki "Tüm modelleri test et" düğmesi o sağlayıcının listelenen her modeline tek kelimelik bir istem (token tasarrufu için) gönderip tüm noktaları günceller; "Tüm model durum noktalarını temizle" düğmesi ise tüm sağlayıcıları bir kerede sıfırlar.',
+        'Bir hatanın ekran görüntüsü ya da bir tasarım gibi görselleri yapıştırın, sürükleyin veya ekleyin. Modelin görselleri görebilmesi gerekir; göremiyorsa size bildirilir.'
       ]},
       { heading: 'Yapay Zekâ Ajanı — Working Models ve CodeGravity-Code', body: [
         '"Working Models" sağlayıcı listesinde özel bir giriştir — gerçek bir API değildir. Yapılandırılmış tüm sağlayıcılarınızdaki şu anda yeşil olan her sağlayıcı+model çiftini toplar, böylece çalıştığını bildiğiniz bir modele doğrudan geçebilirsiniz.',
         '"CodeGravity-Code" de tek bir model değildir — isteğinizi aynı anda yeşil modellerinizden en fazla 4\'üne gönderir ve (birden fazlası yanıt verirse) birine yanıtları değerlendirtip en iyisini tutar. Her modelin 20 saniyesi vardır; böylece yavaş bir model tüm turu durduramaz.',
-        'Bu "arena" modu, birden çok model aynı isteğe yanıt verdiği için tek bir model seçmekten daha fazla token harcar (4 kata kadar, artı bir değerlendirme çağrısı) — en iyi yanıtı istediğinizde ve ek maliyet sorun olmadığında kullanın.'
+        'Bu "arena" modu, birden çok model aynı isteğe yanıt verdiği için tek bir model seçmekten daha fazla token harcar (4 kata kadar, artı bir değerlendirme çağrısı) — en iyi yanıtı istediğinizde ve ek maliyet sorun olmadığında kullanın.',
+        'Her an ne yaptığını ve kaç saniye sürdüğünü görürsünüz: yazılırken yanıtı, çalışan komutu ve çıktısını. Dosyanın yalnızca gereken bölümlerini değiştirir; satırları görmek için adıma tıklayın.',
+        'Adları bilmeseniz bile kodu ne yaptığına göre bulabilir. Bu dizin bu bilgisayarın belleğinde oluşturulur ve orada kalır; modele yalnızca bulunan parçalar gönderilir.',
+        'Her görev ne kadar kullandığıyla biter; mesaj kutusunun altında oturumun ve ayın tahmini harcamasını görürsünüz. Ayarlar’da dolar olarak aylık sınır koyabilirsiniz: ulaşılınca ajan durur.'
       ]},
       { heading: 'Yapay Zekâ Ajanı — Sohbet', body: [
         'Tüm komutları açıklamalarıyla görmek için mesaj kutusuna "/" yazın — Tab ilk eşleşmeyi tamamlar.',
@@ -427,6 +473,10 @@ const tr: Locale = {
         'Ajan düşünürken gönder düğmesi durdur düğmesine dönüşür — isteği hemen iptal etmek için tıklayın (bu, modelin durum noktasını etkilemez).',
         'Ajan dosya değişiklikleri önerdiğinde fark penceresini inceleyip Kabul et veya Reddet\'i seçin. Kabul ettiğinizde sekmede açık olan dosyalar daktilo efektiyle canlı güncellenir ve Gezgin yeni dosyaları göstermek için otomatik yenilenir.',
         'Giriş alanı boşken (veya imleç en baştayken) ↑ tuşuna basarak önceki mesajlarınızı tek tek geri çağırın, ↓ ile ileri gidin — gezinirken alanın yanında küçük bir "history x/y" sayacı görünür.'
+      ]},
+      { heading: 'Yapay Zekâ Ajanı — MCP Sunucuları', body: [
+        'MCP, bir ajana daha çok araç vermenin standart yoludur: tarayıcı denetlemek, güncel belgeleri okumak, veritabanı sorgulamak. Ayarlar → MCP sunucuları bölümünde + düğmesine basıp önerilerden birini seçin ya da sunucunun sayfasındaki, diğer uygulamaların da kullandığı JSON’u yapıştırın.',
+        'Kalkan düğmesinden kapatmadıkça ajan her araçtan önce sorar. Sizin izinlerinizle çalışırlar ve yanıtları yapay zekâ sağlayıcınıza gönderilir. Çoğu zaman anahtar içerdiklerinden ayarları şifreli saklanır. Tarayıcıyla oturum açmayı gerektirenler henüz çalışmıyor.'
       ]},
       { heading: 'Yapay Zekâ Ajanı — Kendi Başına Çalışma', body: [
         'Bütün bir işi isteyin; ajan adım adım çalışır: dosyalarınızı okur ve arar, değiştirir, testleriniz gibi komutları çalıştırır, hataları okuyup düzeltir. Sonucunu görmek için bir adıma tıklayın; durdur düğmesi her şeyi bir anda bitirir.',
@@ -486,7 +536,9 @@ const tr: Locale = {
         { keys: 'Ctrl+F', description: 'Bul' },
         { keys: 'Ctrl+H', description: 'Değiştir' },
         { keys: 'F2', description: 'Her Yerde Yeniden Adlandır' },
-        { keys: 'Shift+Alt+F', description: 'Belgeyi Biçimlendir' }
+        { keys: 'Shift+Alt+F', description: 'Belgeyi Biçimlendir' },
+        { keys: 'Ctrl+K', description: 'Kod seçiliyken: yapay zekâ ile düzenle' },
+        { keys: 'Ctrl+I', description: 'Seçimi veya geçerli satırı yapay zekâ ile düzenle' }
       ]},
       { heading: 'Seçim', items: [
         { keys: 'Ctrl+A', description: 'Tümünü Seç' },
@@ -531,7 +583,8 @@ const tr: Locale = {
         { keys: 'Shift+Enter', description: 'Yeni satır' },
         { keys: 'Tab', description: 'Bir "/" komutunu tamamla' },
         { keys: '/', description: 'Eğik çizgi komut menüsünü göster (/init, /refresh, /fix, /optimize, /rename, /clear)' },
-        { keys: '↑ / ↓', description: 'Önceki mesajlarınızı geri getirin (kutu boşken veya imleç baştayken)' }
+        { keys: '↑ / ↓', description: 'Önceki mesajlarınızı geri getirin (kutu boşken veya imleç baştayken)' },
+        { keys: 'Ctrl+V', description: 'Mesaja görsel yapıştır' }
       ]}
     ]
   }

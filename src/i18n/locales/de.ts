@@ -105,8 +105,6 @@ const de: Locale = {
     'agent.renameSearching': 'Suche nach Referenzen zu',
     'agent.renameNoMatches': 'Keine Referenzen gefunden für',
     'agent.renameFoundIn': 'Referenzen gefunden in',
-    'agent.noChangesProposed': 'Der Agent hat keine Dateiänderungen vorgeschlagen.',
-    'agent.changesApplied': 'Änderungen übernommen.',
     'agent.changesRejected': 'Änderungen abgelehnt.',
     'agent.changesUndone': 'Änderungen rückgängig gemacht.',
     'agent.thinking': 'Denke nach…',
@@ -346,7 +344,50 @@ const de: Locale = {
     'tests.title': 'Tests',
     'tests.runAll': 'Alle ausführen',
     'tests.none': 'Keine Tests in diesem Ordner gefunden',
-    'tasks.run': 'Aufgabe ausführen…'
+    'tasks.run': 'Aufgabe ausführen…',
+    'agent.doing.read_file': 'Liest',
+    'agent.did.read_file': 'Gelesen',
+    'agent.doing.list_folder': 'Sieht nach in',
+    'agent.did.list_folder': 'Nachgesehen in',
+    'agent.doing.search_text': 'Sucht',
+    'agent.did.search_text': 'Gesucht',
+    'agent.doing.find_code': 'Sucht Code zu',
+    'agent.did.find_code': 'Code gesucht zu',
+    'agent.doing.edit_file': 'Bearbeitet',
+    'agent.did.edit_file': 'Bearbeitet',
+    'agent.doing.write_file': 'Schreibt',
+    'agent.did.write_file': 'Geschrieben',
+    'agent.doing.run_command': 'Führt aus',
+    'agent.did.run_command': 'Ausgeführt',
+    'agent.doing.mcp': 'Verwendet',
+    'agent.did.mcp': 'Verwendet',
+    'agent.ask.mcp': 'Darf ich dieses Werkzeug verwenden?',
+    'agent.permission.mcp': 'Werkzeuge von MCP-Servern verwenden',
+    'agent.noTools': 'Dieses Modell kann keine Werkzeuge verwenden. Sende die Nachricht noch einmal.',
+    'agent.noImages': 'Dieses Modell kann keine Bilder sehen. Wähle ein anderes und sende die Nachricht noch einmal.',
+    'agent.notAnImage': 'Diese Datei ließ sich nicht als Bild öffnen.',
+    'agent.attachImage': 'Bild anhängen',
+    'agent.removeImage': 'Entfernen',
+    'agent.emptyAnswer': 'Das Modell hat nichts geantwortet.',
+    'agent.limitReached': 'Du hast das Ausgabenlimit für diesen Monat erreicht. Du kannst es in den Einstellungen ändern.',
+    'spending.title': 'KI-Ausgaben',
+    'spending.month': 'Diesen Monat',
+    'spending.session': 'Sitzung',
+    'spending.limit': 'Stoppen bei (US$ pro Monat)',
+    'spending.noLimit': 'Kein Limit',
+    'spending.about': 'Eine Schätzung nach den öffentlichen Preisen; maßgeblich ist die Rechnung deines Anbieters. Lokale Modelle und Anbieter im kostenlosen Tarif zählen als null, Modelle ohne bekannten Preis nur mit ihren Tokens. Das Limit wird vor jeder Anfrage geprüft, die letzte kann es also etwas überschreiten.',
+    'spending.hint': 'Geschätzte Ausgaben. Klicken, um ein Limit zu setzen',
+    'mcp.title': 'MCP-Server',
+    'mcp.add': 'Server hinzufügen',
+    'mcp.tools': 'Werkzeuge',
+    'mcp.about': 'Sie geben dem Agenten mehr Werkzeuge: einen Browser, Dokumentation, Datenbanken, dein Ticketsystem… Füge das JSON von der Seite des Servers ein. Sie laufen mit deinen Rechten, füge also nur vertrauenswürdige hinzu.',
+    'mcp.invalid': 'Das ist nicht das JSON eines Servers: Jeder braucht ein "command" oder eine "url".',
+    'mcp.notFound': 'Dieses Programm ist nicht installiert:',
+    'mcp.ended': 'Der Server wurde beendet.',
+    'mcp.needsAccess': 'Der Server verlangt einen Schlüssel: Trage ihn unter "headers" ein. Die Anmeldung im Browser wird noch nicht unterstützt.',
+    'inline.title': 'Mit KI bearbeiten…',
+    'inline.placeholder': 'Was soll hier geändert werden?',
+    'inline.noChange': 'Das Modell hat nichts geändert.'
   },
   docs: {
     title: 'Dokumentation',
@@ -371,7 +412,8 @@ const de: Locale = {
         'Bilder, Video und Audio öffnen sich als native Vorschau.',
         'PDF, Word (.docx), Excel (.xlsx/.xls/.ods) und PowerPoint (.pptx) öffnen sich als schreibgeschützte Vorschau — PDFs werden Seite für Seite gerendert, Word wird in formatierten Text umgewandelt, Excel zeigt eine Tabelle mit Blatt-Reitern, und PowerPoint zeigt den Textinhalt jeder Folie (nicht das visuelle Folienlayout). Alte Binärformate (.doc, .ppt, .odt, .odp) und andere unbekannte Binärdateien zeigen stattdessen den „kann nicht geöffnet werden"-Platzhalter.',
         'Teilen Sie den Editor rechts (Ctrl+L) oder unten (Ctrl+Alt+L) — oder nutzen Sie das Teilen-Symbol / das „…"-Menü in der Tab-Leiste. Jede Hälfte behält ihre eigenen Tabs; das „…"-Menü bietet außerdem Alle Schließen und Gespeicherte Schließen für den jeweils aktiven Bereich.',
-        'Auch beim Schließen des Fensters mit ungespeicherten Dateien wirst du vorher gefragt.'
+        'Auch beim Schließen des Fensters mit ungespeicherten Dateien wirst du vorher gefragt.',
+        'Wähle Code aus und drücke Strg+K (oder Strg+I, das auch für die aktuelle Zeile gilt), um in Worten zu sagen, was sich ändern soll. Die Änderung erscheint an Ort und Stelle, neue Zeilen grün und alte rot: Nimm sie an oder lehne sie ab.'
       ]},
       { heading: 'Sprachunterstützung', body: [
         'JavaScript, TypeScript, JSON, CSS und HTML zeigen Fehler und Vorschläge ohne weitere Installation.',
@@ -414,12 +456,16 @@ const de: Locale = {
       { heading: 'KI-Agent — Modellstatus', body: [
         'Jedes Modell zeigt einen kleinen Punkt: Grau bedeutet nie getestet, Blau (pulsierend) bedeutet, dass gerade ein Aufruf läuft, Grün bedeutet zuletzt erfolgreich geantwortet, Rot bedeutet der Anbieter hat den Aufruf direkt abgelehnt (falscher Schlüssel, keine Guthaben, unbekanntes Modell).',
         'Ein Aufruf, der nur ein Zeitlimit überschreitet (das Modell war nur langsam), macht den Punkt NICHT rot — nur eine ausdrückliche Ablehnung durch den Anbieter tut das.',
-        'Die Einstellungen haben eine Schaltfläche „Alle Modelle testen", die jedem gelisteten Modell dieses Anbieters eine minimale Anfrage schickt (um Tokens zu sparen) und alle Punkte aktualisiert, sowie eine Schaltfläche „Alle Modell-Statuspunkte löschen", die alle Anbieter auf einmal zurücksetzt.'
+        'Die Einstellungen haben eine Schaltfläche „Alle Modelle testen", die jedem gelisteten Modell dieses Anbieters eine minimale Anfrage schickt (um Tokens zu sparen) und alle Punkte aktualisiert, sowie eine Schaltfläche „Alle Modell-Statuspunkte löschen", die alle Anbieter auf einmal zurücksetzt.',
+        'Füge Bilder ein, ziehe sie hinein oder hänge sie an, etwa den Screenshot eines Fehlers oder einen Entwurf. Das Modell muss Bilder sehen können; wenn nicht, wirst du darauf hingewiesen.'
       ]},
       { heading: 'KI-Agent — Funktionierende Modelle und CodeGravity-Code', body: [
         '„Funktionierende Modelle" ist ein spezieller Eintrag in der Anbieterliste — keine echte API. Er fasst jedes Anbieter+Modell-Paar zusammen, das gerade grün ist, über alle Ihre konfigurierten Anbieter hinweg, damit Sie direkt zu etwas springen können, von dem Sie schon wissen, dass es funktioniert.',
         '„CodeGravity-Code" ist ebenfalls kein einzelnes Modell — es sendet Ihre Anfrage gleichzeitig an bis zu 4 Ihrer aktuell grünen Modelle, und (wenn mehr als eines antwortet) bewertet eines von ihnen die Antworten und behält die beste. Jedes Modell hat 20 Sekunden Zeit, damit ein langsames Modell nicht die ganze Runde blockiert.',
-        'Dieser „Arena"-Modus kostet mehr Tokens als ein einzelnes Modell zu wählen (bis zu 4x, plus der Bewertungsaufruf), da mehrere Modelle dieselbe Anfrage beantworten — nutzen Sie ihn, wenn Sie die bestmögliche Antwort wollen und die zusätzlichen Kosten nicht stören.'
+        'Dieser „Arena"-Modus kostet mehr Tokens als ein einzelnes Modell zu wählen (bis zu 4x, plus der Bewertungsaufruf), da mehrere Modelle dieselbe Anfrage beantworten — nutzen Sie ihn, wenn Sie die bestmögliche Antwort wollen und die zusätzlichen Kosten nicht stören.',
+        'Du siehst jederzeit, was er gerade tut und wie viele Sekunden es dauert: die Antwort beim Schreiben, den laufenden Befehl und dessen Ausgabe. Er ändert nur die nötigen Teile einer Datei; klicke auf den Schritt, um die Zeilen zu sehen.',
+        'Er kann Code danach finden, was er tut, auch wenn du die Namen nicht kennst. Dieser Index entsteht und bleibt im Speicher dieses Computers; nur die gefundenen Stellen gehen an das Modell.',
+        'Jede Aufgabe endet mit ihrem Verbrauch, und unter dem Nachrichtenfeld siehst du die geschätzten Ausgaben der Sitzung und des Monats. In den Einstellungen kannst du ein Monatslimit in Dollar setzen: Ist es erreicht, stoppt der Agent.'
       ]},
       { heading: 'KI-Agent — Chatten', body: [
         'Tippen Sie „/" in das Nachrichtenfeld, um alle verfügbaren Befehle mit Beschreibung zu sehen — Tab vervollständigt die beste Übereinstimmung.',
@@ -427,6 +473,10 @@ const de: Locale = {
         'Während der Agent nachdenkt, wird die Sendeschaltfläche zu einer Stopp-Schaltfläche — klicken Sie darauf, um die Anfrage sofort abzubrechen (dies zählt nicht gegen den Statuspunkt des Modells).',
         'Wenn der Agent Dateiänderungen vorschlägt, prüfen Sie den Diff-Dialog und akzeptieren oder lehnen Sie ab. Bei Annahme aktualisieren sich bereits geöffnete Dateien in einem Tab live mit einem Tippmaschinen-Effekt, und der Explorer aktualisiert sich automatisch, um neu erstellte Dateien anzuzeigen.',
         'Drücken Sie ↑ bei leerem Eingabefeld (oder Cursor ganz am Anfang), um Ihre zuvor gesendeten Nachrichten nacheinander abzurufen, ↓ um wieder vorwärts zu gehen — währenddessen erscheint ein kleiner Zähler „history x/y" neben dem Eingabefeld.'
+      ]},
+      { heading: 'KI-Agent — MCP-Server', body: [
+        'MCP ist ein Standard, um einem Agenten mehr Werkzeuge zu geben: einen Browser steuern, aktuelle Dokumentation lesen, eine Datenbank abfragen. Drücke in Einstellungen → MCP-Server auf + und wähle einen Vorschlag, oder füge das JSON von der Seite des Servers ein, dasselbe wie in anderen Apps.',
+        'Der Agent fragt vor jedem Werkzeug, außer du schaltest das mit dem Schild-Knopf aus. Sie laufen mit deinen Rechten, und ihre Antworten gehen an deinen KI-Anbieter. Ihre Einstellungen werden verschlüsselt gespeichert, da sie oft Schlüssel enthalten. Server mit Anmeldung im Browser funktionieren noch nicht.'
       ]},
       { heading: 'KI-Agent — Selbstständig arbeiten', body: [
         'Gib dem Agenten eine ganze Aufgabe, und er arbeitet Schritt für Schritt: Er liest und durchsucht deine Dateien, ändert sie, führt Befehle wie deine Tests aus, liest die Fehler und behebt sie. Klicke auf einen Schritt, um sein Ergebnis zu sehen; die Stopp-Schaltfläche beendet alles auf einmal.',
@@ -486,7 +536,9 @@ const de: Locale = {
         { keys: 'Ctrl+F', description: 'Suchen' },
         { keys: 'Ctrl+H', description: 'Ersetzen' },
         { keys: 'F2', description: 'Überall umbenennen' },
-        { keys: 'Shift+Alt+F', description: 'Dokument formatieren' }
+        { keys: 'Shift+Alt+F', description: 'Dokument formatieren' },
+        { keys: 'Ctrl+K', description: 'Bei ausgewähltem Code: mit KI bearbeiten' },
+        { keys: 'Ctrl+I', description: 'Auswahl oder aktuelle Zeile mit KI bearbeiten' }
       ]},
       { heading: 'Auswahl', items: [
         { keys: 'Ctrl+A', description: 'Alles Auswählen' },
@@ -531,7 +583,8 @@ const de: Locale = {
         { keys: 'Umschalt+Enter', description: 'Neue Zeile' },
         { keys: 'Tab', description: 'Einen "/"-Befehl automatisch vervollständigen' },
         { keys: '/', description: 'Befehlsmenü anzeigen (/init, /refresh, /fix, /optimize, /rename, /clear)' },
-        { keys: '↑ / ↓', description: 'Frühere Nachrichten zurückholen (bei leerem Feld oder Cursor am Anfang)' }
+        { keys: '↑ / ↓', description: 'Frühere Nachrichten zurückholen (bei leerem Feld oder Cursor am Anfang)' },
+        { keys: 'Ctrl+V', description: 'Ein Bild in die Nachricht einfügen' }
       ]}
     ]
   }

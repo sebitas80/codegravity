@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import type { AgentAsk, AppConfig, LLMProvider, Theme, Language } from '@/types'
+import type { AgentAsk, AppConfig, LLMProvider, McpServerConfig, Spending, Theme, Language } from '@/types'
 import { defaultModelFor, decodeWorkingModel } from '@/ai/providers'
 import { detectSystemLanguage } from '@/i18n/detectLanguage'
 import { useModelsStore } from './modelsStore'
@@ -7,7 +7,7 @@ import { useModelsStore } from './modelsStore'
 export type ModelHealth = 'ok' | 'error'
 
 /** Looking is free; changing files or running commands is the user's call until they say otherwise. */
-const DEFAULT_ASK: AgentAsk = { read: false, write: true, run: true }
+const DEFAULT_ASK: AgentAsk = { read: false, write: true, run: true, mcp: true }
 
 interface SettingsState {
   username: string
@@ -33,6 +33,10 @@ interface SettingsState {
   /** Look for new versions of the app in the background. */
   autoUpdate: boolean
   agentAsk: AgentAsk
+  mcpServers: Record<string, McpServerConfig>
+  spending: Record<string, Spending>
+  spendingLimit: number
+  textOnlyModels: string[]
   isConfigured: boolean
 
   setUsername: (v: string) => void
@@ -117,6 +121,10 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
   language: detectSystemLanguage(),
   autoUpdate: true,
   agentAsk: DEFAULT_ASK,
+  mcpServers: {},
+  spending: {},
+  spendingLimit: 0,
+  textOnlyModels: [],
   isConfigured: false,
 
   setUsername: (v) => set({ username: v }),
@@ -166,6 +174,10 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
     language: config.language ?? detectSystemLanguage(),
     autoUpdate: config.autoUpdate ?? true,
     agentAsk: { ...DEFAULT_ASK, ...config.agentAsk },
+    mcpServers: config.mcpServers ?? {},
+    spending: config.spending ?? {},
+    spendingLimit: config.spendingLimit ?? 0,
+    textOnlyModels: config.textOnlyModels ?? [],
     isConfigured: true
   }),
 
@@ -179,6 +191,10 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
     apiKeys: {},
     paidTier: {},
     modelStatus: {},
+    mcpServers: {},
+    spending: {},
+    spendingLimit: 0,
+    textOnlyModels: [],
     isConfigured: false
   }),
 
@@ -199,6 +215,10 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
     language: get().language,
     autoUpdate: get().autoUpdate,
     agentAsk: get().agentAsk,
+    mcpServers: get().mcpServers,
+    spending: get().spending,
+    spendingLimit: get().spendingLimit,
+    textOnlyModels: get().textOnlyModels,
     createdAt: Date.now()
   })
 }))

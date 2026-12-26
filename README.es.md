@@ -45,7 +45,8 @@ es la privada de todos los procesos de la app. Con `npm run measure` lo medís e
 ### Un agente que muestra lo que hace
 
 Pedile algo con tus palabras. El agente recorre el proyecto, propone los cambios, ejecuta comandos como tus
-pruebas, lee los errores y los corrige. Cada paso queda a la vista para abrirlo y revisarlo.
+pruebas, lee los errores y los corrige. Ves qué está haciendo mientras lo hace, y cada paso queda a la vista para
+abrirlo y revisarlo. Encuentra código por lo que hace, y cambia solo las líneas que hacen falta.
 
 ![El agente trabajando paso a paso y preguntando antes de ejecutar un comando](docs/images/agent-steps.png)
 
@@ -56,6 +57,7 @@ El botón del escudo elige qué te pregunta antes:
 | Leer y buscar en archivos | No. Por los archivos con contraseñas o claves (`.env`, claves privadas…) pregunta siempre |
 | Cambiar archivos | Sí |
 | Ejecutar comandos | Sí |
+| Usar herramientas de servidores MCP | Sí |
 
 Lee y escribe solo dentro de la carpeta abierta. Los comandos no tienen ese límite: leelos antes de
 permitirlos, y desactivá esa pregunta solo con un modelo en el que confíes.
@@ -78,6 +80,13 @@ web comparar el sitio entero antes y después, lado a lado y con los enlaces fun
 
 Y además:
 
+- **Editar en el lugar.** Seleccioná código, presioná `Ctrl+K` y decí qué cambiar. Las líneas nuevas aparecen en verde
+  sobre las viejas, para aceptarlas o rechazarlas.
+- **Servidores MCP.** Dale más herramientas al agente, como un navegador o documentación actualizada, desde
+  **Configuración**. Pregunta antes de usar cada una.
+- **Imágenes.** Pegá, arrastrá o adjuntá una captura o un diseño, con modelos que puedan ver.
+- **Gasto.** Cada tarea dice cuánto usó, y podés poner un límite mensual en dólares. Son estimaciones con los precios
+  públicos.
 - **Estado de los modelos.** Un punto indica si cada modelo respondió la última vez: verde, rojo o nunca
   probado.
 - **CodeGravity-Code** manda tu pedido a hasta cuatro modelos a la vez y se queda con la mejor respuesta.
@@ -152,7 +161,7 @@ La interfaz, la documentación de la app y la lista de atajos están en 14 idiom
 
 ## Primeros pasos
 
-1. Descargá `CodeGravity-Setup-0.6.0.exe` de la
+1. Descargá `CodeGravity-Setup-0.7.0.exe` de la
    [última versión](https://github.com/sebitas80/codegravity/releases/latest) y ejecutalo. Se instala solo
    para tu usuario, sin pedir permisos de administrador.
 2. El instalador no está firmado, así que Windows puede mostrar "Windows protegió su PC". Elegí **Más
@@ -176,6 +185,7 @@ falta, el instalador lo agrega. El control de versiones necesita [Git](https://g
 | | `Ctrl+S` / `Ctrl+K S` | Guardar / guardar todo |
 | | `Ctrl+W` | Cerrar editor |
 | Editar | `Ctrl+F` / `Ctrl+H` | Buscar / reemplazar |
+| | `Ctrl+K` / `Ctrl+I` | Editar la selección / la línea con IA |
 | | `Alt+↑` / `Alt+↓` | Mover la línea |
 | Ver | `Ctrl+Shift+P` | Paleta de comandos |
 | | `` Ctrl+` `` | Mostrar u ocultar la terminal |
@@ -200,7 +210,7 @@ La lista completa está en **Ayuda → Atajos de teclado**.
 - **Sin telemetría.** Aparte de tu proveedor, la app solo consulta models.dev, por la lista de modelos,
   GitHub, por si hay una versión nueva (se apaga en **Configuración**), open-vsx.org, cuando abrís el panel
   Extensiones, y nodejs.org, solo si elegís descargar Node.js ahí. No envía claves ni datos personales.
-- **Las extensiones con código propio** se conectan por su cuenta a lo que necesiten: mirá la política de cada una.
+- **Las extensiones con código propio y los servidores MCP** se conectan por su cuenta a lo que necesiten: mirá la política de cada una.
 - La configuración está en `~/.codegravity`. **Configuración → Cerrar sesión** la borra.
 
 ## Compilarlo vos

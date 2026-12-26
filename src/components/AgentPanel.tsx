@@ -1,17 +1,21 @@
 import { useState, useRef, useEffect } from 'react'
-import { Bot, Send, Square, ChevronDown, Check } from 'lucide-react'
+import { Bot, Send, Square, ChevronDown, Check, ImagePlus, X } from 'lucide-react'
 import { useSettingsStore, getDisplayModelStatus } from '@/stores/settingsStore'
 import { useEditorStore } from '@/stores/editorStore'
 import { useAgentStore, AGENT_COMMANDS, ARENA_MAX_MODELS, isModelPending, type AgentMessage } from '@/stores/agentStore'
 import { useModelsStore, modelsFor, workingModels } from '@/stores/modelsStore'
 import { TIERED_PROVIDERS } from '@/ai/providers'
+import { formatMoney, formatTokens, NOTHING, thisMonth } from '@/ai/chat'
+import { imageUrl, MAX_IMAGES, readImage } from '@/ai/images'
+import { mcpToolOf } from '@/ai/mcp'
+import type { ChatImage } from '@/types'
 import { saveConfig } from '@/services/ipc-client'
 import { useT } from '@/i18n/useT'
 import { renderMessage } from '@/i18n/message'
 import type { TranslationKey } from '@/i18n/translations'
 import ProposedChangesDialog from './ProposedChangesDialog'
 import ModelStatusDot from './ModelStatusDot'
-import AgentStep from './AgentStep'
+import AgentStep, { useSeconds, verbKey } from './AgentStep'
 import AgentPermissions from './AgentPermissions'
 
 function useMessageText() {
@@ -148,10 +152,17 @@ function MessageBubble({ m }: { m: AgentMessage }) {
   const setSettingsOpen = useEditorStore(s => s.setSettingsOpen)
 
   if (m.kind === 'step') return <AgentStep m={m} />
+  if (m.kind === 'usage') return <UsageLine usage={m.usage!} />
+  if (m.kind === 'note') return <p className="max-w-[90%] px-1 text-xs italic text-fg-muted break-words whitespace-pre-wrap">{m.text}</p>
   if (m.kind === 'user') {
     return (
       <div className="flex justify-end">
         <div className="max-w-[85%] bg-accent-blue/15 border border-accent-blue/30 rounded-lg px-3 py-1.5 text-xs text-fg-primary break-words whitespace-pre-wrap">
+          {m.images && (
+            <div className="flex flex-wrap gap-1.5 mb-1">
+              {m.images.map((image, i) => <img key={i} src={imageUrl(image)} alt="" className="max-h-28 max-w-full rounded" />)}
+            </div>
+          )}
           {m.text}
         </div>
       </div>
@@ -191,28 +202,55 @@ function MessageBubble({ m }: { m: AgentMessage }) {
   )
 }
 
-/** Bouncing-dots bubble with an elapsed-seconds counter — more legible than a bare spinner for calls that can take a while (especially CodeGravity-Code, which runs several models at once). */
-function ThinkingIndicator() {
+/** What the model is doing, as it does it: what it says so far, and the tool it is preparing. */
+function LiveBubble() {
   const t = useT()
-  const [elapsed, setElapsed] = useState(0)
-
-  useEffect(() => {
-    setElapsed(0)
-    const id = setInterval(() => setElapsed(e => e + 1), 1000)
-    return () => clearInterval(id)
-  }, [])
+  const live = useAgentStore(s => s.live)
+  const elapsed = useSeconds(live?.since, !!live)
+  const mcp = live?.tool ? mcpToolOf(live.tool) : undefined
+  const doing = live?.tool ? `${t(verbKey(live.tool, false))} ${mcp ? `${mcp.server} · ${mcp.tool}` : live.path}`.trim() : t('agent.thinking').replace(/…$/, '')
 
   return (
-    <div className="max-w-[90%] bg-bg-tertiary border border-border-color rounded-lg px-3 py-2 flex items-center gap-2">
-      <div className="flex items-center gap-1">
-        <span className="w-1.5 h-1.5 rounded-full bg-fg-muted animate-bounce [animation-delay:-0.3s]" />
-        <span className="w-1.5 h-1.5 rounded-full bg-fg-muted animate-bounce [animation-delay:-0.15s]" />
-        <span className="w-1.5 h-1.5 rounded-full bg-fg-muted animate-bounce" />
+    <>
+      {live?.note.trim() && <p className="max-w-[90%] px-1 text-xs italic text-fg-muted break-words whitespace-pre-wrap">{live.note.trim()}</p>}
+      {live?.text && (
+        <div className="max-w-[90%] bg-bg-tertiary border border-border-color rounded-lg px-3 py-1.5 text-xs text-fg-primary break-words whitespace-pre-wrap">{live.text}</div>
+      )}
+      <div data-activity className="max-w-[90%] w-fit bg-bg-tertiary border border-border-color rounded-lg px-3 py-2 flex items-center gap-2">
+        <div className="flex items-center gap-1">
+          <span className="w-1.5 h-1.5 rounded-full bg-fg-muted animate-bounce [animation-delay:-0.3s]" />
+          <span className="w-1.5 h-1.5 rounded-full bg-fg-muted animate-bounce [animation-delay:-0.15s]" />
+          <span className="w-1.5 h-1.5 rounded-full bg-fg-muted animate-bounce" />
+        </div>
+        <span className="text-xs text-fg-muted break-all">{doing}…{elapsed > 0 ? ` · ${elapsed}s` : ''}</span>
       </div>
-      <span className="text-xs text-fg-muted">
-        {t('agent.thinking')}{elapsed > 0 ? ` · ${elapsed}s` : ''}
-      </span>
-    </div>
+    </>
+  )
+}
+
+/** What a task used. */
+function UsageLine({ usage: { tokens, cost, seconds } }: { usage: NonNullable<AgentMessage['usage']> }) {
+  const language = useSettingsStore(s => s.language)
+  const parts = [`${formatTokens(tokens, language)} tokens`, cost === null || cost === 0 ? '' : formatMoney(cost), `${seconds}s`]
+  return <p data-usage className="px-1 text-[10px] text-fg-muted">{parts.filter(Boolean).join(' · ')}</p>
+}
+
+/** What has been spent since the app opened and this month. */
+function SpendingLine() {
+  const t = useT()
+  const session = useAgentStore(s => s.session)
+  const month   = useSettingsStore(s => s.spending[thisMonth()]) ?? NOTHING
+  const limit   = useSettingsStore(s => s.spendingLimit)
+  if (month.tokens === 0) return null
+  return (
+    <button
+      data-spending
+      onClick={() => useEditorStore.getState().setSettingsOpen(true)}
+      title={t('spending.hint')}
+      className={`text-[10px] shrink-0 hover:text-fg-primary ${limit > 0 && month.cost >= limit ? 'text-error' : 'text-fg-muted'}`}
+    >
+      {t('spending.session')} {formatMoney(session.cost)} · {t('spending.month')} {formatMoney(month.cost)}{limit > 0 && ` / ${formatMoney(limit)}`}
+    </button>
   )
 }
 
@@ -244,6 +282,7 @@ export default function AgentPanel({ username }: { username: string }) {
 
   const messages   = useAgentStore(s => s.messages)
   const busy       = useAgentStore(s => s.busy)
+  const live       = useAgentStore(s => s.live)
   const pendingDiffs = useAgentStore(s => s.pendingDiffs)
   const send       = useAgentStore(s => s.send)
   const interrupt  = useAgentStore(s => s.interrupt)
@@ -256,6 +295,10 @@ export default function AgentPanel({ username }: { username: string }) {
   const thinking = busy && !pendingDiffs && lastStep !== 'asking' && lastStep !== 'running'
 
   const [input, setInput] = useState('')
+  const [images, setImages] = useState<ChatImage[]>([])
+  const [imageError, setImageError] = useState('')
+  const [dropping, setDropping] = useState(false)
+  const fileRef = useRef<HTMLInputElement>(null)
   const [historyIndex, setHistoryIndex] = useState<number | null>(null)
   const [draftInput, setDraftInput] = useState('')
   const scrollRef = useRef<HTMLDivElement>(null)
@@ -268,15 +311,27 @@ export default function AgentPanel({ username }: { username: string }) {
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight })
-  }, [messages, busy])
+  }, [messages, busy, live])
 
   function handleSend() {
     const text = input.trim()
-    if (!text || busy) return
+    if ((!text && images.length === 0) || busy) return
     setInput('')
+    setImages([])
+    setImageError('')
     setHistoryIndex(null)
-    void send(text)
+    void send(text, images)
   }
+
+  async function addImages(files: Iterable<File>) {
+    const read = await Promise.all([...files].map(readImage))
+    const good = read.filter((image): image is ChatImage => image !== null)
+    setImageError(good.length < read.length ? t('agent.notAnImage') : '')
+    setImages(before => [...before, ...good].slice(0, MAX_IMAGES))
+    textareaRef.current?.focus()
+  }
+
+  const bringsFiles = (e: React.DragEvent) => e.dataTransfer.types.includes('Files')
 
   /** Bash/Claude-Code-style recall: ArrowUp at the start of the input steps back through previously sent messages; ArrowDown steps forward and restores the in-progress draft past the newest one. */
   function handleHistoryNav(e: React.KeyboardEvent<HTMLTextAreaElement>) {
@@ -315,7 +370,12 @@ export default function AgentPanel({ username }: { username: string }) {
   }
 
   return (
-    <div className="flex flex-col h-full">
+    <div
+      className={`flex flex-col h-full ${dropping ? 'ring-1 ring-inset ring-accent-blue' : ''}`}
+      onDragOver={e => { if (bringsFiles(e)) { e.preventDefault(); setDropping(true) } }}
+      onDragLeave={e => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDropping(false) }}
+      onDrop={e => { if (bringsFiles(e)) { e.preventDefault(); setDropping(false); void addImages(e.dataTransfer.files) } }}
+    >
       <div className="flex items-center justify-between px-3 py-2 border-b border-border-color shrink-0">
         <div className="flex items-center gap-1.5">
           <Bot size={14} className="text-fg-secondary" />
@@ -338,17 +398,38 @@ export default function AgentPanel({ username }: { username: string }) {
 
         {messages.map(m => <MessageBubble key={m.id} m={m} />)}
 
-        {thinking && <ThinkingIndicator />}
+        {thinking && <LiveBubble />}
       </div>
 
       {/* Input */}
       <div className="p-2 border-t border-border-color shrink-0">
+        {imageError && <p className="mb-1 text-[11px] text-error">{imageError}</p>}
+        {images.length > 0 && (
+          <div className="flex flex-wrap gap-1.5 mb-2">
+            {images.map((image, i) => (
+              <div key={i} data-attached className="relative">
+                <img src={imageUrl(image)} alt="" className="h-12 rounded border border-border-color" />
+                <button onClick={() => setImages(images.filter((_, n) => n !== i))} title={t('agent.removeImage')} className="absolute -top-1.5 -right-1.5 w-4 h-4 flex items-center justify-center rounded-full bg-bg-secondary border border-border-color text-fg-secondary hover:text-fg-primary">
+                  <X size={10} />
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
         <div className="relative flex items-end gap-2">
+          <input ref={fileRef} type="file" accept="image/*" multiple hidden onChange={e => { void addImages([...e.target.files ?? []]); e.target.value = '' }} />
           {showCommands && <CommandMenu query={input} onPick={pickCommand} />}
           <textarea
             ref={textareaRef}
             value={input}
             onChange={e => { setInput(e.target.value); setHistoryIndex(null) }}
+            onPaste={e => {
+              const files = [...e.clipboardData.files].filter(f => f.type.startsWith('image/'))
+              // Copied from a document, the text is what matters.
+              if (files.length === 0 || e.clipboardData.types.includes('text/plain')) return
+              e.preventDefault()
+              void addImages(files)
+            }}
             onKeyDown={e => {
               if (e.key === 'Tab' && showCommands) {
                 const first = AGENT_COMMANDS.find(c => c.cmd.startsWith(input))
@@ -362,25 +443,24 @@ export default function AgentPanel({ username }: { username: string }) {
             rows={2}
             className="flex-1 bg-input-bg border border-border-color rounded px-2 py-1.5 text-xs text-fg-primary placeholder:text-fg-muted focus:border-accent-blue outline-none resize-none"
           />
+          <button onClick={() => fileRef.current?.click()} title={t('agent.attachImage')} className="shrink-0 h-8 flex items-center text-fg-muted hover:text-fg-primary transition-colors">
+            <ImagePlus size={15} />
+          </button>
           <button
             onClick={busy ? interrupt : handleSend}
-            disabled={!busy && !input.trim()}
+            disabled={!busy && !input.trim() && images.length === 0}
             title={busy ? t('agent.stop') : t('agent.send')}
             className="shrink-0 w-8 h-8 flex items-center justify-center rounded bg-accent-blue text-white hover:bg-accent-blue-hover disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
           >
             {busy ? <Square size={12} className="fill-current" /> : <Send size={14} />}
           </button>
         </div>
-        {(username || historyIndex !== null) && (
-          <div className="flex items-center justify-between mt-1 px-0.5">
-            <p className="text-[10px] text-fg-muted truncate">{username}</p>
-            {historyIndex !== null && (
-              <span className="text-[10px] text-accent-blue shrink-0 select-none">
-                history {sentCount - historyIndex}/{sentCount}
-              </span>
-            )}
-          </div>
-        )}
+        <div className="flex items-center justify-between gap-2 mt-1 px-0.5">
+          <p className="text-[10px] text-fg-muted truncate">{username}</p>
+          {historyIndex !== null
+            ? <span className="text-[10px] text-accent-blue shrink-0 select-none">history {sentCount - historyIndex}/{sentCount}</span>
+            : <SpendingLine />}
+        </div>
       </div>
 
       {pendingDiffs && (

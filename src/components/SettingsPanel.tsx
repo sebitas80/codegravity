@@ -9,7 +9,10 @@ import { renderMessage } from '@/i18n/message'
 import { LOCALES } from '@/i18n/locales'
 import { PROVIDERS, getProvider, isProviderConfigured, TIERED_PROVIDERS, decodeWorkingModel } from '@/ai/providers'
 import { ARENA_MAX_MODELS, isModelPending, markPending, recordModelResult, useAgentStore } from '@/stores/agentStore'
+import { chat, formatMoney, formatTokens, NOTHING, thisMonth } from '@/ai/chat'
 import ModelStatusDot from './ModelStatusDot'
+import McpSettings from './McpSettings'
+import { syncMcp } from '@/ai/mcp'
 import ProviderIcon from './ProviderIcon'
 import Dialog from './Dialog'
 import type { LLMProvider, Theme, Language, ApiKeysExportFile } from '@/types'
@@ -77,6 +80,43 @@ function DropdownField<T extends string>({
           </>
         )}
       </div>
+    </div>
+  )
+}
+
+/** What was spent this month, and the most it may be. */
+function SpendingSettings() {
+  const t = useT()
+  const language = useSettingsStore(s => s.language)
+  const month = useSettingsStore(s => s.spending[thisMonth()]) ?? NOTHING
+  const limit = useSettingsStore(s => s.spendingLimit)
+  const [text, setText] = useState(limit > 0 ? String(limit) : '')
+
+  function save() {
+    const typed = Number(text.replace(',', '.'))
+    const spendingLimit = Number.isFinite(typed) && typed > 0 ? typed : 0
+    setText(spendingLimit > 0 ? String(spendingLimit) : '')
+    useSettingsStore.setState({ spendingLimit })
+    void saveConfig(useSettingsStore.getState().toConfig())
+  }
+
+  return (
+    <div>
+      <label className="block text-xs text-fg-secondary uppercase tracking-wider mb-2">{t('spending.title')}</label>
+      <p className="text-xs text-fg-primary mb-2">{t('spending.month')}: {formatMoney(month.cost)} · {formatTokens(month.tokens, language)} tokens</p>
+      <label className="flex items-center justify-between gap-2 text-xs text-fg-primary">
+        {t('spending.limit')}
+        <input
+          type="text"
+          inputMode="decimal"
+          value={text}
+          onChange={e => setText(e.target.value)}
+          onBlur={save}
+          placeholder={t('spending.noLimit')}
+          className="w-32 bg-input-bg border border-border-color rounded px-3 py-1.5 text-xs text-fg-primary placeholder:text-fg-muted focus:border-accent-blue"
+        />
+      </label>
+      <p className="mt-1.5 text-[11px] text-fg-muted">{t('spending.about')}</p>
     </div>
   )
 }
@@ -242,6 +282,7 @@ export default function SettingsPanel({ onClose }: { onClose: () => void }) {
     useAgentStore.getState().clear()
     useAgentStore.setState({ recordHistory: [] })
     useSettingsStore.getState().logout()
+    syncMcp()
     onClose()
   }
 
@@ -273,7 +314,7 @@ export default function SettingsPanel({ onClose }: { onClose: () => void }) {
       // One model that never answers shouldn't hold up the rest of the test.
       const requestId = crypto.randomUUID()
       const timer = setTimeout(() => { void window.codegravity.aiAbort(requestId) }, TEST_TIMEOUT_MS)
-      const res = await window.codegravity.aiChat({
+      const res = await chat({
         requestId,
         provider: realProvider,
         apiKey: apiKeys[realProvider] ?? '',
@@ -511,6 +552,9 @@ export default function SettingsPanel({ onClose }: { onClose: () => void }) {
               </div>
             )}
           </div>
+
+          <SpendingSettings />
+          <McpSettings />
 
           <div className="pt-2 border-t border-border-color space-y-2">
             <div className="flex gap-2">

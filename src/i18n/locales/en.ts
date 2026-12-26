@@ -104,8 +104,6 @@ export const enUi = {
   'agent.renameSearching': 'Searching for references to',
   'agent.renameNoMatches': 'No references found for',
   'agent.renameFoundIn': 'Found references in',
-  'agent.noChangesProposed': "The agent didn't propose any file changes.",
-  'agent.changesApplied': 'Changes applied.',
   'agent.changesRejected': 'Changes rejected.',
   'agent.changesUndone': 'Changes undone.',
   'agent.thinking': 'Thinking…',
@@ -345,7 +343,50 @@ export const enUi = {
   'tests.title': 'Tests',
   'tests.runAll': 'Run all',
   'tests.none': 'No tests found in this folder',
-  'tasks.run': 'Run a task…'
+  'tasks.run': 'Run a task…',
+  'agent.doing.read_file': 'Reading',
+  'agent.did.read_file': 'Read',
+  'agent.doing.list_folder': 'Looking in',
+  'agent.did.list_folder': 'Looked in',
+  'agent.doing.search_text': 'Searching for',
+  'agent.did.search_text': 'Searched for',
+  'agent.doing.find_code': 'Finding code about',
+  'agent.did.find_code': 'Looked for code about',
+  'agent.doing.edit_file': 'Editing',
+  'agent.did.edit_file': 'Edited',
+  'agent.doing.write_file': 'Writing',
+  'agent.did.write_file': 'Wrote',
+  'agent.doing.run_command': 'Running',
+  'agent.did.run_command': 'Ran',
+  'agent.doing.mcp': 'Using',
+  'agent.did.mcp': 'Used',
+  'agent.ask.mcp': 'May I use this tool?',
+  'agent.permission.mcp': 'Using tools of MCP servers',
+  'agent.noTools': 'This model can\'t use tools. Send the message again.',
+  'agent.noImages': 'This model can\'t see images. Choose another one and send the message again.',
+  'agent.notAnImage': 'That file couldn\'t be opened as an image.',
+  'agent.attachImage': 'Attach an image',
+  'agent.removeImage': 'Remove',
+  'agent.emptyAnswer': 'The model answered nothing.',
+  'agent.limitReached': 'You reached this month\'s spending limit. You can change it in Settings.',
+  'spending.title': 'AI spending',
+  'spending.month': 'This month',
+  'spending.session': 'Session',
+  'spending.limit': 'Stop at (US$ per month)',
+  'spending.noLimit': 'No limit',
+  'spending.about': 'An estimate from the public prices; your provider\'s bill is the one that counts. Local models and providers set to the Free plan count as zero, and models without a known price only add tokens. The limit is checked before each request, so the last one can go a little over.',
+  'spending.hint': 'Estimated spending. Click to set a limit',
+  'mcp.title': 'MCP servers',
+  'mcp.add': 'Add a server',
+  'mcp.tools': 'tools',
+  'mcp.about': 'They give the agent more tools: a browser, documentation, databases, your issue tracker… Paste the JSON from the page of the server. They run with your permissions, so add only the ones you trust.',
+  'mcp.invalid': 'That isn\'t the JSON of a server: each one needs a "command" or a "url".',
+  'mcp.notFound': 'This program isn\'t installed:',
+  'mcp.ended': 'The server closed.',
+  'mcp.needsAccess': 'The server asks for a key: add it in "headers". Signing in through the browser isn\'t supported yet.',
+  'inline.title': 'Edit with AI…',
+  'inline.placeholder': 'What should change here?',
+  'inline.noChange': 'The model changed nothing.'
 }
 
 const en: Locale = {
@@ -374,7 +415,8 @@ const en: Locale = {
         'Images, video and audio open as a native preview.',
         'PDF, Word (.docx), Excel (.xlsx/.xls/.ods) and PowerPoint (.pptx) open as a read-only preview — PDFs render page by page, Word converts to formatted text, Excel shows a spreadsheet with sheet tabs, and PowerPoint shows the text content of each slide (not the visual slide layout). Legacy binary formats (.doc, .ppt, .odt, .odp) and other unrecognized binaries show a "can\'t open" placeholder instead.',
         'Split the editor right (Ctrl+L) or down (Ctrl+Alt+L) — or use the split icon / "…" menu in the tab bar. Each half keeps its own tabs; the "…" menu also has Close All and Close Saved for whichever pane you\'re in.',
-        'Closing the window with unsaved files asks you first, too.'
+        'Closing the window with unsaved files asks you first, too.',
+        'Select some code and press Ctrl+K (or Ctrl+I, which also works on the current line) to say in words what to change. The change appears in place, new lines in green and old ones in red: Accept or Reject it.'
       ]},
       { heading: 'Language Support', body: [
         'JavaScript, TypeScript, JSON, CSS and HTML show errors and suggestions with nothing else to install.',
@@ -417,12 +459,16 @@ const en: Locale = {
       { heading: 'AI Agent — Model Health', body: [
         'Every model shows a small dot: gray means never tried, blue (pulsing) means a call to it is in flight right now, green means it last answered successfully, red means the provider rejected the call outright (bad key, no credits, unknown model).',
         'A call that merely times out (the model was just slow) does NOT turn the dot red — only an explicit rejection from the provider does.',
-        'Settings has a "Test all models" button that pings every currently listed model for that provider with a one-word throwaway prompt (to save tokens) and updates all their dots, plus a "Clear all model status dots" button that resets every provider at once.'
+        'Settings has a "Test all models" button that pings every currently listed model for that provider with a one-word throwaway prompt (to save tokens) and updates all their dots, plus a "Clear all model status dots" button that resets every provider at once.',
+        'Paste, drag or attach images, such as a screenshot of an error or a design. The model has to be able to see images; if it can\'t, you are told.'
       ]},
       { heading: 'AI Agent — Working Models & CodeGravity-Code', body: [
         '"Working Models" is a special entry in the provider list — not a real API. It aggregates every provider+model pair that is currently green, across all your configured providers, so you can jump straight to something you already know works.',
         '"CodeGravity-Code" is also not a single model — it sends your request to up to 4 of your currently-green models at once, and (when more than one answers) has one of them judge the field and keep the best answer. Each model gets a 20-second time budget so one slow model can\'t stall the whole round.',
-        'This "arena" mode costs more tokens than picking a single model (up to 4x, plus a judging call), since several models answer the same request — use it when you want the best possible answer and don\'t mind the extra cost.'
+        'This "arena" mode costs more tokens than picking a single model (up to 4x, plus a judging call), since several models answer the same request — use it when you want the best possible answer and don\'t mind the extra cost.',
+        'You see what it is doing at every moment, with the seconds it takes: the answer as it is written, the command that is running and what it prints. It changes only the parts of a file that need it; click the step to see the lines.',
+        'It can find code by what it does, even if you don\'t know the names. That index is made and kept in this computer\'s memory; only the pieces it finds are sent to the model.',
+        'Each task ends with what it used, and below the message box you see the estimated spending of the session and the month. In Settings you can set a monthly limit in dollars: when it is reached, the agent stops.'
       ]},
       { heading: 'AI Agent — Chatting', body: [
         'Type "/" in the message box to see every available command with a description — Tab autocompletes the top match.',
@@ -430,6 +476,10 @@ const en: Locale = {
         'While the agent is thinking, the send button turns into a stop button — click it to cancel the request immediately (this does not count against the model\'s health dot).',
         'When the agent proposes file changes, review the diff dialog and Accept or Reject. On Accept, files already open in a tab update live with a typewriter-style reveal, and the Explorer refreshes automatically to show any newly created file.',
         'Press ↑ with the input empty (or the cursor at the very start) to recall your previously sent messages one at a time, ↓ to move forward again — a small "history x/y" counter appears next to the input while you\'re browsing it.'
+      ]},
+      { heading: 'AI Agent — MCP Servers', body: [
+        'MCP is a standard way to give an agent more tools: control a browser, read up-to-date documentation, query a database. In Settings → MCP servers press + and choose one of the suggestions, or paste the JSON that the page of the server gives, the same that other apps use.',
+        'The agent asks before using each tool, unless you turn that off with the shield button. They run with your permissions, and what they answer is sent to your AI provider. Their settings are stored encrypted, since they often hold keys. The ones that need you to sign in through the browser don\'t work yet.'
       ]},
       { heading: 'AI Agent — Working by Itself', body: [
         'Ask for a whole task and the agent works step by step: it reads and searches your files, changes them, runs commands such as your tests, reads the errors and fixes them. Click a step to see its result; the stop button ends everything at once.',
@@ -489,7 +539,9 @@ const en: Locale = {
         { keys: 'Ctrl+F', description: 'Find' },
         { keys: 'Ctrl+H', description: 'Replace' },
         { keys: 'F2', description: 'Rename Everywhere' },
-        { keys: 'Shift+Alt+F', description: 'Format Document' }
+        { keys: 'Shift+Alt+F', description: 'Format Document' },
+        { keys: 'Ctrl+K', description: 'With code selected: edit it with AI' },
+        { keys: 'Ctrl+I', description: 'Edit the selection, or the current line, with AI' }
       ]},
       { heading: 'Selection', items: [
         { keys: 'Ctrl+A', description: 'Select All' },
@@ -534,7 +586,8 @@ const en: Locale = {
         { keys: 'Shift+Enter', description: 'New line' },
         { keys: 'Tab', description: 'Autocomplete a "/" command' },
         { keys: '/', description: 'Show the slash-command menu (/init, /refresh, /fix, /optimize, /rename, /clear)' },
-        { keys: '↑ / ↓', description: 'Recall your previous messages (with the box empty or the cursor at the start)' }
+        { keys: '↑ / ↓', description: 'Recall your previous messages (with the box empty or the cursor at the start)' },
+        { keys: 'Ctrl+V', description: 'Paste an image into the message' }
       ]}
     ]
   }

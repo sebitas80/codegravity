@@ -126,7 +126,7 @@ pub async fn host_start(servers: State<'_, crate::lsp::Servers>, key: String, id
     };
     let mut command = quiet(&node);
     command.arg(script).current_dir(cwd.filter(|dir| dir.is_dir()).unwrap_or_else(crate::config::home_dir));
-    Ok(match crate::lsp::run(&servers, key, command, on_message) {
+    Ok(match crate::lsp::run(&servers, key, command, crate::lsp::Framing::Headers, on_message) {
         Ok(()) => json!({ "success": true, "extensions": folder(), "data": data_folder() }),
         Err(err) => json!({ "success": false, "error": err.to_string() }),
     })

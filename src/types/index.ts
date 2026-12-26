@@ -7,6 +7,24 @@ export interface AgentAsk {
   read: boolean
   write: boolean
   run: boolean
+  /** Using the tools of MCP servers. */
+  mcp: boolean
+}
+
+/** A program or address that offers tools to the agent, in the shape other apps use for it. */
+export interface McpServerConfig {
+  command?: string
+  args?: string[]
+  env?: Record<string, string>
+  url?: string
+  headers?: Record<string, string>
+  disabled?: boolean
+}
+
+/** What was used of a model, and what it cost in dollars. */
+export interface Spending {
+  tokens: number
+  cost: number
 }
 
 export interface AppConfig {
@@ -37,6 +55,13 @@ export interface AppConfig {
   autoUpdate?: boolean
   /** What the agent asks about before doing it. */
   agentAsk?: AgentAsk
+  mcpServers?: Record<string, McpServerConfig>
+  /** By month ("2026-12"). */
+  spending?: Record<string, Spending>
+  /** Dollars per month after which the agent stops; 0 or absent for no limit. */
+  spendingLimit?: number
+  /** "provider::model" of the ones that can't use tools the native way. */
+  textOnlyModels?: string[]
   createdAt: number
   savedAt?: number
 }
@@ -60,9 +85,78 @@ export interface ApiKeysExportFile {
   paidTier: Partial<Record<LLMProvider, boolean>>
 }
 
+export interface ChatImage {
+  mime: string
+  /** In base64. */
+  data: string
+}
+
+export interface ToolCall {
+  id: string
+  name: string
+  input: Record<string, unknown>
+  /** What the model wrote, when it wasn't valid JSON. */
+  invalid?: string
+}
+
+export interface ToolResult {
+  id: string
+  content: string
+  failed?: boolean
+  images?: ChatImage[]
+}
+
+export interface ToolSpec {
+  name: string
+  description: string
+  /** JSON Schema of its input. */
+  parameters: Record<string, unknown>
+}
+
+/** One shape for every provider; ai.rs turns it into theirs. */
 export interface ChatMessage {
   role: 'user' | 'assistant'
   content: string
+  images?: ChatImage[]
+  calls?: ToolCall[]
+  results?: ToolResult[]
+  /** The provider's own form of this answer, only for the same model that gave it. */
+  raw?: unknown
+}
+
+export interface TokenUsage {
+  input: number
+  output: number
+  cacheRead: number
+  cacheWrite: number
+  /** In dollars, when the provider says it. */
+  cost?: number
+}
+
+/** What arrives while the model answers. `input` is what it's writing for the tool of the last `call`. */
+export type ChatEvent =
+  | { type: 'text' | 'note' | 'input'; text: string }
+  | { type: 'thinking' }
+  | { type: 'call'; name: string }
+
+/** Prices in dollars per million tokens. Null where the catalog doesn't know. */
+export interface ModelInfo {
+  input: number | null
+  output: number | null
+  cacheRead: number | null
+  cacheWrite: number | null
+  tools: boolean | null
+  images: boolean | null
+}
+
+export interface CodePlace {
+  /** Relative to the folder searched. */
+  path: string
+  start: number
+  end: number
+  name: string
+  score: number
+  text: string | null
 }
 
 export interface AiChatRequest {
@@ -71,6 +165,7 @@ export interface AiChatRequest {
   model: string
   system?: string
   messages: ChatMessage[]
+  tools?: ToolSpec[]
   /** Lets the renderer cancel this specific in-flight call via `aiAbort`. */
   requestId?: string
 }
@@ -80,6 +175,11 @@ export interface AiChatResult {
   content: string
   /** The model hit its output limit, so `content` ends mid-way. */
   truncated?: boolean
+  /** What it said it was doing between tools, when that comes apart from the text. */
+  notes?: string[]
+  calls?: ToolCall[]
+  raw?: unknown
+  usage?: TokenUsage
   error?: string
 }
 
@@ -160,6 +260,9 @@ export interface BackendAPI {
   // Search
   searchInFiles: (query: string, rootPath: string, maxResults?: number) => Promise<{ success: boolean; results: SearchResult[]; error?: string }>
 
+  /** Finds code by what it's about. `text`: bring the start of each place. */
+  codeFind: (rootPath: string, query: string, max: number, text: boolean) => Promise<{ places: CodePlace[]; files: number }>
+
   // Git
   gitStatus:       (repoPath: string) => Promise<{ success: boolean; files: GitFileStatus[]; error?: string }>
   gitBranch:       (repoPath: string) => Promise<{ success: boolean; branch: string }>
@@ -179,7 +282,8 @@ export interface BackendAPI {
   gitDiffText:     (repoPath: string) => Promise<{ success: boolean; diff: string; error?: string }>
 
   // AI
-  aiChat: (req: AiChatRequest) => Promise<AiChatResult>
+  aiChat: (req: AiChatRequest, onEvent?: (event: ChatEvent) => void) => Promise<AiChatResult>
+  aiModelInfo: (provider: LLMProvider, model: string) => Promise<ModelInfo | null>
   aiAbort: (requestId: string) => Promise<{ success: boolean }>
   aiListModels: (req: { provider: LLMProvider; apiKey: string; paidTier: boolean }) => Promise<{ success: boolean; models: { id: string; label: string }[]; error?: string }>
   aiOllamaLocalModels: (modelsFolder: string) => Promise<{ success: boolean; models: string[]; error?: string }>
@@ -193,8 +297,8 @@ export interface BackendAPI {
   recordPreviewStop: () => Promise<{ success: boolean }>
 
   // Commands run by the agent
-  /** Resolves when the command ends, is stopped or runs out of time. */
-  agentRun:     (command: string, cwd: string, requestId: string) => Promise<{ output: string; exitCode: number; ended: 'exit' | 'stopped' | 'timeout' | 'error' }>
+  /** Resolves when the command ends, is stopped or runs out of time. `onOutput` gets the last part of what it has printed so far. */
+  agentRun:     (command: string, cwd: string, requestId: string, onOutput?: (text: string) => void) => Promise<{ output: string; exitCode: number; ended: 'exit' | 'stopped' | 'timeout' | 'error' }>
   agentRunStop: (requestId: string) => Promise<{ success: boolean }>
 
   lspInstalled: (program: string) => Promise<boolean>
@@ -202,6 +306,10 @@ export interface BackendAPI {
   lspStart:     (id: string, program: string, args: string[], cwd: string, onMessage: (message: string) => void) => Promise<{ success: boolean; processId?: number; error?: string }>
   lspSend:      (id: string, message: string) => void
   lspStop:      (id: string) => void
+
+  /** Starts an MCP server; lspSend and lspStop work with its `id`. When it ends, `{"complaint": "…"}` and an empty message arrive. */
+  mcpStart: (id: string, command: string, args: string[], env: Record<string, string>, onMessage: (message: string) => void) => Promise<{ success: boolean; error?: string }>
+  mcpHttp:  (url: string, headers: Record<string, string>, message: unknown) => Promise<{ status?: number; session?: string; answer?: any; error?: string }>
 
   extSearch:      (query: string, category: 'Themes' | 'Snippets' | '') => Promise<{ success: true; extensions: RegistryExtension[] } | { success: false; error: string }>
   extDetails:     (id: string) => Promise<ExtensionDetails>

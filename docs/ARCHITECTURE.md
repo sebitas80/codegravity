@@ -54,7 +54,10 @@ form `t:<translation key>[:<detail>]`, for example `t:agent.networkBlocked:openr
 | `extensions.rs` | Searches Open VSX and unpacks extensions: only the data files, or everything if the person agreed to run its code. |
 | `host.rs` | Starts the process of an extension with code, finds or downloads Node.js, and keeps the extensions' secrets encrypted. |
 | `terminal.rs` | Terminal sessions through ConPTY. Output is grouped, so a flood of text doesn't freeze the window. |
-| `ai.rs` | Calls the providers, cancels requests, and turns network failures into useful messages. |
+| `ai.rs` | Calls the providers, turning one shape of conversation into each one's, cancels requests, and turns network failures into useful messages. |
+| `stream.rs` | Puts together the answers that arrive piece by piece: text, tool calls and what was used. |
+| `index.rs` | Finds code by what it's about: splits files into functions and sections, and ranks them by their words (BM25). In memory only. |
+| `mcp.rs` | Starts MCP servers, or sends them messages over HTTP. `src/ai/mcp.ts` speaks the protocol. |
 | `catalog.rs` | Keeps the model lists current. |
 | `http.rs` | A small web server that only answers this computer. |
 | `live_server.rs` | Serves the workspace and reloads the browser when a file changes. |
@@ -87,8 +90,10 @@ first. If you never picked a model by hand, the app follows the newest release o
 - **Permissions:** the commands are declared to Tauri's permission system and only the app's own page
   has them. A web page shown inside a preview can't call any. The tests check this.
 - **Local servers** listen on `127.0.0.1` and refuse paths outside the workspace.
-- **The agent** can only propose changes to files inside the open folder, and nothing is written until
-  you accept the diff.
+- **The agent** can only change files inside the open folder and, unless you turn the question off, nothing is written
+  until you accept the diff.
+- **MCP servers** run only after you add them; one listed inside a project is never started. Their settings are encrypted
+  like the keys.
 - **Links** open in your browser. The window never leaves the app.
 
 ## Tests
@@ -101,13 +106,20 @@ first. If you never picked a model by hand, the app follows the newest release o
 
 ## The agent
 
-`runTurn` in `src/stores/agentStore.ts` is the whole loop: ask the model, write the files and carry out the
-actions in its reply, hand it the results, and ask again until a reply has no actions.
+`runTurn` in `src/stores/agentStore.ts` is the whole loop: ask the model, use the tools of its reply, hand it the
+results, and ask again until a reply uses none.
 
-Files and actions are plain text in the reply (`<<<FILE: …>>>`, `<<<READ: …>>>`, `<<<RUN: …>>>`; see `src/ai/`)
-instead of each provider's own tool format, so every model of every provider can use them.
+`src/ai/tools.ts` lists the tools. Models use them through their provider's own tool calling. The ones that can't
+(the catalogue says so, or the provider refuses them) write the same calls as text, which `agentActions.ts` reads:
+`<<<READ: …>>>`, `<<<EDIT: …>>>`, `<<<RUN: …>>>`. From there on both are the same.
 
-`performAction` is the only way to an action, and the place where permission is asked.
+- `performCall` and `performWrites` are the only ways to use a tool, and the places where permission is asked.
+- `edits.ts` changes parts of a file. A text that isn't there, or is there twice, is explained to the model instead of
+  guessed.
+- During a task the conversation only grows: what was already sent isn't touched, because providers charge less for a
+  beginning they have seen. Earlier tasks are told in short.
+- `chat.ts` is the door for every call to a model: it counts what is spent and applies the monthly limit.
+- `src/components/InlineEdit.tsx` is `Ctrl+K`: one question, outside the conversation.
 
 ## Language servers
 

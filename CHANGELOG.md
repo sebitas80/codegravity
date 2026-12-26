@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.7.0 — 2026-12-25
+
+### Added
+- The agent edits only the parts of a file that change, instead of writing it whole again.
+- It uses each provider's own tool calling. Models that don't have it keep working through text, and which ones is
+  remembered.
+- It finds code by what it does, not only by exact text, with an index kept in this computer's memory.
+- `Ctrl+K` with code selected, or `Ctrl+I`: say what to change and see it in place, to accept or reject.
+- MCP servers, by program or by address: their tools, for the agent. It asks before using each one.
+- Images in the chat: paste, drag or attach them.
+- What was spent by each task, this session and this month, and a monthly limit in dollars.
+- The answer appears as it is written, and the panel says what the agent is doing, for how long, and what a command
+  prints while it runs. Each change shows its lines.
+
+### Changed
+- What a request shares with the previous one is sent the same way, so providers that keep it charge less for it.
+- Answers may take as long as they need while they keep arriving; before, 60 seconds was the most.
+
+### Fixed
+- The open file was sent to the model even if it held passwords or keys, such as `.env`.
+- A file read while a change was still being "typed" in its tab could reach the model incomplete.
+
 ## 0.6.0 — 2026-12-25
 
 ### Added

@@ -105,8 +105,6 @@ const id: Locale = {
     'agent.renameSearching': 'Mencari referensi ke',
     'agent.renameNoMatches': 'Tidak ada referensi untuk',
     'agent.renameFoundIn': 'Referensi ditemukan di',
-    'agent.noChangesProposed': 'Agen tidak mengusulkan perubahan file apa pun.',
-    'agent.changesApplied': 'Perubahan diterapkan.',
     'agent.changesRejected': 'Perubahan ditolak.',
     'agent.changesUndone': 'Perubahan dibatalkan.',
     'agent.thinking': 'Berpikir…',
@@ -346,7 +344,50 @@ const id: Locale = {
     'tests.title': 'Tes',
     'tests.runAll': 'Jalankan semua',
     'tests.none': 'Tidak ada tes di folder ini',
-    'tasks.run': 'Jalankan tugas…'
+    'tasks.run': 'Jalankan tugas…',
+    'agent.doing.read_file': 'Membaca',
+    'agent.did.read_file': 'Dibaca',
+    'agent.doing.list_folder': 'Melihat',
+    'agent.did.list_folder': 'Dilihat',
+    'agent.doing.search_text': 'Mencari',
+    'agent.did.search_text': 'Dicari',
+    'agent.doing.find_code': 'Mencari kode tentang',
+    'agent.did.find_code': 'Mencari kode tentang',
+    'agent.doing.edit_file': 'Mengedit',
+    'agent.did.edit_file': 'Diedit',
+    'agent.doing.write_file': 'Menulis',
+    'agent.did.write_file': 'Ditulis',
+    'agent.doing.run_command': 'Menjalankan',
+    'agent.did.run_command': 'Dijalankan',
+    'agent.doing.mcp': 'Memakai',
+    'agent.did.mcp': 'Dipakai',
+    'agent.ask.mcp': 'Boleh saya memakai alat ini?',
+    'agent.permission.mcp': 'Memakai alat dari server MCP',
+    'agent.noTools': 'Model ini tidak bisa memakai alat. Kirim lagi pesannya.',
+    'agent.noImages': 'Model ini tidak bisa melihat gambar. Pilih yang lain dan kirim lagi pesannya.',
+    'agent.notAnImage': 'Berkas itu tidak bisa dibuka sebagai gambar.',
+    'agent.attachImage': 'Lampirkan gambar',
+    'agent.removeImage': 'Lepas',
+    'agent.emptyAnswer': 'Model tidak menjawab apa pun.',
+    'agent.limitReached': 'Batas pengeluaran bulan ini sudah tercapai. Anda bisa mengubahnya di Pengaturan.',
+    'spending.title': 'Pengeluaran AI',
+    'spending.month': 'Bulan ini',
+    'spending.session': 'Sesi',
+    'spending.limit': 'Berhenti di (US$ per bulan)',
+    'spending.noLimit': 'Tanpa batas',
+    'spending.about': 'Perkiraan dari harga publik; yang berlaku adalah tagihan penyedia Anda. Model lokal dan penyedia dengan paket Gratis dihitung nol, dan model tanpa harga yang diketahui hanya menambah token. Batas diperiksa sebelum tiap permintaan, jadi yang terakhir bisa sedikit melewatinya.',
+    'spending.hint': 'Perkiraan pengeluaran. Klik untuk memasang batas',
+    'mcp.title': 'Server MCP',
+    'mcp.add': 'Tambah server',
+    'mcp.tools': 'alat',
+    'mcp.about': 'Memberi agen lebih banyak alat: peramban, dokumentasi, basis data, pelacak tugas Anda… Tempel JSON dari halaman server. Berjalan dengan izin Anda, jadi tambahkan hanya yang Anda percaya.',
+    'mcp.invalid': 'Itu bukan JSON sebuah server: masing-masing perlu "command" atau "url".',
+    'mcp.notFound': 'Program ini belum terpasang:',
+    'mcp.ended': 'Server tertutup.',
+    'mcp.needsAccess': 'Server meminta kunci: tambahkan di "headers". Masuk lewat peramban belum didukung.',
+    'inline.title': 'Edit dengan AI…',
+    'inline.placeholder': 'Apa yang perlu diubah di sini?',
+    'inline.noChange': 'Model tidak mengubah apa pun.'
   },
   docs: {
     title: 'Dokumentasi',
@@ -371,7 +412,8 @@ const id: Locale = {
         'Gambar, video, dan audio dibuka sebagai pratinjau bawaan.',
         'PDF, Word (.docx), Excel (.xlsx/.xls/.ods), dan PowerPoint (.pptx) dibuka sebagai pratinjau baca-saja — PDF per halaman, Word sebagai teks berformat, Excel sebagai lembar kerja dengan tab sheet, dan PowerPoint menampilkan teks tiap slide (bukan tata letaknya). Format biner lama (.doc, .ppt, .odt, .odp) dan file biner lain yang tidak dikenal menampilkan pesan "tidak dapat dibuka".',
         'Bagi editor ke kanan (Ctrl+L) atau ke bawah (Ctrl+Alt+L) — atau gunakan ikon bagi / menu "…" di bilah tab. Setiap bagian punya tabnya sendiri; menu "…" juga berisi Tutup Semua dan Tutup yang Tersimpan untuk panel tempat Anda berada.',
-        'Menutup jendela dengan file yang belum disimpan juga akan bertanya dulu.'
+        'Menutup jendela dengan file yang belum disimpan juga akan bertanya dulu.',
+        'Pilih kode lalu tekan Ctrl+K (atau Ctrl+I, yang juga berlaku untuk baris saat ini) untuk menjelaskan dengan kata-kata apa yang diubah. Perubahan muncul di tempatnya, baris baru hijau dan yang lama merah: terima atau tolak.'
       ]},
       { heading: 'Dukungan Bahasa', body: [
         'JavaScript, TypeScript, JSON, CSS, dan HTML menampilkan kesalahan dan saran tanpa memasang apa pun lagi.',
@@ -414,12 +456,16 @@ const id: Locale = {
       { heading: 'Agen AI — Status Model', body: [
         'Setiap model menampilkan titik kecil: abu-abu berarti belum pernah dicoba, biru (berkedip) berarti sedang ada panggilan, hijau berarti jawaban terakhir berhasil, merah berarti penyedia menolak panggilan secara tegas (kunci salah, kredit habis, model tidak dikenal).',
         'Sekadar habis waktu (model hanya lambat) TIDAK membuat titik menjadi merah — hanya penolakan tegas dari penyedia.',
-        'Pengaturan punya tombol "Uji semua model" yang mengirim prompt satu kata (untuk menghemat token) ke setiap model penyedia itu dan memperbarui semua titik, serta tombol "Hapus semua titik status model" yang mengatur ulang semua penyedia sekaligus.'
+        'Pengaturan punya tombol "Uji semua model" yang mengirim prompt satu kata (untuk menghemat token) ke setiap model penyedia itu dan memperbarui semua titik, serta tombol "Hapus semua titik status model" yang mengatur ulang semua penyedia sekaligus.',
+        'Tempel, seret, atau lampirkan gambar, misalnya tangkapan layar error atau desain. Modelnya harus bisa melihat gambar; jika tidak, Anda akan diberi tahu.'
       ]},
       { heading: 'Agen AI — Working Models & CodeGravity-Code', body: [
         '"Working Models" adalah entri khusus di daftar penyedia — bukan API sungguhan. Isinya setiap pasangan penyedia+model yang saat ini hijau dari semua penyedia yang Anda atur, sehingga Anda bisa langsung memakai yang pasti berfungsi.',
         '"CodeGravity-Code" juga bukan satu model — permintaan Anda dikirim ke hingga 4 model hijau sekaligus, dan (bila lebih dari satu menjawab) salah satunya menilai jawaban dan menyimpan yang terbaik. Setiap model diberi waktu 20 detik agar satu model lambat tidak menghambat seluruh putaran.',
-        'Mode "arena" ini memakai lebih banyak token daripada satu model (hingga 4x, ditambah panggilan penilaian), karena beberapa model menjawab permintaan yang sama — gunakan saat Anda menginginkan jawaban terbaik dan tidak keberatan dengan biaya tambahan.'
+        'Mode "arena" ini memakai lebih banyak token daripada satu model (hingga 4x, ditambah panggilan penilaian), karena beberapa model menjawab permintaan yang sama — gunakan saat Anda menginginkan jawaban terbaik dan tidak keberatan dengan biaya tambahan.',
+        'Anda melihat apa yang sedang dikerjakannya setiap saat beserta detiknya: jawaban saat ditulis, perintah yang berjalan, dan keluarannya. Ia hanya mengubah bagian berkas yang perlu; klik langkahnya untuk melihat barisnya.',
+        'Ia bisa menemukan kode dari fungsinya, meski Anda tidak tahu namanya. Indeks itu dibuat dan disimpan di memori komputer ini; hanya potongan yang ditemukan yang dikirim ke model.',
+        'Setiap tugas diakhiri dengan pemakaiannya, dan di bawah kotak pesan terlihat perkiraan pengeluaran sesi dan bulan ini. Di Pengaturan Anda bisa memasang batas bulanan dalam dolar: saat tercapai, agen berhenti.'
       ]},
       { heading: 'Agen AI — Percakapan', body: [
         'Ketik "/" di kotak pesan untuk melihat semua perintah beserta deskripsinya — Tab melengkapi kecocokan teratas.',
@@ -427,6 +473,10 @@ const id: Locale = {
         'Selama agen berpikir, tombol kirim berubah menjadi tombol berhenti — klik untuk membatalkan permintaan seketika (tidak memengaruhi titik status model).',
         'Saat agen mengusulkan perubahan file, tinjau dialog perbedaan lalu pilih Terima atau Tolak. Jika diterima, file yang sudah terbuka di tab diperbarui langsung dengan efek mesin tik, dan Penjelajah disegarkan otomatis untuk menampilkan file baru.',
         'Tekan ↑ saat kolom kosong (atau kursor di paling awal) untuk memanggil kembali pesan yang pernah dikirim satu per satu, ↓ untuk maju lagi — penghitung kecil "history x/y" muncul di samping kolom saat Anda menelusurinya.'
+      ]},
+      { heading: 'Agen AI — Server MCP', body: [
+        'MCP adalah cara standar memberi agen lebih banyak alat: mengendalikan peramban, membaca dokumentasi terbaru, menanyai basis data. Di Pengaturan → Server MCP tekan + dan pilih salah satu saran, atau tempel JSON dari halaman server, sama seperti yang dipakai aplikasi lain.',
+        'Agen bertanya sebelum memakai tiap alat, kecuali Anda mematikannya lewat tombol perisai. Mereka berjalan dengan izin Anda, dan jawabannya dikirim ke penyedia AI Anda. Pengaturannya disimpan terenkripsi karena sering berisi kunci. Yang mengharuskan masuk lewat peramban belum berfungsi.'
       ]},
       { heading: 'Agen AI — Bekerja Sendiri', body: [
         'Minta satu tugas utuh dan agen bekerja langkah demi langkah: membaca dan mencari di berkas Anda, mengubahnya, menjalankan perintah seperti pengujian Anda, membaca kesalahan, lalu memperbaikinya. Klik sebuah langkah untuk melihat hasilnya; tombol berhenti menghentikan semuanya sekaligus.',
@@ -486,7 +536,9 @@ const id: Locale = {
         { keys: 'Ctrl+F', description: 'Temukan' },
         { keys: 'Ctrl+H', description: 'Ganti' },
         { keys: 'F2', description: 'Ganti Nama di Semua Tempat' },
-        { keys: 'Shift+Alt+F', description: 'Format Dokumen' }
+        { keys: 'Shift+Alt+F', description: 'Format Dokumen' },
+        { keys: 'Ctrl+K', description: 'Saat ada kode terpilih: edit dengan AI' },
+        { keys: 'Ctrl+I', description: 'Edit pilihan atau baris saat ini dengan AI' }
       ]},
       { heading: 'Seleksi', items: [
         { keys: 'Ctrl+A', description: 'Pilih Semua' },
@@ -531,7 +583,8 @@ const id: Locale = {
         { keys: 'Shift+Enter', description: 'Baris baru' },
         { keys: 'Tab', description: 'Lengkapi perintah "/"' },
         { keys: '/', description: 'Tampilkan menu perintah garis miring (/init, /refresh, /fix, /optimize, /rename, /clear)' },
-        { keys: '↑ / ↓', description: 'Panggil kembali pesan sebelumnya (kotak kosong atau kursor di awal)' }
+        { keys: '↑ / ↓', description: 'Panggil kembali pesan sebelumnya (kotak kosong atau kursor di awal)' },
+        { keys: 'Ctrl+V', description: 'Tempel gambar ke pesan' }
       ]}
     ]
   }

@@ -105,8 +105,6 @@ const zh: Locale = {
     'agent.renameSearching': '正在搜索引用：',
     'agent.renameNoMatches': '未找到引用：',
     'agent.renameFoundIn': '在以下位置找到引用：',
-    'agent.noChangesProposed': '智能体没有建议任何文件更改。',
-    'agent.changesApplied': '已应用更改。',
     'agent.changesRejected': '已拒绝更改。',
     'agent.changesUndone': '已撤销更改。',
     'agent.thinking': '思考中…',
@@ -346,7 +344,50 @@ const zh: Locale = {
     'tests.title': '测试',
     'tests.runAll': '全部运行',
     'tests.none': '此文件夹中没有找到测试',
-    'tasks.run': '运行任务…'
+    'tasks.run': '运行任务…',
+    'agent.doing.read_file': '正在读取',
+    'agent.did.read_file': '已读取',
+    'agent.doing.list_folder': '正在查看',
+    'agent.did.list_folder': '已查看',
+    'agent.doing.search_text': '正在搜索',
+    'agent.did.search_text': '已搜索',
+    'agent.doing.find_code': '正在查找相关代码',
+    'agent.did.find_code': '已查找相关代码',
+    'agent.doing.edit_file': '正在编辑',
+    'agent.did.edit_file': '已编辑',
+    'agent.doing.write_file': '正在写入',
+    'agent.did.write_file': '已写入',
+    'agent.doing.run_command': '正在运行',
+    'agent.did.run_command': '已运行',
+    'agent.doing.mcp': '正在使用',
+    'agent.did.mcp': '已使用',
+    'agent.ask.mcp': '我可以使用这个工具吗？',
+    'agent.permission.mcp': '使用 MCP 服务器的工具',
+    'agent.noTools': '该模型无法使用工具。请重新发送消息。',
+    'agent.noImages': '该模型无法查看图片。请选择其他模型并重新发送消息。',
+    'agent.notAnImage': '无法将该文件作为图片打开。',
+    'agent.attachImage': '附加图片',
+    'agent.removeImage': '移除',
+    'agent.emptyAnswer': '模型没有返回任何内容。',
+    'agent.limitReached': '已达到本月的支出上限。你可以在设置中更改。',
+    'spending.title': 'AI 支出',
+    'spending.month': '本月',
+    'spending.session': '本次',
+    'spending.limit': '上限（每月，美元）',
+    'spending.noLimit': '无上限',
+    'spending.about': '根据公开价格估算，以提供商的账单为准。本地模型和设为免费方案的提供商按零计算，价格未知的模型只累计 token。每次请求前检查上限，因此最后一次可能略微超出。',
+    'spending.hint': '估算支出。点击设置上限',
+    'mcp.title': 'MCP 服务器',
+    'mcp.add': '添加服务器',
+    'mcp.tools': '个工具',
+    'mcp.about': '它们为代理提供更多工具：浏览器、文档、数据库、任务跟踪器等。粘贴服务器页面上的 JSON。它们以你的权限运行，因此只添加你信任的服务器。',
+    'mcp.invalid': '这不是服务器的 JSON：每个服务器都需要 "command" 或 "url"。',
+    'mcp.notFound': '未安装此程序：',
+    'mcp.ended': '服务器已关闭。',
+    'mcp.needsAccess': '服务器需要密钥：请添加到 "headers"。暂不支持通过浏览器登录。',
+    'inline.title': '用 AI 编辑…',
+    'inline.placeholder': '这里要改什么？',
+    'inline.noChange': '模型没有做任何更改。'
   },
   docs: {
     title: '文档',
@@ -371,7 +412,8 @@ const zh: Locale = {
         '图片、视频和音频以原生预览方式打开。',
         'PDF、Word（.docx）、Excel（.xlsx/.xls/.ods）和 PowerPoint（.pptx）以只读预览打开 — PDF 逐页渲染，Word 转为带格式的文本，Excel 显示带工作表标签的表格，PowerPoint 显示每张幻灯片的文字内容（不显示幻灯片版式）。旧的二进制格式（.doc、.ppt、.odt、.odp）和其他无法识别的二进制文件会显示“无法打开”的提示。',
         '向右（Ctrl+L）或向下（Ctrl+Alt+L）拆分编辑器 — 也可以使用标签栏中的拆分图标或“…”菜单。每一半都有自己的标签页；“…”菜单还提供当前窗格的“全部关闭”和“关闭已保存”。',
-        '关闭窗口时如果有未保存的文件，也会先询问你。'
+        '关闭窗口时如果有未保存的文件，也会先询问你。',
+        '选中代码并按 Ctrl+K（或 Ctrl+I，也适用于当前行），用文字说明要改什么。更改会直接显示在原处，新行为绿色，旧行为红色：接受或拒绝即可。'
       ]},
       { heading: '语言支持', body: [
         'JavaScript、TypeScript、JSON、CSS 和 HTML 无需额外安装即可显示错误和建议。',
@@ -414,12 +456,16 @@ const zh: Locale = {
       { heading: 'AI 智能体 — 模型状态', body: [
         '每个模型都有一个小圆点：灰色表示从未尝试，蓝色（闪烁）表示正在调用，绿色表示上次成功回复，红色表示提供商直接拒绝了调用（密钥错误、没有额度、未知模型）。',
         '仅仅超时（模型只是慢）不会让圆点变红 — 只有提供商明确拒绝才会。',
-        '设置中有“测试所有模型”按钮，会用一个只有一个词的提示（节省 token）测试该提供商当前列出的每个模型并更新圆点；还有“清除所有模型状态点”按钮，一次重置所有提供商。'
+        '设置中有“测试所有模型”按钮，会用一个只有一个词的提示（节省 token）测试该提供商当前列出的每个模型并更新圆点；还有“清除所有模型状态点”按钮，一次重置所有提供商。',
+        '可以粘贴、拖入或附加图片，例如错误截图或设计稿。模型必须能够查看图片；如果不能，会提示你。'
       ]},
       { heading: 'AI 智能体 — 可用模型与 CodeGravity-Code', body: [
         '“可用模型”是提供商列表中的一个特殊项 — 不是真实的 API。它汇总你所有已配置提供商中当前为绿色的提供商+模型组合，让你直接选择已知可用的模型。',
         '“CodeGravity-Code”也不是单个模型 — 它会把你的请求同时发给最多 4 个当前为绿色的模型，并且（当不止一个回复时）让其中一个评判并保留最佳答案。每个模型有 20 秒的时间限制，避免一个慢模型拖住整轮。',
-        '这种“竞技场”模式比只选一个模型消耗更多 token（最多 4 倍，外加一次评判调用），因为多个模型回答同一个请求 — 当你想要最好的答案且不在意额外成本时使用。'
+        '这种“竞技场”模式比只选一个模型消耗更多 token（最多 4 倍，外加一次评判调用），因为多个模型回答同一个请求 — 当你想要最好的答案且不在意额外成本时使用。',
+        '你可以随时看到它在做什么以及用了多少秒：正在书写的回答、正在运行的命令及其输出。它只修改文件中需要改动的部分；点击步骤即可查看相应的行。',
+        '它能根据代码的作用查找代码，即使你不知道名称。该索引在本机内存中创建和保存；只有找到的片段会发送给模型。',
+        '每个任务结束时会显示用量，消息框下方显示本次会话和本月的估算支出。你可以在设置中设定每月的美元上限：达到后代理会停止。'
       ]},
       { heading: 'AI 智能体 — 聊天', body: [
         '在消息框中输入“/”可查看所有可用命令及其说明 — 按 Tab 自动补全第一个匹配项。',
@@ -427,6 +473,10 @@ const zh: Locale = {
         '智能体思考时，发送按钮会变成停止按钮 — 点击即可立即取消请求（这不会影响模型的状态点）。',
         '当智能体建议修改文件时，在差异对话框中查看并选择接受或拒绝。接受后，已在标签页中打开的文件会以打字机效果实时更新，资源管理器也会自动刷新以显示新建的文件。',
         '在输入框为空（或光标位于最开头）时按 ↑ 可逐条找回之前发送的消息，按 ↓ 向后翻 — 浏览时输入框旁会显示一个“history x/y”计数器。'
+      ]},
+      { heading: 'AI 代理 — MCP 服务器', body: [
+        'MCP 是为代理提供更多工具的标准方式：控制浏览器、阅读最新文档、查询数据库。在“设置 → MCP 服务器”中按 + 选择一个建议，或粘贴服务器页面提供的 JSON（与其他应用使用的相同）。',
+        '代理在使用每个工具前都会询问，除非你用盾牌按钮关闭。它们以你的权限运行，其返回内容会发送给你的 AI 提供商。配置会加密保存，因为其中常含密钥。需要通过浏览器登录的服务器暂不可用。'
       ]},
       { heading: 'AI 代理 — 自主工作', body: [
         '交给代理一整项任务，它会一步步完成：读取和搜索您的文件、修改文件、运行测试等命令、阅读错误并修复。单击某一步可查看其结果；停止按钮会立即终止一切。',
@@ -486,7 +536,9 @@ const zh: Locale = {
         { keys: 'Ctrl+F', description: '查找' },
         { keys: 'Ctrl+H', description: '替换' },
         { keys: 'F2', description: '全部重命名' },
-        { keys: 'Shift+Alt+F', description: '格式化文档' }
+        { keys: 'Shift+Alt+F', description: '格式化文档' },
+        { keys: 'Ctrl+K', description: '选中代码时：用 AI 编辑' },
+        { keys: 'Ctrl+I', description: '用 AI 编辑所选内容或当前行' }
       ]},
       { heading: '选择', items: [
         { keys: 'Ctrl+A', description: '全选' },
@@ -531,7 +583,8 @@ const zh: Locale = {
         { keys: 'Shift+Enter', description: '换行' },
         { keys: 'Tab', description: '自动补全“/”命令' },
         { keys: '/', description: '显示斜杠命令菜单（/init、/refresh、/fix、/optimize、/rename、/clear）' },
-        { keys: '↑ / ↓', description: '调出之前发送的消息（输入框为空或光标在开头时）' }
+        { keys: '↑ / ↓', description: '调出之前发送的消息（输入框为空或光标在开头时）' },
+        { keys: 'Ctrl+V', description: '将图片粘贴到消息中' }
       ]}
     ]
   }
