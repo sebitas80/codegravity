@@ -386,7 +386,11 @@ export const enUi = {
   'mcp.needsAccess': 'The server asks for a key: add it in "headers". Signing in through the browser isn\'t supported yet.',
   'inline.title': 'Edit with AI…',
   'inline.placeholder': 'What should change here?',
-  'inline.noChange': 'The model changed nothing.'
+  'inline.noChange': 'The model changed nothing.',
+  'window.minimize': 'Minimize',
+  'window.maximize': 'Maximize',
+  'window.restore': 'Restore',
+  'window.close': 'Close'
 }
 
 const en: Locale = {

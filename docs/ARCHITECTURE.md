@@ -1,7 +1,7 @@
 # Architecture
 
 CodeGravity is one Rust program that opens one window. The interface inside it is a React page
-shown by the system's own web view (WebView2 on Windows), so no browser is shipped with the app.
+shown by the system's own web view (WebView2 on Windows, WebKit on macOS and Linux), so no browser is shipped with the app.
 
 ```mermaid
 flowchart LR
@@ -45,7 +45,8 @@ form `t:<translation key>[:<detail>]`, for example `t:agent.networkBlocked:openr
 | --- | --- |
 | `window.rs` | Creates the frameless window, keeps it on the app's page, blocks browser shortcuts such as Ctrl+R, asks about unsaved files, and returns memory to the system when minimised. |
 | `config.rs` | Reads and writes the settings file, atomically. File and folder dialogs. |
-| `secrets.rs` | Encrypts API keys with Windows' DPAPI; reads the ones saved by version 0.1. |
+| `secrets.rs` | Encrypts API keys: with DPAPI on Windows, and elsewhere with a key that the system's keyring keeps. Reads the ones saved by version 0.1. |
+| `mac.rs` | Only on macOS: the menu at the top of the screen, and the PATH of the user's shell. |
 | `files.rs` | Everything the explorer and the editor do to files. Detects binary files and Windows-1252 text. |
 | `search.rs` | Searches the workspace with every processor core. |
 | `git.rs` | Runs the installed `git`, always with a list of arguments and never through a shell. |
@@ -86,7 +87,8 @@ first. If you never picked a model by hand, the app follows the newest release o
 
 ## Security
 
-- **API keys** are encrypted with DPAPI: only your Windows user on your computer can read them.
+- **API keys** are encrypted, and only your user on your computer can read them. The one exception is a Linux without a
+  keyring, where they stay in a file with permissions for its owner only.
 - **Permissions:** the commands are declared to Tauri's permission system and only the app's own page
   has them. A web page shown inside a preview can't call any. The tests check this.
 - **Local servers** listen on `127.0.0.1` and refuse paths outside the workspace.
@@ -102,7 +104,15 @@ first. If you never picked a model by hand, the app follows the newest release o
 | --- | --- |
 | `npm run check` | TypeScript types and the Rust unit tests. |
 | `npm run test:e2e` | Starts the built app with throwaway settings and uses it: git, files, terminal, agent, previews, shortcuts, encryption. Needs `npm run build` first. |
+| `tests/smoke/` | On macOS and Linux, in GitHub Actions: installs the app, opens it, takes a picture and checks its settings. |
 | `npm run screenshots` | Takes the pictures of this documentation again. |
+
+## A release
+
+1. `npm run build` on Windows, with the signing key, makes the installer and `app/latest.json`.
+2. Pushing makes GitHub build and check the macOS and Linux versions (`.github/workflows/build.yml`). It has no key.
+3. `node scripts/release.mjs <run id>` downloads them, signs them and adds them to `latest.json`.
+4. Everything in `app/` of that version goes to the GitHub release, `latest.json` included.
 
 ## The agent
 

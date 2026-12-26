@@ -77,6 +77,8 @@ pub fn handler() -> impl Fn(Invoke<Wry>) -> bool + Send + Sync + 'static {
         crate::window::window_ready,
         crate::window::window_minimize,
         crate::window::window_maximize,
+        crate::window::window_is_maximized,
+        crate::window::window_drag,
         crate::window::window_close,
         crate::window::window_set_unsaved,
     ]

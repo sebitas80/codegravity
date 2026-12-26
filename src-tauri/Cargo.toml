@@ -1,6 +1,6 @@
 [package]
 name = "codegravity"
-version = "0.7.0"
+version = "0.8.0"
 description = "A fast, open-source code editor with a multi-provider AI agent"
 authors = ["CodeGravity"]
 license = "AGPL-3.0-only"
@@ -28,6 +28,9 @@ sha2 = "0.10"
 aes-gcm = "0.10"
 open = "5"
 zip = { version = "8", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+
+[target.'cfg(not(windows))'.dependencies]
+keyring = { version = "3", default-features = false, features = ["apple-native", "sync-secret-service", "crypto-rust"] }
 
 [target.'cfg(windows)'.dependencies]
 windows-sys = { version = "0.60", features = ["Win32_Foundation", "Win32_Security_Cryptography"] }

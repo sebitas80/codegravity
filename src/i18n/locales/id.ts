@@ -387,7 +387,11 @@ const id: Locale = {
     'mcp.needsAccess': 'Server meminta kunci: tambahkan di "headers". Masuk lewat peramban belum didukung.',
     'inline.title': 'Edit dengan AI…',
     'inline.placeholder': 'Apa yang perlu diubah di sini?',
-    'inline.noChange': 'Model tidak mengubah apa pun.'
+    'inline.noChange': 'Model tidak mengubah apa pun.',
+    'window.minimize': 'Kecilkan',
+    'window.maximize': 'Besarkan',
+    'window.restore': 'Pulihkan',
+    'window.close': 'Tutup'
   },
   docs: {
     title: 'Dokumentasi',

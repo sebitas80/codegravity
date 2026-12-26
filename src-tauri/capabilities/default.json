@@ -8,6 +8,8 @@
   "permissions": [
     "core:event:allow-listen",
     "core:event:allow-unlisten",
+    "allow-window-is-maximized",
+    "allow-window-drag",
     "allow-config-load",
     "allow-config-save",
     "allow-config-clear",

@@ -387,7 +387,11 @@ const ko: Locale = {
     'mcp.needsAccess': '서버가 키를 요구합니다. "headers"에 추가하세요. 브라우저 로그인은 아직 지원하지 않습니다.',
     'inline.title': 'AI로 편집…',
     'inline.placeholder': '여기서 무엇을 바꿀까요?',
-    'inline.noChange': '모델이 아무것도 바꾸지 않았습니다.'
+    'inline.noChange': '모델이 아무것도 바꾸지 않았습니다.',
+    'window.minimize': '최소화',
+    'window.maximize': '최대화',
+    'window.restore': '이전 크기로 복원',
+    'window.close': '닫기'
   },
   docs: {
     title: '문서',

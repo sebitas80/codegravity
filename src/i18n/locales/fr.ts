@@ -387,7 +387,11 @@ const fr: Locale = {
     'mcp.needsAccess': 'Le serveur demande une clé : ajoutez-la dans "headers". La connexion par le navigateur n’est pas encore possible.',
     'inline.title': 'Modifier avec l’IA…',
     'inline.placeholder': 'Que faut-il changer ici ?',
-    'inline.noChange': 'Le modèle n’a rien changé.'
+    'inline.noChange': 'Le modèle n’a rien changé.',
+    'window.minimize': 'Réduire',
+    'window.maximize': 'Agrandir',
+    'window.restore': 'Restaurer',
+    'window.close': 'Fermer'
   },
   docs: {
     title: 'Documentation',

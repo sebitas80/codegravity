@@ -341,6 +341,8 @@ export interface BackendAPI {
   minimizeWindow: () => void
   maximizeWindow: () => void
   closeWindow:    () => void
+  isWindowMaximized: () => Promise<boolean>
+  dragWindow:     () => void
   /** While true, closing the window asks the interface first (see onCloseRequested). */
   setUnsaved:     (unsaved: boolean) => void
   onCloseRequested: (cb: () => void) => () => void

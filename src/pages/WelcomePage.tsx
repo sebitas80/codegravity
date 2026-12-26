@@ -6,6 +6,7 @@ import { saveConfig, selectFolder } from '@/services/ipc-client'
 import { useT } from '@/i18n/useT'
 import { PROVIDERS, getProvider, isProviderConfigured } from '@/ai/providers'
 import ProviderIcon from '@/components/ProviderIcon'
+import TitleBar from '@/components/TitleBar'
 import StarfieldBackground from '@/components/StarfieldBackground'
 import type { LLMProvider } from '@/types'
 
@@ -118,26 +119,12 @@ export default function WelcomePage() {
       <StarfieldBackground />
 
       {/* Titlebar */}
-      <div className="relative z-10 drag-region flex items-center justify-between px-4 h-8 bg-bg-secondary border-b border-border-color shrink-0">
-        <span className="flex items-center gap-2 text-xs text-fg-secondary font-mono no-drag">
+      <TitleBar className="relative z-10">
+        <span className="flex items-center gap-2 px-4 font-mono">
           <img src={`${import.meta.env.BASE_URL}icon.png`} alt="" className="w-5 h-5 rounded-sm" />
           CodeGravity
         </span>
-        <div className="no-drag flex gap-2">
-          <button
-            onClick={() => window.codegravity?.minimizeWindow()}
-            className="w-3 h-3 rounded-full bg-[#ffbd44] hover:bg-yellow-300 transition-colors"
-          />
-          <button
-            onClick={() => window.codegravity?.maximizeWindow()}
-            className="w-3 h-3 rounded-full bg-[#00ca4e] hover:bg-green-400 transition-colors"
-          />
-          <button
-            onClick={() => window.codegravity?.closeWindow()}
-            className="w-3 h-3 rounded-full bg-[#ff605c] hover:bg-red-400 transition-colors"
-          />
-        </div>
-      </div>
+      </TitleBar>
 
       {/* Main content */}
       <div className="relative z-10 flex-1 flex items-center justify-center p-8 overflow-auto">

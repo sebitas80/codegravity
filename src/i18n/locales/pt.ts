@@ -387,7 +387,11 @@ const pt: Locale = {
     'mcp.needsAccess': 'O servidor pede uma chave: adicione-a em "headers". Entrar pelo navegador ainda não é possível.',
     'inline.title': 'Editar com IA…',
     'inline.placeholder': 'O que mudar aqui?',
-    'inline.noChange': 'O modelo não mudou nada.'
+    'inline.noChange': 'O modelo não mudou nada.',
+    'window.minimize': 'Minimizar',
+    'window.maximize': 'Maximizar',
+    'window.restore': 'Restaurar',
+    'window.close': 'Fechar'
   },
   docs: {
     title: 'Documentação',

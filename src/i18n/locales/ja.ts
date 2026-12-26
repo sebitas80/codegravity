@@ -387,7 +387,11 @@ const ja: Locale = {
     'mcp.needsAccess': 'サーバーにキーが必要です。"headers" に追加してください。ブラウザーでのサインインにはまだ対応していません。',
     'inline.title': 'AIで編集…',
     'inline.placeholder': 'ここをどう変更しますか？',
-    'inline.noChange': 'モデルは何も変更しませんでした。'
+    'inline.noChange': 'モデルは何も変更しませんでした。',
+    'window.minimize': '最小化',
+    'window.maximize': '最大化',
+    'window.restore': '元に戻す',
+    'window.close': '閉じる'
   },
   docs: {
     title: 'ドキュメント',

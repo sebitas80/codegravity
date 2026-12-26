@@ -1,6 +1,6 @@
 import fs from 'fs'
 import path from 'path'
-import { launch, check, freshDir, sleep, summary } from './lib.mjs'
+import { EXE, launch, check, freshDir, sleep, summary } from './lib.mjs'
 
 const ws = path.normalize(freshDir('ui-ws'))
 fs.writeFileSync(path.join(ws, 'a.ts'), 'const x = 1\n')
@@ -22,6 +22,16 @@ const editorText = `document.querySelector('.monaco-editor .view-lines')?.innerT
 const settings = async ready => { for (let i = 0; ; i++) { const c = JSON.parse(fs.readFileSync(path.join(app.cfg, 'config.json'))); if (ready(c) || i > 50) return c; await sleep(100) } }
 try {
   check('app opens on the editor', await until(`document.body.innerText.includes('a.ts')`, 15000))
+  // Byte 92 of the PE header: 2 is a program with windows, 3 one that opens a console.
+  const exe = fs.readFileSync(EXE)
+  check('opens no console', exe.readUInt16LE(exe.readUInt32LE(60) + 92) === 2)
+  const buttons = () => js(`return [...document.querySelectorAll('[data-window]')].map(b => b.dataset.window + ':' + b.title).join()`)
+  check('the window has the buttons of Windows', await buttons() === 'minimize:Minimizar,maximize:Maximizar,close:Cerrar', await buttons())
+  await js(`document.querySelector('[data-window=maximize]').click()`)
+  check('maximizes', await until(`!!document.querySelector('[data-window=restore]') && innerWidth >= screen.availWidth - 2`, 5000))
+  await app.shot('shot-maximized.png')
+  await js(`document.querySelector('[data-window=restore]').click()`)
+  check('and goes back to its size', await until(`!!document.querySelector('[data-window=maximize]') && innerWidth < screen.availWidth`, 5000))
   await sleep(1500)
 
   // --- models, no API key ---

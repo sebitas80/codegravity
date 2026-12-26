@@ -387,7 +387,11 @@ const tr: Locale = {
     'mcp.needsAccess': 'Sunucu anahtar istiyor: "headers" içine ekleyin. Tarayıcıyla oturum açma henüz desteklenmiyor.',
     'inline.title': 'Yapay zekâ ile düzenle…',
     'inline.placeholder': 'Burada ne değişsin?',
-    'inline.noChange': 'Model hiçbir şeyi değiştirmedi.'
+    'inline.noChange': 'Model hiçbir şeyi değiştirmedi.',
+    'window.minimize': 'Simge durumuna küçült',
+    'window.maximize': 'Ekranı kapla',
+    'window.restore': 'Önceki boyut',
+    'window.close': 'Kapat'
   },
   docs: {
     title: 'Belgeler',

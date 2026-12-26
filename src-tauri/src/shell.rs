@@ -36,8 +36,15 @@ fn shell(command: &str) -> Command {
     {
         let mut cmd = Command::new("sh");
         cmd.arg("-c").arg(command);
+        own_group(&mut cmd);
         cmd
     }
+}
+
+/// Outside Windows, `kill_tree` ends a whole process group: the command has to lead one.
+pub fn own_group(_command: &mut Command) {
+    #[cfg(unix)]
+    _command.process_group(0);
 }
 
 /// Ends the command and everything it started.
@@ -48,6 +55,10 @@ pub async fn kill_tree(child: &mut Child) {
         kill.args(["/T", "/F", "/PID", &pid.to_string()]).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
         kill.creation_flags(0x0800_0000);
         let _ = kill.status().await;
+    }
+    #[cfg(unix)]
+    if let Some(pid) = child.id() {
+        let _ = Command::new("kill").args(["-KILL", "--", &format!("-{pid}")]).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null()).status().await;
     }
     let _ = child.kill().await;
 }

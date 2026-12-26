@@ -19,6 +19,7 @@ import SettingsPanel from '@/components/SettingsPanel'
 import DocsPanel from '@/components/DocsPanel'
 import ShortcutsPanel from '@/components/ShortcutsPanel'
 import ResizeHandle from '@/components/ResizeHandle'
+import TitleBar from '@/components/TitleBar'
 import MenuBar from '@/components/MenuBar'
 import InputDialog from '@/components/InputDialog'
 import ExtensionTerminal from '@/components/ExtensionTerminal'
@@ -198,7 +199,7 @@ export default function MainApp() {
     <div className="flex flex-col h-full bg-bg-primary text-fg-primary overflow-hidden">
 
       {/* Titlebar with menu bar */}
-      <div className="drag-region flex items-center h-8 bg-bg-secondary border-b border-border-color shrink-0 text-xs text-fg-secondary">
+      <TitleBar>
         <div className="no-drag flex items-center gap-1.5 pl-3 pr-1 h-full">
           <img src={`${import.meta.env.BASE_URL}icon.png`} alt="" className="w-5 h-5 rounded-sm shrink-0" />
           <MenuBar />
@@ -206,13 +207,7 @@ export default function MainApp() {
         <span className="font-mono truncate px-2 text-fg-muted">
           CodeGravity — {workspacePath || t('status.noWorkspace')}
         </span>
-        <div className="flex-1" />
-        <div className="no-drag flex gap-2 pr-4">
-          <button onClick={() => window.codegravity?.minimizeWindow()} className="w-3 h-3 rounded-full bg-[#ffbd44] hover:bg-yellow-300 transition-colors" />
-          <button onClick={() => window.codegravity?.maximizeWindow()} className="w-3 h-3 rounded-full bg-[#00ca4e] hover:bg-green-400 transition-colors" />
-          <button onClick={() => window.codegravity?.closeWindow()}    className="w-3 h-3 rounded-full bg-[#ff605c] hover:bg-red-400 transition-colors" />
-        </div>
-      </div>
+      </TitleBar>
 
       {/* All panels as siblings in one flex row */}
       <div className="flex flex-1 overflow-hidden">

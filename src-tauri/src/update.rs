@@ -44,7 +44,7 @@ pub async fn update_check(app: AppHandle, found: State<'_, Found>) -> Result<Val
 /// Downloads the version found, checks its signature and runs its installer, which closes the app
 /// and opens it again. Only returns if something fails.
 #[tauri::command]
-pub async fn update_install(found: State<'_, Found>, on_progress: Channel<Progress>) -> Result<Value, ()> {
+pub async fn update_install(app: AppHandle, found: State<'_, Found>, on_progress: Channel<Progress>) -> Result<Value, ()> {
     let Some(update) = found.0.lock().unwrap().clone() else {
         return Ok(json!({ "success": false, "error": "No update" }));
     };
@@ -61,6 +61,8 @@ pub async fn update_install(found: State<'_, Found>, on_progress: Channel<Progre
     // A development build isn't an installed copy: it stops here, once the signature has been checked.
     let result = downloaded.and_then(|installer| if cfg!(debug_assertions) { Ok(()) } else { update.install(installer) });
     Ok(match result {
+        // On Windows the installer already ended this process. Elsewhere the files are in place: open the new version.
+        Ok(()) if !cfg!(debug_assertions) => app.restart(),
         Ok(()) => json!({ "success": true }),
         Err(err) => json!({ "success": false, "error": err.to_string() }),
     })

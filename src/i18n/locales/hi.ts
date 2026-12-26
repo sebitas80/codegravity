@@ -387,7 +387,11 @@ const hi: Locale = {
     'mcp.needsAccess': 'सर्वर कुंजी माँगता है: उसे "headers" में जोड़ें। ब्राउज़र से साइन इन अभी संभव नहीं है।',
     'inline.title': 'AI से बदलें…',
     'inline.placeholder': 'यहाँ क्या बदलना है?',
-    'inline.noChange': 'मॉडल ने कुछ नहीं बदला।'
+    'inline.noChange': 'मॉडल ने कुछ नहीं बदला।',
+    'window.minimize': 'छोटा करें',
+    'window.maximize': 'बड़ा करें',
+    'window.restore': 'पूर्ववत आकार',
+    'window.close': 'बंद करें'
   },
   docs: {
     title: 'दस्तावेज़',

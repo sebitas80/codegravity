@@ -1,6 +1,6 @@
 // Saved settings: encryption, and the ones written by version 0.1 (built on Electron).
 import crypto from 'crypto'
-import { execFileSync } from 'child_process'
+import { execFileSync, spawn } from 'child_process'
 import fs from 'fs'
 import path from 'path'
 import { launch, check, freshDir, sleep, summary } from './lib.mjs'
@@ -46,6 +46,13 @@ try {
   const plain = { ...broken, apiKeys: { xai: 'en-claro' } }; delete plain.secrets
   fs.writeFileSync(file, JSON.stringify(plain))
   await app.js(`await window.codegravity.loadConfig()`)
+  if (process.platform === 'win32') {
+    // Another program that holds the file and lets nobody replace it, as an antivirus does.
+    const holder = spawn('powershell', ['-NoProfile', '-Command', `$h = [IO.File]::Open('${file}', 'Open', 'Read', 'Read'); 'held'; Start-Sleep -Milliseconds 1500; $h.Close()`])
+    await new Promise(done => holder.stdout.once('data', done))
+    const saved = await app.js(`const { config } = await window.codegravity.loadConfig(); return window.codegravity.saveConfig({ ...config, nickname: 'insistente' })`)
+    check('settings are saved even if another program holds the file for a while', saved.success && fs.readFileSync(file, 'utf8').includes('insistente'), saved)
+  }
   check('plain-text keys are encrypted right away', !fs.readFileSync(file, 'utf8').includes('en-claro'))
 
   await app.js(`document.querySelector('.xterm') && 0`)

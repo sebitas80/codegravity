@@ -11,6 +11,8 @@
 ![Rust](https://img.shields.io/badge/backend-Rust-b7410e?logo=rust)
 ![Tauri 2](https://img.shields.io/badge/Tauri-2-24c8db?logo=tauri&logoColor=white)
 ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4)
+![macOS](https://img.shields.io/badge/macOS-12%2B-555555?logo=apple)
+![Linux](https://img.shields.io/badge/Linux-x86__64-555555?logo=linux&logoColor=white)
 
 [**Download**](https://github.com/sebitas80/codegravity/releases/latest) ·
 [Features](#features) · [Getting started](#getting-started) · [Shortcuts](#keyboard-shortcuts) ·
@@ -167,18 +169,28 @@ Bahasa Indonesia.
 
 ## Getting started
 
-1. Download `CodeGravity-Setup-0.7.0.exe` from the
-   [latest release](https://github.com/sebitas80/codegravity/releases/latest) and run it. It installs
-   for your user only, so it doesn't ask for administrator rights.
-2. The installer isn't signed, so Windows may show "Windows protected your PC". Choose **More info**,
-   then **Run anyway**.
+1. Download the file for your system from the [latest release](https://github.com/sebitas80/codegravity/releases/latest):
+
+   | System | File | How to install it |
+   | --- | --- | --- |
+   | Windows 10 and 11 | `CodeGravity-Setup-0.8.0.exe` | Run it. It installs for your user only, without administrator rights. |
+   | macOS 12 or newer, Apple or Intel | `CodeGravity-0.8.0-mac.dmg` | Open it and drag the app to Applications. |
+   | Debian, Ubuntu, Mint | `CodeGravity-0.8.0-linux.deb` | `sudo apt install ./CodeGravity-0.8.0-linux.deb` |
+   | Fedora, openSUSE | `CodeGravity-0.8.0-linux.rpm` | `sudo dnf install ./CodeGravity-0.8.0-linux.rpm` |
+   | Other Linux | `CodeGravity-0.8.0-linux.AppImage` | `chmod +x` it and run it. |
+
+2. The app isn't signed with a paid certificate, so the system warns you the first time:
+   - **Windows:** "Windows protected your PC". Choose **More info**, then **Run anyway**.
+   - **macOS:** it says that it can't check the app. Go to **System Settings → Privacy & Security** and choose
+     **Open Anyway**.
 3. Pick a name, a folder and an AI provider, and paste that provider's API key. For Ollama, choose
    your models folder instead.
 
 ![The welcome screen](docs/images/welcome.png)
 
-**Requirements:** Windows 10 or 11, 64-bit. The interface uses Microsoft's WebView2, which Windows 11
-already has; the installer adds it if it's missing. Source control needs [Git](https://git-scm.com).
+**Requirements:** a 64-bit system; on Linux, one from 2022 or newer (Ubuntu 22.04, Debian 12). On Windows the
+interface uses Microsoft's WebView2, which Windows 11 already has; the installer adds it if it's missing. Source
+control needs [Git](https://git-scm.com).
 
 > Coming from version 0.1? Your settings and API keys carry over by themselves.
 
@@ -206,11 +218,13 @@ already has; the installer adds it if it's missing. Source control needs [Git](h
 | Agent | `Enter` / `Shift+Enter` | Send / new line |
 | | `↑` / `↓` | Your previous messages |
 
-**Help → Keyboard Shortcuts** has the full list.
+On a Mac, `⌘` does the same as `Ctrl`. **Help → Keyboard Shortcuts** has the full list.
 
 ## Your data
 
-- **API keys** are encrypted with Windows' own protection. Only your user on your computer can read them.
+- **API keys** are encrypted, and only your user on your computer can read them: with Windows' own protection, the
+  Keychain on macOS, or the keyring of your desktop on Linux. On a Linux without a keyring they are saved in a file
+  that only your user can open, but not encrypted.
 - **Your code** goes only to the AI provider you choose, and only when you use the agent.
 - **No telemetry.** Besides your provider, the app only contacts models.dev, for the model list, GitHub, to
   look for new versions (**Settings** has a switch for that), open-vsx.org, when you open the Extensions
@@ -220,13 +234,13 @@ already has; the installer adds it if it's missing. Source control needs [Git](h
 
 ## Build it yourself
 
-You need [Node.js](https://nodejs.org) 20+, [Rust](https://rustup.rs) and the
-[Microsoft C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/).
+You need [Node.js](https://nodejs.org) 20+, [Rust](https://rustup.rs) and
+[what Tauri needs on your system](https://tauri.app/start/prerequisites/).
 
 ```bash
 npm install
 npm run dev      # run it while you edit
-npm run build    # app/CodeGravity-Setup-<version>.exe
+npm run build    # the installer for your system, in app/
 ```
 
 ```
@@ -241,8 +255,9 @@ help, and the [Changelog](CHANGELOG.md) what changed.
 
 ## Known limits
 
-- Windows is the only system it has been built and tested on. The code avoids depending on it where it
-  can, but on macOS and Linux the API keys would not be encrypted yet.
+- The macOS and Linux versions are new. Each one is built, opened and checked automatically, but Windows is where the
+  app gets its full tests and its daily use. Please [report](https://github.com/sebitas80/codegravity/issues) what fails.
+- On Linux there is no version for ARM processors yet.
 - PowerPoint previews show each slide's text, not its design.
 - Breakpoints and variables need an extension that debugs your language; without one, F5 only runs the file or `pdb`.
 - Some extensions can't work: notebooks such as Jupyter, Microsoft's that only run in VS Code (Pylance, Copilot, C/C++)

@@ -61,6 +61,8 @@ const app = await launch('agent', 9348, {
 })
 const { js, until, key, type, click } = app
 const config = async () => (await js(`return await window.codegravity.loadConfig()`)).config
+// The settings, once they are as expected: saving insists for a few seconds if an antivirus holds the file.
+const configWhen = async ready => { const start = Date.now(); for (;;) { const c = await config(); if (ready(c) || Date.now() - start > 8000) { console.log(`(on disk after ${Date.now() - start} ms)`); return c } await sleep(100) } }
 const idle = () => until(`!document.querySelector('button[title="Detener"]')`, 15000)
 const send = async text => { await idle(); await js(`document.querySelector('textarea[placeholder*="/init"]').focus()`); if (text) await type(text); await key('Enter') }
 const says = (text, ms = 10000) => until(`document.body.innerText.includes(${JSON.stringify(text)})`, ms)
@@ -123,7 +125,8 @@ try {
   check('MCP servers start, by program and by address', await until(`document.querySelectorAll('[data-section=mcp] [data-status=ready]').length === 2`, 10000))
   check('one that fails says why', await until(`document.querySelector('[data-server=roto]').innerText.includes('no está instalado')`, 3000))
   await js(`document.querySelector('[data-section=mcp]').scrollIntoView()`); await app.shot('shot-mcp.png')
-  check('their settings are stored encrypted', !fs.readFileSync(path.join(app.cfg, 'config.json'), 'utf8').includes('SHOUT_END') && (await config()).mcpServers['mi voz'].env.SHOUT_END === '!!!')
+  const withServers = await configWhen(c => c.mcpServers?.['mi voz'])
+  check('their settings are stored encrypted', withServers.mcpServers?.['mi voz']?.env.SHOUT_END === '!!!' && !fs.readFileSync(path.join(app.cfg, 'config.json'), 'utf8').includes('SHOUT_END'))
   await js(`document.querySelector('.fixed.inset-0').click()`)
   replies.push({ calls: [['mcp__mi_voz__shout_loud', { text: 'hola' }], ['mcp__red__photo', {}]] }, { text: 'Gritado.' })
   await send('grita')
@@ -156,7 +159,7 @@ try {
   check('goes on through text', await says('Hecho por texto.') && read('src/chart.js') === 'export function drawChart(canvas) {\n  canvas.reset()\n}\n' && !(await js(`return document.body.innerText.includes('<<<')`)))
   check('its tools are described in the text, MCP ones too', !seen.at(-1).tools && seen.at(-1).messages[0].content.includes('mcp__mi_voz__shout_loud'))
   await idle(); await sleep(300)
-  check('and it is remembered', JSON.stringify((await config()).textOnlyModels) === '["ollama::fake"]')
+  check('and it is remembered', JSON.stringify((await configWhen(c => c.textOnlyModels?.length)).textOnlyModels) === '["ollama::fake"]')
 
   // --- editing in place ---
   await click('session.js', 'span').catch(async () => { await click('src', 'span'); await click('session.js', 'span') }); await sleep(900)
@@ -181,7 +184,7 @@ try {
   // --- spending ---
   await js(`document.querySelector('[data-spending]').click()`); await sleep(200)
   await js(`document.querySelector('input[placeholder="Sin límite"]').focus()`); await type('0,5'); await js(`document.activeElement.blur()`); await sleep(300)
-  const saved = await config()
+  const saved = await configWhen(c => c.spendingLimit === 0.5)
   const month = Object.values(saved.spending)[0]
   check('spending is kept by month, local models for free', saved.spendingLimit === 0.5 && month.cost === 0 && month.tokens > 10000, saved.spending)
 } catch (err) { check('script finished', false, err.stack.slice(0, 400)); await app.shot('shot-fail-agent.png').catch(() => {}) }

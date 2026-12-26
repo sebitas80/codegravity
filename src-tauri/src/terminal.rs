@@ -66,8 +66,14 @@ pub fn terminal_create(
     let size = PtySize { cols: cols.unwrap_or(80).max(1), rows: rows.unwrap_or(24).max(1), pixel_width: 0, pixel_height: 0 };
     let pair = native_pty_system().openpty(size).map_err(|e| e.to_string())?;
 
+    // Terminals on macOS start login shells: that is where people's settings are read.
+    let login = cfg!(target_os = "macos") && program.is_none();
     let mut command = CommandBuilder::new(program.unwrap_or_else(shell));
-    command.args(args.unwrap_or_default());
+    command.args(args.unwrap_or_else(|| if login { vec!["-l".into()] } else { vec![] }));
+    // Apps opened from Finder have no language set, and accents would break.
+    if cfg!(target_os = "macos") && std::env::var_os("LANG").is_none() {
+        command.env("LANG", "en_US.UTF-8");
+    }
     for (name, value) in env.unwrap_or_default() {
         command.env(name, value);
     }

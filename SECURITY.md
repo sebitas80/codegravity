@@ -12,7 +12,7 @@ maintainer can read it. English and Spanish are both fine.
 
 Include, if you can:
 
-- the version (Help → About) and your Windows version,
+- the version (Help → About) and your system,
 - the steps to reproduce it, and what someone could do with it,
 - a proof of concept, **without real API keys or personal data**.
 
@@ -21,7 +21,7 @@ fix is published, unless you prefer not to be.
 
 ## What matters most
 
-- Reading or leaking API keys. On Windows they are stored encrypted for your user account.
+- Reading or leaking API keys. They are stored encrypted for your user account.
 - A web page shown in a preview reaching the app's commands or your files.
 - Changes made by the agent without your approval.
 - Files outside the open folder being reached through Live Server.

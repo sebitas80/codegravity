@@ -1,5 +1,5 @@
-// No console window behind the app in release builds.
-#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+// No console window behind the app, not even in debug builds: what they print still reaches the terminal that starts them.
+#![windows_subsystem = "windows"]
 
 mod ai;
 mod catalog;
@@ -13,6 +13,8 @@ mod http;
 mod index;
 mod live_server;
 mod lsp;
+#[cfg(target_os = "macos")]
+mod mac;
 mod mcp;
 mod record_preview;
 mod search;
@@ -26,7 +28,13 @@ mod window;
 use tauri::{RunEvent, WindowEvent};
 
 fn main() {
-    let app = tauri::Builder::default()
+    #[cfg(target_os = "macos")]
+    mac::adopt_user_path();
+
+    let builder = tauri::Builder::default();
+    #[cfg(target_os = "macos")]
+    let builder = builder.menu(mac::menu).on_menu_event(mac::on_menu);
+    let app = builder
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
         .manage(update::Found::default())

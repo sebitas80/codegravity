@@ -1,3 +1,4 @@
+import { shownKeys } from '@/lib/system'
 import { X } from 'lucide-react'
 import { useSettingsStore } from '@/stores/settingsStore'
 import { shortcuts } from '@/i18n/shortcuts'
@@ -31,7 +32,7 @@ export default function ShortcutsPanel({ onClose }: { onClose: () => void }) {
                   <div key={j} className="flex items-start justify-between gap-4 text-xs">
                     <span className="text-fg-secondary leading-relaxed">{item.description}</span>
                     <span className="shrink-0 font-mono text-[10px] text-fg-primary bg-input-bg border border-border-color rounded px-1.5 py-0.5 whitespace-nowrap">
-                      {item.keys}
+                      {shownKeys(item.keys)}
                     </span>
                   </div>
                 ))}

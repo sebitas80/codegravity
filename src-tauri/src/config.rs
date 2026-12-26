@@ -37,10 +37,15 @@ pub fn write_atomic(path: &Path, data: &[u8]) -> IoResult<()> {
     let mut tmp = path.as_os_str().to_owned();
     tmp.push(".tmp");
     fs::write(&tmp, data)?;
-    // An antivirus or a backup program can be holding the file for a moment.
-    for _ in 0..5 {
+    // What this writes is private; without a keyring it may hold keys as they are.
+    #[cfg(unix)]
+    fs::set_permissions(&tmp, std::os::unix::fs::PermissionsExt::from_mode(0o600))?;
+    // An antivirus or a backup program can be holding the file, sometimes for a second or two. Giving up
+    // loses what the user just chose: insist for about five. 32 is Windows' "in use by another process".
+    let held = |err: &std::io::Error| err.kind() == std::io::ErrorKind::PermissionDenied || (cfg!(windows) && err.raw_os_error() == Some(32));
+    for wait in [20, 40, 80, 160, 300, 400, 500, 500, 500, 500, 500, 500, 500, 500] {
         match fs::rename(&tmp, path) {
-            Err(err) if err.kind() == std::io::ErrorKind::PermissionDenied => std::thread::sleep(std::time::Duration::from_millis(40)),
+            Err(err) if held(&err) => std::thread::sleep(std::time::Duration::from_millis(wait)),
             done => return done,
         }
     }
@@ -107,7 +112,16 @@ fn old_version_copy() -> PathBuf {
 
 fn write_config(mut config: Config) -> IoResult<()> {
     config.insert("savedAt".into(), now_ms().into());
-    write_atomic(&config_path(), serde_json::to_string_pretty(&encode_for_disk(config))?.as_bytes())
+    let no_keys = config.get("apiKeys").and_then(Value::as_object).is_none_or(Map::is_empty);
+    let mut stored = encode_for_disk(config);
+    // The keyring couldn't be opened this time (locked, or the user said no): the keys that are
+    // saved, which nobody could read, must still be there for the next one.
+    if no_keys && !stored.contains_key("secrets") {
+        if let Some(blob) = read_config(&config_path()).ok().and_then(|mut old| old.shift_remove("secrets")) {
+            stored.insert("secrets".into(), blob);
+        }
+    }
+    write_atomic(&config_path(), serde_json::to_string_pretty(&stored)?.as_bytes())
 }
 
 fn read_config(path: &Path) -> IoResult<Config> {

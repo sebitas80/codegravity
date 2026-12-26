@@ -387,7 +387,11 @@ const de: Locale = {
     'mcp.needsAccess': 'Der Server verlangt einen Schlüssel: Trage ihn unter "headers" ein. Die Anmeldung im Browser wird noch nicht unterstützt.',
     'inline.title': 'Mit KI bearbeiten…',
     'inline.placeholder': 'Was soll hier geändert werden?',
-    'inline.noChange': 'Das Modell hat nichts geändert.'
+    'inline.noChange': 'Das Modell hat nichts geändert.',
+    'window.minimize': 'Minimieren',
+    'window.maximize': 'Maximieren',
+    'window.restore': 'Wiederherstellen',
+    'window.close': 'Schließen'
   },
   docs: {
     title: 'Dokumentation',

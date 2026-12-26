@@ -66,7 +66,11 @@ let lastSave: Promise<unknown> = Promise.resolve()
 
 const api: BackendAPI = {
   // One at a time and in order: otherwise two at once can leave the older one on disk.
-  saveConfig: config => (lastSave = lastSave.catch(() => {}).then(() => invoke('config_save', { config }))) as Promise<any>,
+  saveConfig: config => (lastSave = lastSave.catch(() => {}).then(async () => {
+    const res = await invoke<any>('config_save', { config })
+    if (!res.success) console.error('The settings could not be saved:', res.error)
+    return res
+  })) as Promise<any>,
   loadConfig: () => invoke('config_load'),
   clearConfig: () => invoke('config_clear'),
   selectFolder: () => invoke('select_folder'),
@@ -164,6 +168,8 @@ const api: BackendAPI = {
   minimizeWindow: () => send('window_minimize'),
   maximizeWindow: () => send('window_maximize'),
   closeWindow: () => send('window_close'),
+  isWindowMaximized: () => invoke('window_is_maximized'),
+  dragWindow: () => send('window_drag'),
   setUnsaved: unsaved => send('window_set_unsaved', { unsaved }),
   onCloseRequested: listener => {
     const stop = listen('window:closeRequested', listener)

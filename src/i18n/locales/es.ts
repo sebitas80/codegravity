@@ -387,7 +387,11 @@ const es: Locale = {
     'mcp.needsAccess': 'El servidor pide una clave: agregala en "headers". Iniciar sesión por el navegador todavía no se puede.',
     'inline.title': 'Editar con IA…',
     'inline.placeholder': '¿Qué cambio acá?',
-    'inline.noChange': 'El modelo no cambió nada.'
+    'inline.noChange': 'El modelo no cambió nada.',
+    'window.minimize': 'Minimizar',
+    'window.maximize': 'Maximizar',
+    'window.restore': 'Restaurar',
+    'window.close': 'Cerrar'
   },
   docs: {
     title: 'Documentación',

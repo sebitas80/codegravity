@@ -387,7 +387,11 @@ const it: Locale = {
     'mcp.needsAccess': 'Il server chiede una chiave: aggiungila in "headers". L’accesso dal browser non è ancora possibile.',
     'inline.title': 'Modifica con l’IA…',
     'inline.placeholder': 'Cosa cambio qui?',
-    'inline.noChange': 'Il modello non ha cambiato nulla.'
+    'inline.noChange': 'Il modello non ha cambiato nulla.',
+    'window.minimize': 'Riduci a icona',
+    'window.maximize': 'Ingrandisci',
+    'window.restore': 'Ripristina',
+    'window.close': 'Chiudi'
   },
   docs: {
     title: 'Documentazione',

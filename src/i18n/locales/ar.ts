@@ -387,7 +387,11 @@ const ar: Locale = {
     'mcp.needsAccess': 'يطلب الخادم مفتاحًا: أضفه في "headers". تسجيل الدخول عبر المتصفح غير مدعوم بعد.',
     'inline.title': 'تعديل بالذكاء الاصطناعي…',
     'inline.placeholder': 'ما الذي تريد تغييره هنا؟',
-    'inline.noChange': 'لم يغيّر النموذج شيئًا.'
+    'inline.noChange': 'لم يغيّر النموذج شيئًا.',
+    'window.minimize': 'تصغير',
+    'window.maximize': 'تكبير',
+    'window.restore': 'استعادة',
+    'window.close': 'إغلاق'
   },
   docs: {
     title: 'التوثيق',

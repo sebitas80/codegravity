@@ -161,18 +161,27 @@ La interfaz, la documentación de la app y la lista de atajos están en 14 idiom
 
 ## Primeros pasos
 
-1. Descargá `CodeGravity-Setup-0.7.0.exe` de la
-   [última versión](https://github.com/sebitas80/codegravity/releases/latest) y ejecutalo. Se instala solo
-   para tu usuario, sin pedir permisos de administrador.
-2. El instalador no está firmado, así que Windows puede mostrar "Windows protegió su PC". Elegí **Más
-   información** y después **Ejecutar de todas formas**.
+1. Descargá el archivo de tu sistema de la [última versión](https://github.com/sebitas80/codegravity/releases/latest):
+
+   | Sistema | Archivo | Cómo se instala |
+   | --- | --- | --- |
+   | Windows 10 y 11 | `CodeGravity-Setup-0.8.0.exe` | Ejecutalo. Se instala solo para tu usuario, sin permisos de administrador. |
+   | macOS 12 o más nuevo, Apple o Intel | `CodeGravity-0.8.0-mac.dmg` | Abrilo y arrastrá la app a Aplicaciones. |
+   | Debian, Ubuntu, Mint | `CodeGravity-0.8.0-linux.deb` | `sudo apt install ./CodeGravity-0.8.0-linux.deb` |
+   | Fedora, openSUSE | `CodeGravity-0.8.0-linux.rpm` | `sudo dnf install ./CodeGravity-0.8.0-linux.rpm` |
+   | Otro Linux | `CodeGravity-0.8.0-linux.AppImage` | Dale permiso con `chmod +x` y ejecutalo. |
+
+2. La app no está firmada con un certificado pago, así que el sistema avisa la primera vez:
+   - **Windows:** "Windows protegió su PC". Elegí **Más información** y después **Ejecutar de todas formas**.
+   - **macOS:** dice que no puede comprobar la app. En **Ajustes del Sistema → Privacidad y seguridad**, elegí
+     **Abrir de todos modos**.
 3. Elegí un nombre, una carpeta y un proveedor de IA, y pegá la clave de ese proveedor. Con Ollama, elegí tu
    carpeta de modelos.
 
 ![La pantalla de bienvenida](docs/images/welcome.png)
 
-**Requisitos:** Windows 10 u 11 de 64 bits. La interfaz usa WebView2 de Microsoft, que Windows 11 ya trae; si
-falta, el instalador lo agrega. El control de versiones necesita [Git](https://git-scm.com).
+**Requisitos:** un sistema de 64 bits; en Linux, de 2022 o más nuevo (Ubuntu 22.04, Debian 12). En Windows la
+interfaz usa WebView2 de Microsoft, que Windows 11 ya trae; si falta, el instalador lo agrega. El control de versiones necesita [Git](https://git-scm.com).
 
 > ¿Venís de la versión 0.1? Tu configuración y tus claves pasan solas.
 
@@ -200,12 +209,13 @@ falta, el instalador lo agrega. El control de versiones necesita [Git](https://g
 | Agente | `Enter` / `Shift+Enter` | Enviar / nueva línea |
 | | `↑` / `↓` | Tus mensajes anteriores |
 
-La lista completa está en **Ayuda → Atajos de teclado**.
+En una Mac, `⌘` hace lo mismo que `Ctrl`. La lista completa está en **Ayuda → Atajos de teclado**.
 
 ## Tus datos
 
-- **Las claves** se guardan cifradas con la protección de Windows. Solo tu usuario en tu computadora puede
-  leerlas.
+- **Las claves** se guardan cifradas, y solo tu usuario en tu computadora puede leerlas: con la protección de Windows,
+  el Llavero en macOS o el llavero del escritorio en Linux. En un Linux sin llavero quedan en un archivo que solo tu
+  usuario puede abrir, pero sin cifrar.
 - **Tu código** va únicamente al proveedor de IA que elijas, y solo cuando usás el agente.
 - **Sin telemetría.** Aparte de tu proveedor, la app solo consulta models.dev, por la lista de modelos,
   GitHub, por si hay una versión nueva (se apaga en **Configuración**), open-vsx.org, cuando abrís el panel
@@ -215,13 +225,13 @@ La lista completa está en **Ayuda → Atajos de teclado**.
 
 ## Compilarlo vos
 
-Necesitás [Node.js](https://nodejs.org) 20 o más nuevo, [Rust](https://rustup.rs) y las
-[herramientas de C++ de Microsoft](https://visualstudio.microsoft.com/visual-cpp-build-tools/).
+Necesitás [Node.js](https://nodejs.org) 20 o más nuevo, [Rust](https://rustup.rs) y
+[lo que Tauri pide en tu sistema](https://tauri.app/start/prerequisites/).
 
 ```bash
 npm install
 npm run dev      # para usarlo mientras editás
-npm run build    # app/CodeGravity-Setup-<versión>.exe
+npm run build    # el instalador de tu sistema, en app/
 ```
 
 La documentación técnica está en inglés: [arquitectura](docs/ARCHITECTURE.md),
@@ -229,7 +239,9 @@ La documentación técnica está en inglés: [arquitectura](docs/ARCHITECTURE.md
 
 ## Límites conocidos
 
-- Solo se compiló y probó en Windows. En macOS y Linux las claves todavía no se cifrarían.
+- Las versiones de macOS y Linux son nuevas. Cada una se compila, se abre y se revisa sola, pero las pruebas completas
+  y el uso diario son en Windows. [Avisá](https://github.com/sebitas80/codegravity/issues) si algo falla.
+- En Linux todavía no hay versión para procesadores ARM.
 - La vista previa de PowerPoint muestra el texto de cada diapositiva, no su diseño.
 - Los puntos de interrupción y las variables necesitan una extensión que depure tu lenguaje; sin ella, F5 solo ejecuta
   el archivo o abre `pdb`.

@@ -11,3 +11,5 @@ src-tauri/gen/
 .DS_Store
 Thumbs.db
 tests/e2e/.run/
+tests/smoke/out/
+tests/smoke/work/

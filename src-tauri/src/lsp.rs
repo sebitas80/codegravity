@@ -23,6 +23,8 @@ fn search_dirs() -> Vec<PathBuf> {
     let mut dirs: Vec<PathBuf> = std::env::var_os("PATH").map(|p| std::env::split_paths(&p).collect()).unwrap_or_default();
     let home = crate::config::home_dir();
     dirs.extend([home.join("go/bin"), home.join(".cargo/bin"), home.join(".dotnet/tools"), home.join(".local/bin")]);
+    #[cfg(unix)]
+    dirs.extend(["/opt/homebrew/bin", "/usr/local/bin"].map(PathBuf::from));
     if let Some(dir) = std::env::var_os("APPDATA") {
         dirs.push(Path::new(&dir).join("npm"));
     }
@@ -121,6 +123,7 @@ async fn read_line(from: &mut (impl AsyncBufReadExt + Unpin)) -> Option<String> 
 /// Runs a program that speaks in these messages, until it ends or its entry is removed.
 pub fn run(servers: &Servers, id: String, mut command: Command, framing: Framing, on_message: Channel<String>) -> std::io::Result<()> {
     let by_lines = framing == Framing::Lines;
+    crate::shell::own_group(&mut command);
     let mut child = command.stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(if by_lines { Stdio::piped() } else { Stdio::null() }).spawn()?;
     let complaints = child.stderr.take().map(|mut stderr| {
         tokio::spawn(async move {

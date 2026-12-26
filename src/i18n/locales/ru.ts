@@ -387,7 +387,11 @@ const ru: Locale = {
     'mcp.needsAccess': 'Сервер требует ключ: добавьте его в "headers". Вход через браузер пока не поддерживается.',
     'inline.title': 'Изменить с помощью ИИ…',
     'inline.placeholder': 'Что здесь изменить?',
-    'inline.noChange': 'Модель ничего не изменила.'
+    'inline.noChange': 'Модель ничего не изменила.',
+    'window.minimize': 'Свернуть',
+    'window.maximize': 'Развернуть',
+    'window.restore': 'Восстановить',
+    'window.close': 'Закрыть'
   },
   docs: {
     title: 'Документация',

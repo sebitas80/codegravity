@@ -387,7 +387,11 @@ const zh: Locale = {
     'mcp.needsAccess': '服务器需要密钥：请添加到 "headers"。暂不支持通过浏览器登录。',
     'inline.title': '用 AI 编辑…',
     'inline.placeholder': '这里要改什么？',
-    'inline.noChange': '模型没有做任何更改。'
+    'inline.noChange': '模型没有做任何更改。',
+    'window.minimize': '最小化',
+    'window.maximize': '最大化',
+    'window.restore': '还原',
+    'window.close': '关闭'
   },
   docs: {
     title: '文档',

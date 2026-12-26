@@ -38,12 +38,17 @@ fn browser_args(app: &AppHandle) -> String {
 }
 
 pub fn create(app: &AppHandle) -> tauri::Result<()> {
-    let window = WebviewWindowBuilder::new(app, "main", WebviewUrl::default())
+    let builder = WebviewWindowBuilder::new(app, "main", WebviewUrl::default());
+    // The interface draws the title bar. On macOS the system's own buttons stay, over it.
+    #[cfg(target_os = "macos")]
+    let builder = builder.title_bar_style(tauri::TitleBarStyle::Overlay).hidden_title(true);
+    #[cfg(not(target_os = "macos"))]
+    let builder = builder.decorations(false);
+    let window = builder
         .title("CodeGravity")
         .inner_size(1400.0, 900.0)
         .min_inner_size(900.0, 600.0)
         .center()
-        .decorations(false)
         .theme(Some(Theme::Dark))
         .background_color(tauri::window::Color(0x1e, 0x1e, 0x1e, 0xff))
         .visible(false)
@@ -157,6 +162,17 @@ pub fn window_minimize(window: WebviewWindow) {
 #[tauri::command]
 pub fn window_maximize(window: WebviewWindow) {
     let _ = if window.is_maximized().unwrap_or(false) { window.unmaximize() } else { window.maximize() };
+}
+
+#[tauri::command]
+pub fn window_is_maximized(window: WebviewWindow) -> bool {
+    window.is_maximized().unwrap_or(false)
+}
+
+/// Moves the window with the mouse. On Windows the title bar does it by itself.
+#[tauri::command]
+pub fn window_drag(window: WebviewWindow) {
+    let _ = window.start_dragging();
 }
 
 #[tauri::command]

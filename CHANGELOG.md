@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.8.0 — 2026-12-26
+
+### Added
+- Versions for macOS (Apple and Intel processors) and Linux (`.deb`, `.rpm` and AppImage), which also update
+  themselves. API keys are kept with the Keychain or the desktop's keyring.
+
+### Changed
+- The window has the usual Windows buttons, minimize, maximize and close, instead of coloured dots. On a Mac it has the
+  system's own.
+
+### Fixed
+- The builds made for development opened a console window behind the app.
+- A setting could be lost if an antivirus or a backup was reading the settings file just then.
+
 ## 0.7.0 — 2026-12-25
 
 ### Added

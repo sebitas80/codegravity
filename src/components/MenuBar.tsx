@@ -14,6 +14,7 @@ import { relativeTo } from '@/utils/path'
 import Dialog from './Dialog'
 import { useT } from '@/i18n/useT'
 import { translate } from '@/i18n/translate'
+import { shownKeys } from '@/lib/system'
 
 /** Opens in the browser: the app never navigates away from itself. */
 const REPOSITORY_URL = 'https://github.com/sebitas80/codegravity'
@@ -286,7 +287,7 @@ export default function MenuBar() {
                       }`}
                     >
                       <span>{item.label}</span>
-                      {item.shortcut && <span className="text-[10px] text-fg-muted">{item.shortcut}</span>}
+                      {item.shortcut && <span className="text-[10px] text-fg-muted">{shownKeys(item.shortcut)}</span>}
                     </button>
                   )
                 )}
