@@ -9,8 +9,9 @@ import { base64ToBytes } from '@/utils/base64'
 const DESK = { background: 'transparent', gap: 16, enableTextSelection: true, pageShadow: '0 1px 6px rgb(0 0 0 / .4)' } as const
 
 async function open(ext: string, el: HTMLElement) {
-  // In a worker, a document that takes long to lay out doesn't stop the app.
-  const extras = { math, chartEx, threeD, tiff, mode: typeof OffscreenCanvas === 'undefined' ? 'main' : 'worker' } as const
+  // Drawn in a worker, a document that takes long to lay out doesn't stop the app. Not on macOS and Linux (`tauri:`):
+  // WebKit can mix up the pages that come from one worker, and show one in the place of another.
+  const extras = { math, chartEx, threeD, tiff, mode: location.protocol === 'tauri:' ? 'main' : 'worker' } as const
   if (/^(xls|ods)/.test(ext)) {
     const { XlsxViewer } = await import('@silurus/ooxml/xlsx')
     return new XlsxViewer(el, {

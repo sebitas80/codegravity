@@ -1,7 +1,7 @@
 // Brings the installers that GitHub made for macOS and Linux to app/, and signs them here, so that the key
 // never leaves this computer: node scripts/release.mjs <id of the workflow run>
 import { spawnSync } from 'node:child_process'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync, rmSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -16,6 +16,10 @@ const run = process.argv[2]
 const asked = spawnSync('gh', ['run', 'view', run, '--json', 'headSha,conclusion'], { cwd: root, encoding: 'utf8' })
 const { headSha, conclusion } = JSON.parse(asked.stdout || '{}')
 if (conclusion !== 'success' || headSha !== git('rev-parse', 'HEAD')) throw new Error(`That run is not a good one of this commit: ${conclusion} ${headSha} ${asked.stderr}`)
+// gh doesn't replace files, and an installer left from an earlier try must not be the one that gets signed.
+for (const end of ['mac.dmg', 'mac.app.tar.gz', 'linux.AppImage', 'linux.deb', 'linux.rpm']) {
+  for (const sig of ['', '.sig']) rmSync(join(app, `CodeGravity-${version}-${end}${sig}`), { force: true })
+}
 for (const name of ['installers-macos', 'installers-linux']) {
   const got = spawnSync('gh', ['run', 'download', run, '--name', name, '--dir', app], { cwd: root, stdio: 'inherit' })
   if (got.status !== 0) process.exit(1)

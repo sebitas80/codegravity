@@ -138,7 +138,7 @@ results, and ask again until a reply uses none.
 PDF, Office and OpenDocument files are drawn in the page, by `src/components/*Preview.tsx`, with nothing installed.
 
 - `OfficePreview.tsx` shows Word, Excel, OpenDocument, `.doc` and `.ppt` files with `@silurus/ooxml`, which reads them with
-  WebAssembly in a worker and draws them on a canvas. When it refuses a file, `Editor.tsx` puts another reader in its place:
+  WebAssembly in a worker and draws them on a canvas, in the worker too on Windows. When it refuses a file, `Editor.tsx` puts another reader in its place:
   `docx-preview` for Word, `src/office/workbook.ts` (SheetJS, plus the styles of the file's XML) for sheets, and
   `DocPreview.tsx` (`@file-viewer/doc`) for `.doc` and `OldPptPreview.tsx` (`@web-ppt/core`) for `.ppt`. These two say
   that something may be missing. `src/office/readers.ts` hands the add-ons for old and OpenDocument files their pieces;
