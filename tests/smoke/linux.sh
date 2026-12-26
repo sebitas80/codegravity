@@ -10,6 +10,14 @@ CodeGravity > out/app.log 2>&1 & app=$!
 window=$(timeout 60 xdotool search --sync --onlyvisible --name '^CodeGravity$' | head -1)
 sleep 10
 import -window root out/open.png
+# Opens README.md from the explorer, writes in it and saves.
+eval "$(xdotool getwindowgeometry --shell "$window")"
+xdotool mousemove $((X + 134)) $((Y + 134)) click 1; sleep 5
+xdotool mousemove $((X + 600)) $((Y + 200)) click 1; sleep 1
+xdotool key ctrl+Home; xdotool type 'edited '; sleep 1; import -window root out/editing.png
+xdotool key ctrl+s; sleep 2
+grep -q '^edited # Hello' work/project/README.md && echo 'PASS edits and saves a file' || { cat work/project/README.md; exit 1; }
+
 size() { xdotool getwindowgeometry --shell "$window" | grep -E 'WIDTH|HEIGHT' | tr '\n' ' '; }
 eval "$(xdotool getwindowgeometry --shell "$window")"; before=$(size)
 press() { xdotool mousemove $((X + WIDTH - $1)) $((Y + 16)) click 1; sleep 3; }
