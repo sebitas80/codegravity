@@ -71,7 +71,6 @@ const fr: Locale = {
     'agent.settingsLink': 'Paramètres',
     'editor.cannotOpen': 'Ce fichier ne peut pas être ouvert',
     'editor.previewFailed': "Impossible d'afficher un aperçu de ce fichier",
-    'editor.pptxTextOnly': "Aperçu texte uniquement (la mise en page des diapositives et les images ne sont pas affichées).",
     'editor.slide': 'Diapositive',
 
     'proposed.title': 'Modifications proposées',
@@ -414,7 +413,7 @@ const fr: Locale = {
         'Propulsé par Monaco (le moteur de VS Code) avec coloration syntaxique pour tous les langages pris en charge.',
         'Appuyez sur Ctrl+S pour enregistrer. En fermant un onglet non enregistré, une confirmation s\'affiche.',
         'Les images, vidéos et audios s\'ouvrent avec un aperçu natif.',
-        'Les PDF, Word (.docx), Excel (.xlsx/.xls/.ods) et PowerPoint (.pptx) s\'ouvrent en aperçu lecture seule — les PDF sont rendus page par page, Word est converti en texte mis en forme, Excel affiche un tableur avec des onglets par feuille, et PowerPoint affiche le texte de chaque diapositive (pas la mise en page visuelle). Les anciens formats binaires (.doc, .ppt, .odt, .odp) et autres binaires non reconnus affichent l\'écran « impossible d\'ouvrir ».',
+        'Les PDF, Word (.docx), Excel (.xlsx/.xls/.ods) et PowerPoint (.pptx) s\'ouvrent en aperçu lecture seule — les PDF sont rendus page par page, Word affiche ses pages avec leurs polices, tableaux et images, Excel ses feuilles avec leurs couleurs, bordures et graphiques, et PowerPoint les diapositives telles que conçues. Les anciens formats binaires (.doc, .ppt, .odt, .odp) et autres binaires non reconnus affichent l\'écran « impossible d\'ouvrir ».',
         "Scindez l'éditeur à droite (Ctrl+L) ou en bas (Ctrl+Alt+L) — ou utilisez l'icône de scission / le menu « … » de la barre d'onglets. Chaque moitié garde ses propres onglets ; le menu « … » propose aussi Tout Fermer et Fermer les Enregistrés pour le panneau actif.",
         'Fermer la fenêtre avec des fichiers non enregistrés demande aussi une confirmation.',
         'Sélectionnez du code et appuyez sur Ctrl+K (ou Ctrl+I, qui marche aussi sur la ligne actuelle) pour dire avec des mots ce qu’il faut changer. Le changement apparaît sur place, nouvelles lignes en vert et anciennes en rouge : acceptez-le ou rejetez-le.'

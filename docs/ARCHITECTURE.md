@@ -131,6 +131,19 @@ results, and ask again until a reply uses none.
 - `chat.ts` is the door for every call to a model: it counts what is spent and applies the monthly limit.
 - `src/components/InlineEdit.tsx` is `Ctrl+K`: one question, outside the conversation.
 
+## Documents
+
+PDF, Word, Excel and PowerPoint files are drawn in the page, by `src/components/*Preview.tsx`, with nothing installed.
+
+- Word (`docx-preview`) and PowerPoint (`@aiden0z/pptx-renderer`) are drawn inside a shadow root (`src/office/shadow.ts`),
+  so that the document's styles and the app's don't mix. Only the slides near the view are kept drawn.
+- `src/office/workbook.ts` reads how a spreadsheet looks. SheetJS gives the values and sizes; fonts, fills, borders and
+  table styles come from the file's XML, so `.xls`, `.xlsb` and `.ods` are shown without them.
+- The charts, pictures and shapes of a sheet have the same format as those of a slide. `src/office/drawing.ts` puts them
+  on a slide made up in memory and lets the PowerPoint renderer draw it over the cells.
+- A document is not trusted: web pages inside it are ignored, nothing it links to is loaded, and only web and mail links
+  are kept. `tests/e2e/office.mjs` checks it.
+
 ## Language servers
 
 `src/lsp/servers.ts` lists them: to support another language, add a line there. `client.ts` starts a server when

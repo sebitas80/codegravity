@@ -1,6 +1,6 @@
 {
   "name": "codegravity",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "A fast, open-source code editor with a multi-provider AI agent, built with Rust and Tauri",
   "author": "CodeGravity",
   "license": "AGPL-3.0-only",
@@ -16,6 +16,7 @@
     "check": "tsc --noEmit && cargo test --manifest-path src-tauri/Cargo.toml"
   },
   "dependencies": {
+    "@aiden0z/pptx-renderer": "^1.4.0",
     "@iconify-json/vscode-icons": "^1.2.63",
     "@iconify/react": "^6.0.2",
     "@lobehub/icons-static-svg": "^1.91.0",
@@ -24,10 +25,10 @@
     "@xterm/addon-fit": "^0.11.0",
     "@xterm/xterm": "^6.0.0",
     "diff": "^9.0.0",
+    "docx-preview": "^0.4.1",
     "dompurify": "^3.5.2",
     "jszip": "^3.10.1",
     "lucide-react": "^1.22.0",
-    "mammoth": "^1.12.0",
     "monaco-editor": "^0.58.0",
     "pdfjs-dist": "^6.1.200",
     "react": "^18.3.1",

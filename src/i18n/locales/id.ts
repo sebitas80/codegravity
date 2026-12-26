@@ -71,7 +71,6 @@ const id: Locale = {
     'agent.settingsLink': 'Pengaturan',
     'editor.cannotOpen': 'File ini tidak dapat dibuka',
     'editor.previewFailed': 'Tidak dapat menampilkan pratinjau file ini',
-    'editor.pptxTextOnly': 'Pratinjau teks saja (tata letak slide dan gambar tidak ditampilkan).',
     'editor.slide': 'Slide',
 
     'proposed.title': 'Perubahan yang diusulkan',
@@ -414,7 +413,7 @@ const id: Locale = {
         'Ditenagai Monaco (mesin di balik VS Code) dengan penyorotan sintaks untuk setiap bahasa yang didukung.',
         'Tekan Ctrl+S untuk menyimpan. Saat menutup tab dengan perubahan yang belum disimpan, Anda akan ditanya apakah ingin menyimpan.',
         'Gambar, video, dan audio dibuka sebagai pratinjau bawaan.',
-        'PDF, Word (.docx), Excel (.xlsx/.xls/.ods), dan PowerPoint (.pptx) dibuka sebagai pratinjau baca-saja — PDF per halaman, Word sebagai teks berformat, Excel sebagai lembar kerja dengan tab sheet, dan PowerPoint menampilkan teks tiap slide (bukan tata letaknya). Format biner lama (.doc, .ppt, .odt, .odp) dan file biner lain yang tidak dikenal menampilkan pesan "tidak dapat dibuka".',
+        'PDF, Word (.docx), Excel (.xlsx/.xls/.ods), dan PowerPoint (.pptx) dibuka sebagai pratinjau baca-saja — PDF per halaman, Word dengan halaman, font, tabel, dan gambarnya, Excel dengan sheet, warna, garis tepi, dan grafiknya, dan PowerPoint menampilkan slide sesuai desainnya. Format biner lama (.doc, .ppt, .odt, .odp) dan file biner lain yang tidak dikenal menampilkan pesan "tidak dapat dibuka".',
         'Bagi editor ke kanan (Ctrl+L) atau ke bawah (Ctrl+Alt+L) — atau gunakan ikon bagi / menu "…" di bilah tab. Setiap bagian punya tabnya sendiri; menu "…" juga berisi Tutup Semua dan Tutup yang Tersimpan untuk panel tempat Anda berada.',
         'Menutup jendela dengan file yang belum disimpan juga akan bertanya dulu.',
         'Pilih kode lalu tekan Ctrl+K (atau Ctrl+I, yang juga berlaku untuk baris saat ini) untuk menjelaskan dengan kata-kata apa yang diubah. Perubahan muncul di tempatnya, baris baru hijau dan yang lama merah: terima atau tolak.'

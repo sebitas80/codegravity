@@ -15,15 +15,14 @@ const AUDIO_MIME: Record<string, string> = {
   flac: 'audio/flac', m4a: 'audio/mp4', aac: 'audio/aac'
 }
 
-// Office/document formats with a dedicated read-only preview (see Editor.tsx). Legacy binary
-// formats (.doc, .ppt, .odt, .odp) aren't included — the libraries used here (mammoth for
-// Word, a slide-XML text extractor for PowerPoint) only understand the modern OOXML/zip-based
-// formats, so those older ones still fall through to the generic "can't open" placeholder.
+// Office/document formats with a dedicated read-only preview (see Editor.tsx). The old binary
+// formats (.doc, .ppt) and OpenDocument's .odt and .odp aren't included: nothing here can draw
+// them, so they fall through to the generic "can't open" placeholder.
 const OFFICE_KIND: Partial<Record<string, FileKind>> = {
   pdf: 'pdf',
-  docx: 'docx',
-  xls: 'xlsx', xlsx: 'xlsx', xlsb: 'xlsx', ods: 'xlsx',
-  pptx: 'pptx'
+  docx: 'docx', docm: 'docx', dotx: 'docx',
+  xls: 'xlsx', xlsx: 'xlsx', xlsm: 'xlsx', xltx: 'xlsx', xlsb: 'xlsx', ods: 'xlsx',
+  pptx: 'pptx', pptm: 'pptx', ppsx: 'pptx', potx: 'pptx'
 }
 
 // Extensions that are never editable text — don't try to open them as code.

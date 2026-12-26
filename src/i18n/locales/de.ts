@@ -71,7 +71,6 @@ const de: Locale = {
     'agent.settingsLink': 'Einstellungen',
     'editor.cannotOpen': 'Diese Datei kann nicht geöffnet werden',
     'editor.previewFailed': 'Vorschau für diese Datei nicht möglich',
-    'editor.pptxTextOnly': 'Nur Textvorschau (Folienlayout und Bilder werden nicht angezeigt).',
     'editor.slide': 'Folie',
 
     'proposed.title': 'Vorgeschlagene Änderungen',
@@ -414,7 +413,7 @@ const de: Locale = {
         'Angetrieben von Monaco (der Engine hinter VS Code) mit Syntaxhervorhebung für jede unterstützte Sprache.',
         'Drücken Sie Ctrl+S zum Speichern. Beim Schließen eines Tabs mit ungespeicherten Änderungen werden Sie gefragt.',
         'Bilder, Video und Audio öffnen sich als native Vorschau.',
-        'PDF, Word (.docx), Excel (.xlsx/.xls/.ods) und PowerPoint (.pptx) öffnen sich als schreibgeschützte Vorschau — PDFs werden Seite für Seite gerendert, Word wird in formatierten Text umgewandelt, Excel zeigt eine Tabelle mit Blatt-Reitern, und PowerPoint zeigt den Textinhalt jeder Folie (nicht das visuelle Folienlayout). Alte Binärformate (.doc, .ppt, .odt, .odp) und andere unbekannte Binärdateien zeigen stattdessen den „kann nicht geöffnet werden"-Platzhalter.',
+        'PDF, Word (.docx), Excel (.xlsx/.xls/.ods) und PowerPoint (.pptx) öffnen sich als schreibgeschützte Vorschau — PDFs werden Seite für Seite gerendert, Word zeigt seine Seiten mit Schriften, Tabellen und Bildern, Excel die Blätter mit Farben, Rahmen und Diagrammen, und PowerPoint die Folien mit ihrem Design. Alte Binärformate (.doc, .ppt, .odt, .odp) und andere unbekannte Binärdateien zeigen stattdessen den „kann nicht geöffnet werden"-Platzhalter.',
         'Teilen Sie den Editor rechts (Ctrl+L) oder unten (Ctrl+Alt+L) — oder nutzen Sie das Teilen-Symbol / das „…"-Menü in der Tab-Leiste. Jede Hälfte behält ihre eigenen Tabs; das „…"-Menü bietet außerdem Alle Schließen und Gespeicherte Schließen für den jeweils aktiven Bereich.',
         'Auch beim Schließen des Fensters mit ungespeicherten Dateien wirst du vorher gefragt.',
         'Wähle Code aus und drücke Strg+K (oder Strg+I, das auch für die aktuelle Zeile gilt), um in Worten zu sagen, was sich ändern soll. Die Änderung erscheint an Ort und Stelle, neue Zeilen grün und alte rot: Nimm sie an oder lehne sie ab.'

@@ -71,7 +71,6 @@ const it: Locale = {
     'agent.settingsLink': 'Impostazioni',
     'editor.cannotOpen': 'Questo file non può essere aperto',
     'editor.previewFailed': 'Impossibile visualizzare l\'anteprima del file',
-    'editor.pptxTextOnly': 'Anteprima solo testo (layout delle diapositive e immagini non vengono mostrati).',
     'editor.slide': 'Diapositiva',
 
     'proposed.title': 'Modifiche proposte',
@@ -414,7 +413,7 @@ const it: Locale = {
         'Basato su Monaco (il motore di VS Code) con evidenziazione della sintassi per ogni linguaggio supportato.',
         'Premi Ctrl+S per salvare. Quando chiudi una scheda con modifiche non salvate, ti verrà chiesto se salvare.',
         'Immagini, video e audio si aprono in un\'anteprima nativa.',
-        'PDF, Word (.docx), Excel (.xlsx/.xls/.ods) e PowerPoint (.pptx) si aprono in anteprima di sola lettura — i PDF pagina per pagina, Word come testo formattato, Excel come foglio di calcolo con schede, e PowerPoint mostra il testo di ogni diapositiva (non il layout). I vecchi formati binari (.doc, .ppt, .odt, .odp) e gli altri binari non riconosciuti mostrano invece un avviso "impossibile aprire".',
+        'PDF, Word (.docx), Excel (.xlsx/.xls/.ods) e PowerPoint (.pptx) si aprono in anteprima di sola lettura — i PDF pagina per pagina, Word con le sue pagine, caratteri, tabelle e immagini, Excel con i suoi fogli, colori, bordi e grafici, e PowerPoint mostra le diapositive con il loro design. I vecchi formati binari (.doc, .ppt, .odt, .odp) e gli altri binari non riconosciuti mostrano invece un avviso "impossibile aprire".',
         'Dividi l\'editor a destra (Ctrl+L) o in basso (Ctrl+Alt+L) — oppure usa l\'icona di divisione / il menu "…" nella barra delle schede. Ogni metà ha le sue schede; il menu "…" offre anche Chiudi tutto e Chiudi salvati per il riquadro in cui ti trovi.',
         'Anche chiudendo la finestra con file non salvati ti viene chiesto prima.',
         'Seleziona del codice e premi Ctrl+K (o Ctrl+I, che vale anche per la riga corrente) per dire a parole cosa cambiare. La modifica appare sul posto, righe nuove in verde e vecchie in rosso: accettala o rifiutala.'

@@ -14,7 +14,7 @@ import { enabledExtensions } from '@/extensions/languageIds'
 import { useContextStore } from '@/extensions/when'
 import { useExtensionsStore } from '@/stores/extensionsStore'
 
-// Each of these pulls in a heavy parser (pdfjs-dist/mammoth/xlsx/jszip) that's only
+// Each of these pulls in a heavy parser (pdfjs-dist, xlsx, the Office renderers) that's only
 // ever needed when a file of that exact kind is opened — lazy so the main bundle
 // (loaded on every launch) doesn't pay for parsers most sessions never touch.
 // The code editor itself is by far the heaviest: it's fetched right after the window appears.

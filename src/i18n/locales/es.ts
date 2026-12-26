@@ -71,7 +71,6 @@ const es: Locale = {
     'agent.settingsLink': 'configuración',
     'editor.cannotOpen': 'Este archivo no se puede abrir',
     'editor.previewFailed': 'No se pudo previsualizar este archivo',
-    'editor.pptxTextOnly': 'Vista previa solo de texto (el diseño de las diapositivas y las imágenes no se muestran).',
     'editor.slide': 'Diapositiva',
 
     'proposed.title': 'Cambios propuestos',
@@ -414,7 +413,7 @@ const es: Locale = {
         'Usa Monaco (el motor de VS Code) con resaltado de sintaxis para todos los lenguajes soportados.',
         'Presioná Ctrl+S para guardar. Al cerrar una pestaña con cambios sin guardar, te pregunta si querés guardar.',
         'Las imágenes, video y audio se abren con vista previa nativa.',
-        'PDF, Word (.docx), Excel (.xlsx/.xls/.ods) y PowerPoint (.pptx) se abren en vista previa de solo lectura — los PDF se renderizan página por página, Word se convierte a texto con formato, Excel muestra la planilla con pestañas por hoja, y PowerPoint muestra el texto de cada diapositiva (no el diseño visual). Los formatos binarios antiguos (.doc, .ppt, .odt, .odp) y otros binarios no reconocidos muestran la pantalla de "no se puede abrir".',
+        'PDF, Word (.docx), Excel (.xlsx/.xls/.ods) y PowerPoint (.pptx) se abren en vista previa de solo lectura — los PDF se renderizan página por página, Word muestra sus páginas con sus letras, tablas e imágenes, Excel sus hojas con sus colores, bordes y gráficos, y PowerPoint las diapositivas con su diseño. Los formatos binarios antiguos (.doc, .ppt, .odt, .odp) y otros binarios no reconocidos muestran la pantalla de "no se puede abrir".',
         'Dividí el editor a la derecha (Ctrl+L) o abajo (Ctrl+Alt+L) — o usá el ícono de dividir / el menú "…" de la barra de pestañas. Cada mitad tiene sus propias pestañas; el menú "…" también tiene Cerrar Todo y Cerrar Guardados para el panel en el que estés.',
         'Al cerrar la ventana con archivos sin guardar también te pregunta antes.',
         'Seleccioná código y presioná Ctrl+K (o Ctrl+I, que también sirve para la línea actual) para decir con palabras qué cambiar. El cambio aparece ahí mismo, con las líneas nuevas en verde y las viejas en rojo: Aceptalo o Rechazalo.'

@@ -109,7 +109,7 @@ CodeGravity pasa solo al más nuevo de la misma familia.
   Dockerfile usan su propio servidor de lenguaje, gratuito: la barra de estado avisa si falta y te da el comando
   para instalarlo.
 - Se divide a la derecha o abajo, y cada mitad tiene sus pestañas.
-- Vista previa de imágenes, video, audio, PDF, Word, Excel y PowerPoint.
+- Vista previa de imágenes, video, audio, PDF, Word, Excel y PowerPoint, con el diseño que tienen los documentos.
 - Lee bien los archivos Windows-1252: los acentos de los archivos viejos no se rompen.
 
 ### Extensiones
@@ -165,11 +165,11 @@ La interfaz, la documentación de la app y la lista de atajos están en 14 idiom
 
    | Sistema | Archivo | Cómo se instala |
    | --- | --- | --- |
-   | Windows 10 y 11 | `CodeGravity-Setup-0.8.0.exe` | Ejecutalo. Se instala solo para tu usuario, sin permisos de administrador. |
-   | macOS 12 o más nuevo, Apple o Intel | `CodeGravity-0.8.0-mac.dmg` | Abrilo y arrastrá la app a Aplicaciones. |
-   | Debian, Ubuntu, Mint | `CodeGravity-0.8.0-linux.deb` | `sudo apt install ./CodeGravity-0.8.0-linux.deb` |
-   | Fedora, openSUSE | `CodeGravity-0.8.0-linux.rpm` | `sudo dnf install ./CodeGravity-0.8.0-linux.rpm` |
-   | Otro Linux | `CodeGravity-0.8.0-linux.AppImage` | Dale permiso con `chmod +x` y ejecutalo. |
+   | Windows 10 y 11 | `CodeGravity-Setup-0.9.0.exe` | Ejecutalo. Se instala solo para tu usuario, sin permisos de administrador. |
+   | macOS 12 o más nuevo, Apple o Intel | `CodeGravity-0.9.0-mac.dmg` | Abrilo y arrastrá la app a Aplicaciones. |
+   | Debian, Ubuntu, Mint | `CodeGravity-0.9.0-linux.deb` | `sudo apt install ./CodeGravity-0.9.0-linux.deb` |
+   | Fedora, openSUSE | `CodeGravity-0.9.0-linux.rpm` | `sudo dnf install ./CodeGravity-0.9.0-linux.rpm` |
+   | Otro Linux | `CodeGravity-0.9.0-linux.AppImage` | Dale permiso con `chmod +x` y ejecutalo. |
 
 2. La app no está firmada con un certificado pago, así que el sistema avisa la primera vez:
    - **Windows:** "Windows protegió su PC". Elegí **Más información** y después **Ejecutar de todas formas**.
@@ -242,7 +242,8 @@ La documentación técnica está en inglés: [arquitectura](docs/ARCHITECTURE.md
 - Las versiones de macOS y Linux son nuevas. Cada una se compila, se abre y se revisa sola, pero las pruebas completas
   y el uso diario son en Windows. [Avisá](https://github.com/sebitas80/codegravity/issues) si algo falla.
 - En Linux todavía no hay versión para procesadores ARM.
-- La vista previa de PowerPoint muestra el texto de cada diapositiva, no su diseño.
+- Las vistas previas de Word, Excel y PowerPoint se parecen mucho al original, pero no son idénticas: no se muestran el
+  formato condicional de Excel, los gráficos de Word, las animaciones ni los dibujos antiguos de Windows (EMF, WMF).
 - Los puntos de interrupción y las variables necesitan una extensión que depure tu lenguaje; sin ella, F5 solo ejecuta
   el archivo o abre `pdb`.
 - Algunas extensiones no pueden funcionar: los cuadernos como Jupyter, las de Microsoft que solo corren en VS Code

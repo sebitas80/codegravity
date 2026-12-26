@@ -70,7 +70,6 @@ export const enUi = {
   'agent.settingsLink': 'Settings',
   'editor.cannotOpen': "This file can't be opened",
   'editor.previewFailed': 'Could not preview this file',
-  'editor.pptxTextOnly': 'Text-only preview (slide layout and images are not rendered).',
   'editor.slide': 'Slide',
 
   'proposed.title': 'Proposed changes',
@@ -417,7 +416,7 @@ const en: Locale = {
         'Powered by Monaco (the engine behind VS Code) with syntax highlighting for every supported language.',
         'Press Ctrl+S to save. When you close a tab with unsaved changes you will be asked to save.',
         'Images, video and audio open as a native preview.',
-        'PDF, Word (.docx), Excel (.xlsx/.xls/.ods) and PowerPoint (.pptx) open as a read-only preview — PDFs render page by page, Word converts to formatted text, Excel shows a spreadsheet with sheet tabs, and PowerPoint shows the text content of each slide (not the visual slide layout). Legacy binary formats (.doc, .ppt, .odt, .odp) and other unrecognized binaries show a "can\'t open" placeholder instead.',
+        'PDF, Word (.docx), Excel (.xlsx/.xls/.ods) and PowerPoint (.pptx) open as a read-only preview — PDFs render page by page, Word shows its pages with their fonts, tables and pictures, Excel its sheets with their colours, borders and charts, and PowerPoint the slides as designed. Legacy binary formats (.doc, .ppt, .odt, .odp) and other unrecognized binaries show a "can\'t open" placeholder instead.',
         'Split the editor right (Ctrl+L) or down (Ctrl+Alt+L) — or use the split icon / "…" menu in the tab bar. Each half keeps its own tabs; the "…" menu also has Close All and Close Saved for whichever pane you\'re in.',
         'Closing the window with unsaved files asks you first, too.',
         'Select some code and press Ctrl+K (or Ctrl+I, which also works on the current line) to say in words what to change. The change appears in place, new lines in green and old ones in red: Accept or Reject it.'

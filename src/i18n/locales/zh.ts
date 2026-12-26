@@ -71,7 +71,6 @@ const zh: Locale = {
     'agent.settingsLink': '设置',
     'editor.cannotOpen': '无法打开此文件',
     'editor.previewFailed': '无法预览此文件',
-    'editor.pptxTextOnly': '仅文本预览（不渲染幻灯片布局和图片）。',
     'editor.slide': '幻灯片',
 
     'proposed.title': '建议的更改',
@@ -414,7 +413,7 @@ const zh: Locale = {
         '基于 Monaco（VS Code 背后的引擎），为所有支持的语言提供语法高亮。',
         '按 Ctrl+S 保存。关闭有未保存更改的标签页时，会询问是否保存。',
         '图片、视频和音频以原生预览方式打开。',
-        'PDF、Word（.docx）、Excel（.xlsx/.xls/.ods）和 PowerPoint（.pptx）以只读预览打开 — PDF 逐页渲染，Word 转为带格式的文本，Excel 显示带工作表标签的表格，PowerPoint 显示每张幻灯片的文字内容（不显示幻灯片版式）。旧的二进制格式（.doc、.ppt、.odt、.odp）和其他无法识别的二进制文件会显示“无法打开”的提示。',
+        'PDF、Word（.docx）、Excel（.xlsx/.xls/.ods）和 PowerPoint（.pptx）以只读预览打开 — PDF 逐页渲染，Word 按页显示字体、表格和图片，Excel 显示带颜色、边框和图表的工作表，PowerPoint 按原设计显示幻灯片。旧的二进制格式（.doc、.ppt、.odt、.odp）和其他无法识别的二进制文件会显示“无法打开”的提示。',
         '向右（Ctrl+L）或向下（Ctrl+Alt+L）拆分编辑器 — 也可以使用标签栏中的拆分图标或“…”菜单。每一半都有自己的标签页；“…”菜单还提供当前窗格的“全部关闭”和“关闭已保存”。',
         '关闭窗口时如果有未保存的文件，也会先询问你。',
         '选中代码并按 Ctrl+K（或 Ctrl+I，也适用于当前行），用文字说明要改什么。更改会直接显示在原处，新行为绿色，旧行为红色：接受或拒绝即可。'

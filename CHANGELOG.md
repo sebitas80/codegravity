@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.0 — 2026-12-26
+
+### Added
+- PowerPoint previews show the slides as designed: backgrounds, pictures, shapes, tables and charts. They used to show
+  only the text.
+- Excel previews show fonts, colours, borders, merged cells, column and row sizes, table styles, pictures, shapes and
+  charts.
+- Word previews show pages, with their margins, fonts, headers, footers and tables.
+- `.pptm`, `.ppsx`, `.potx`, `.docm`, `.dotx`, `.xlsm` and `.xltx` files open in the preview too.
+
 ## 0.8.0 — 2026-12-26
 
 ### Added
