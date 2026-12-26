@@ -2,7 +2,8 @@ export type FileKind = 'text' | 'image' | 'video' | 'audio' | 'pdf' | 'docx' | '
 
 const IMAGE_MIME: Record<string, string> = {
   png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif',
-  webp: 'image/webp', bmp: 'image/bmp', ico: 'image/x-icon', svg: 'image/svg+xml'
+  webp: 'image/webp', bmp: 'image/bmp', ico: 'image/x-icon', svg: 'image/svg+xml',
+  emf: 'image/emf', wmf: 'image/wmf' // made into a PNG when opened
 }
 
 const VIDEO_MIME: Record<string, string> = {
@@ -15,21 +16,18 @@ const AUDIO_MIME: Record<string, string> = {
   flac: 'audio/flac', m4a: 'audio/mp4', aac: 'audio/aac'
 }
 
-// Office/document formats with a dedicated read-only preview (see Editor.tsx). The old binary
-// formats (.doc, .ppt) and OpenDocument's .odt and .odp aren't included: nothing here can draw
-// them, so they fall through to the generic "can't open" placeholder.
+// Office/document formats with a dedicated read-only preview (see Editor.tsx).
 const OFFICE_KIND: Partial<Record<string, FileKind>> = {
   pdf: 'pdf',
-  docx: 'docx', docm: 'docx', dotx: 'docx',
+  docx: 'docx', docm: 'docx', dotx: 'docx', doc: 'docx', dot: 'docx', odt: 'docx',
   xls: 'xlsx', xlsx: 'xlsx', xlsm: 'xlsx', xltx: 'xlsx', xlsb: 'xlsx', ods: 'xlsx',
-  pptx: 'pptx', pptm: 'pptx', ppsx: 'pptx', potx: 'pptx'
+  pptx: 'pptx', pptm: 'pptx', ppsx: 'pptx', potx: 'pptx', ppt: 'pptx', odp: 'pptx'
 }
 
 // Extensions that are never editable text — don't try to open them as code.
 const BINARY_EXT = new Set([
   'exe','dll','so','dylib','bin','obj','o','a','lib','class','pyc','wasm','node',
   'zip','rar','7z','gz','tar','bz2','xz','tgz','jar','war','iso','dmg','msi','apk','deb','rpm',
-  'doc','odt','ppt','odp',
   'sqlite','sqlite3','db','dat','mdb','accdb',
   'ttf','otf','woff','woff2','eot',
   'psd','ai','sketch','fig','xcf','blend','fbx','glb','gltf','stl',

@@ -33,19 +33,21 @@
 - **Updates itself.** It tells you when there is a new version and installs it with one click.
 - **Light.** The core is written in Rust and there is no browser packed inside.
 
-### Version 0.2 (Rust) compared with 0.1 (Electron)
+### Version 0.10 (Rust) compared with 0.1 (Electron)
 
-| | 0.1 (Electron) | 0.2 (Rust) |
+| | 0.1 (Electron) | 0.10 (Rust) |
 |---|---|---|
-| Installer | 81.4 MB | **7.5 MB** |
-| Size on disk | 262 MB | **15 MB** |
-| From launch to a usable editor | 0.94 s | **0.54 s** |
-| Memory at rest | 305 MB | **150 MB** |
+| Installer | 81.4 MB | **17.8 MB** |
+| Size on disk | 262 MB | **26 MB** |
+| From launch to a usable editor | 0.94 s | **0.70 s** |
+| Memory at rest | 305 MB | **163 MB** |
 
-Medians of 4 and 5 launches on one Windows 11 PC with a 1080p screen and a small project open. Memory is the
-private memory of all the app's processes. Run `npm run measure` to try it on yours. Two things to know:
+Medians of 4 and 5 launches, not counting the first, on one Windows 11 PC with a small project open. Memory is the
+private memory of all the app's processes. Run `npm run measure` to try it on yours. Three things to know:
 
 - The very first launch after installing is slower (about 5 s here), because WebView2 creates its profile.
+- Until 0.9 the installer took 8.3 MB. The rest is what shows Word, Excel, PowerPoint and OpenDocument files; it loads
+  only when you open one.
 - On screens above 2560x1600 the graphics card draws the window, which takes roughly 150 MB more.
 
 ## Features
@@ -116,7 +118,8 @@ chose a model by hand, CodeGravity moves to the newest one of the same family.
   Dockerfile use their own free language server: the status bar tells you if it's missing and gives you the
   command to install it.
 - Split to the right or down, each half with its own tabs.
-- Previews for images, video, audio, PDF, Word, Excel and PowerPoint, with the design the documents have.
+- Previews for images, video, audio, PDF, Word, Excel, PowerPoint and OpenDocument, new and old formats, with the design
+  the documents have. Presentations play on the whole screen, with their animations.
 - Reads Windows-1252 files correctly, so accents survive in old files.
 
 ### Extensions
@@ -173,11 +176,11 @@ Bahasa Indonesia.
 
    | System | File | How to install it |
    | --- | --- | --- |
-   | Windows 10 and 11 | `CodeGravity-Setup-0.9.0.exe` | Run it. It installs for your user only, without administrator rights. |
-   | macOS 12 or newer, Apple or Intel | `CodeGravity-0.9.0-mac.dmg` | Open it and drag the app to Applications. |
-   | Debian, Ubuntu, Mint | `CodeGravity-0.9.0-linux.deb` | `sudo apt install ./CodeGravity-0.9.0-linux.deb` |
-   | Fedora, openSUSE | `CodeGravity-0.9.0-linux.rpm` | `sudo dnf install ./CodeGravity-0.9.0-linux.rpm` |
-   | Other Linux | `CodeGravity-0.9.0-linux.AppImage` | `chmod +x` it and run it. |
+   | Windows 10 and 11 | `CodeGravity-Setup-0.10.0.exe` | Run it. It installs for your user only, without administrator rights. |
+   | macOS 12 or newer, Apple or Intel | `CodeGravity-0.10.0-mac.dmg` | Open it and drag the app to Applications. |
+   | Debian, Ubuntu, Mint | `CodeGravity-0.10.0-linux.deb` | `sudo apt install ./CodeGravity-0.10.0-linux.deb` |
+   | Fedora, openSUSE | `CodeGravity-0.10.0-linux.rpm` | `sudo dnf install ./CodeGravity-0.10.0-linux.rpm` |
+   | Other Linux | `CodeGravity-0.10.0-linux.AppImage` | `chmod +x` it and run it. |
 
 2. The app isn't signed with a paid certificate, so the system warns you the first time:
    - **Windows:** "Windows protected your PC". Choose **More info**, then **Run anyway**.
@@ -258,8 +261,8 @@ help, and the [Changelog](CHANGELOG.md) what changed.
 - The macOS and Linux versions are new. Each one is built, opened and checked automatically, but Windows is where the
   app gets its full tests and its daily use. Please [report](https://github.com/sebitas80/codegravity/issues) what fails.
 - On Linux there is no version for ARM processors yet.
-- Word, Excel and PowerPoint previews come close to the original, not identical: conditional formatting in Excel,
-  charts in Word, animations and old Windows drawings (EMF, WMF) are not shown.
+- Document previews come close to the original, not identical. Some files of Office 97-2003 are only read in part, and
+  the animations of `.ppt` and `.odp` files are not played. PowerPoint 95 files don't open.
 - Breakpoints and variables need an extension that debugs your language; without one, F5 only runs the file or `pdb`.
 - Some extensions can't work: notebooks such as Jupyter, Microsoft's that only run in VS Code (Pylance, Copilot, C/C++)
   and the ones that rely on a part of VS Code that CodeGravity doesn't have. Each one's log says what it missed.

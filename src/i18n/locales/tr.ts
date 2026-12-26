@@ -390,7 +390,9 @@ const tr: Locale = {
     'window.minimize': 'Simge durumuna küçült',
     'window.maximize': 'Ekranı kapla',
     'window.restore': 'Önceki boyut',
-    'window.close': 'Kapat'
+    'window.close': 'Kapat',
+    'editor.present': 'Sun',
+    'editor.previewPartial': 'Bu eski dosya yalnızca kısmen anlaşılıyor: bazı metinler veya çizimler eksik olabilir.'
   },
   docs: {
     title: 'Belgeler',
@@ -413,7 +415,7 @@ const tr: Locale = {
         'Monaco (VS Code\'un motoru) üzerine kuruludur ve desteklenen her dil için sözdizimi vurgulaması sunar.',
         'Kaydetmek için Ctrl+S\'ye basın. Kaydedilmemiş değişiklikleri olan bir sekmeyi kapattığınızda kaydetmek isteyip istemediğiniz sorulur.',
         'Görseller, video ve ses yerel önizlemede açılır.',
-        'PDF, Word (.docx), Excel (.xlsx/.xls/.ods) ve PowerPoint (.pptx) salt okunur önizlemede açılır — PDF\'ler sayfa sayfa, Word yazı tipleri, tabloları ve resimleriyle sayfa olarak, Excel renkleri, kenarlıkları ve grafikleriyle gösterilir, PowerPoint ise slaytları tasarımlarıyla gösterir. Eski ikili biçimler (.doc, .ppt, .odt, .odp) ve tanınmayan diğer ikili dosyalar bunun yerine "açılamıyor" uyarısı gösterir.',
+        'PDF, Word (.docx), Excel (.xlsx/.xls/.ods) ve PowerPoint (.pptx) salt okunur önizlemede açılır — PDF\'ler sayfa sayfa, Word yazı tipleri, tabloları ve resimleriyle sayfa olarak, Excel renkleri, kenarlıkları ve grafikleriyle gösterilir, PowerPoint ise slaytları tasarımlarıyla gösterir. Sun düğmesi bir .pptx dosyasını geçişleri ve animasyonlarıyla tam ekran oynatır: ilerlemek için tıklayın veya →, geri için ←, çıkmak için Esc. Eski .doc, .ppt ve .xls, OpenDocument (.odt, .odp, .ods) ve .emf/.wmf çizimleri de açılır. Diğer ikili dosyalar "açılamıyor" uyarısı gösterir.',
         'Düzenleyiciyi sağa (Ctrl+L) veya aşağı (Ctrl+Alt+L) bölün — ya da sekme çubuğundaki bölme simgesini / "…" menüsünü kullanın. Her yarının kendi sekmeleri vardır; "…" menüsünde bulunduğunuz bölme için Tümünü kapat ve Kaydedilenleri kapat seçenekleri de vardır.',
         'Kaydedilmemiş dosyalar varken pencereyi kapatmak da önce size sorar.',
         'Kod seçip Ctrl+K’ye (veya geçerli satırda da çalışan Ctrl+I’ya) basın ve neyin değişeceğini sözcüklerle anlatın. Değişiklik yerinde görünür, yeni satırlar yeşil, eskiler kırmızıdır: kabul edin ya da reddedin.'

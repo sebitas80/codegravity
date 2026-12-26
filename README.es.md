@@ -25,19 +25,21 @@
 - **Se actualiza sola.** Avisa cuando hay una versión nueva y la instala con un clic.
 - **Liviano.** El motor está escrito en Rust y no lleva un navegador adentro.
 
-### La versión 0.2 (Rust) comparada con la 0.1 (Electron)
+### La versión 0.10 (Rust) comparada con la 0.1 (Electron)
 
-| | 0.1 (Electron) | 0.2 (Rust) |
+| | 0.1 (Electron) | 0.10 (Rust) |
 |---|---|---|
-| Instalador | 81,4 MB | **7,5 MB** |
-| Espacio en disco | 262 MB | **15 MB** |
-| Desde que lo abrís hasta poder usarlo | 0,94 s | **0,54 s** |
-| Memoria en reposo | 305 MB | **150 MB** |
+| Instalador | 81,4 MB | **17,8 MB** |
+| Espacio en disco | 262 MB | **26 MB** |
+| Desde que lo abrís hasta poder usarlo | 0,94 s | **0,70 s** |
+| Memoria en reposo | 305 MB | **163 MB** |
 
-Medianas de 4 y 5 arranques en una PC con Windows 11, pantalla 1080p y un proyecto chico abierto. La memoria
-es la privada de todos los procesos de la app. Con `npm run measure` lo medís en la tuya. Dos detalles:
+Medianas de 4 y 5 arranques en una PC con Windows 11, sin contar el primero, y un proyecto chico abierto. La memoria
+es la privada de todos los procesos de la app. Con `npm run measure` lo medís en la tuya. Tres detalles:
 
 - El primer arranque después de instalar es más lento (unos 5 s acá), porque WebView2 crea su perfil.
+- Hasta la 0.9 el instalador ocupaba 8,3 MB. El resto es lo que muestra los archivos de Word, Excel, PowerPoint y
+  OpenDocument; se carga recién cuando abrís uno.
 - En pantallas de más de 2560x1600 dibuja la placa de video, y eso suma unos 150 MB.
 
 ## Funciones
@@ -109,7 +111,8 @@ CodeGravity pasa solo al más nuevo de la misma familia.
   Dockerfile usan su propio servidor de lenguaje, gratuito: la barra de estado avisa si falta y te da el comando
   para instalarlo.
 - Se divide a la derecha o abajo, y cada mitad tiene sus pestañas.
-- Vista previa de imágenes, video, audio, PDF, Word, Excel y PowerPoint, con el diseño que tienen los documentos.
+- Vista previa de imágenes, video, audio, PDF, Word, Excel, PowerPoint y OpenDocument, en formatos nuevos y viejos, con
+  el diseño que tienen los documentos. Las presentaciones se pasan a pantalla completa, con sus animaciones.
 - Lee bien los archivos Windows-1252: los acentos de los archivos viejos no se rompen.
 
 ### Extensiones
@@ -165,11 +168,11 @@ La interfaz, la documentación de la app y la lista de atajos están en 14 idiom
 
    | Sistema | Archivo | Cómo se instala |
    | --- | --- | --- |
-   | Windows 10 y 11 | `CodeGravity-Setup-0.9.0.exe` | Ejecutalo. Se instala solo para tu usuario, sin permisos de administrador. |
-   | macOS 12 o más nuevo, Apple o Intel | `CodeGravity-0.9.0-mac.dmg` | Abrilo y arrastrá la app a Aplicaciones. |
-   | Debian, Ubuntu, Mint | `CodeGravity-0.9.0-linux.deb` | `sudo apt install ./CodeGravity-0.9.0-linux.deb` |
-   | Fedora, openSUSE | `CodeGravity-0.9.0-linux.rpm` | `sudo dnf install ./CodeGravity-0.9.0-linux.rpm` |
-   | Otro Linux | `CodeGravity-0.9.0-linux.AppImage` | Dale permiso con `chmod +x` y ejecutalo. |
+   | Windows 10 y 11 | `CodeGravity-Setup-0.10.0.exe` | Ejecutalo. Se instala solo para tu usuario, sin permisos de administrador. |
+   | macOS 12 o más nuevo, Apple o Intel | `CodeGravity-0.10.0-mac.dmg` | Abrilo y arrastrá la app a Aplicaciones. |
+   | Debian, Ubuntu, Mint | `CodeGravity-0.10.0-linux.deb` | `sudo apt install ./CodeGravity-0.10.0-linux.deb` |
+   | Fedora, openSUSE | `CodeGravity-0.10.0-linux.rpm` | `sudo dnf install ./CodeGravity-0.10.0-linux.rpm` |
+   | Otro Linux | `CodeGravity-0.10.0-linux.AppImage` | Dale permiso con `chmod +x` y ejecutalo. |
 
 2. La app no está firmada con un certificado pago, así que el sistema avisa la primera vez:
    - **Windows:** "Windows protegió su PC". Elegí **Más información** y después **Ejecutar de todas formas**.
@@ -242,8 +245,9 @@ La documentación técnica está en inglés: [arquitectura](docs/ARCHITECTURE.md
 - Las versiones de macOS y Linux son nuevas. Cada una se compila, se abre y se revisa sola, pero las pruebas completas
   y el uso diario son en Windows. [Avisá](https://github.com/sebitas80/codegravity/issues) si algo falla.
 - En Linux todavía no hay versión para procesadores ARM.
-- Las vistas previas de Word, Excel y PowerPoint se parecen mucho al original, pero no son idénticas: no se muestran el
-  formato condicional de Excel, los gráficos de Word, las animaciones ni los dibujos antiguos de Windows (EMF, WMF).
+- Las vistas previas de documentos se parecen mucho al original, pero no son idénticas. Algunos archivos de Office
+  97-2003 se leen solo en parte, y las animaciones de los `.ppt` y `.odp` no se reproducen. Los de PowerPoint 95 no se
+  abren.
 - Los puntos de interrupción y las variables necesitan una extensión que depure tu lenguaje; sin ella, F5 solo ejecuta
   el archivo o abre `pdb`.
 - Algunas extensiones no pueden funcionar: los cuadernos como Jupyter, las de Microsoft que solo corren en VS Code

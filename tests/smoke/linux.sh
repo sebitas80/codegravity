@@ -18,6 +18,11 @@ xdotool key ctrl+Home; xdotool type 'edited '; sleep 1; import -window root out/
 xdotool key ctrl+s; sleep 2
 grep -q '^edited # Hello' work/project/README.md && echo 'PASS edits and saves a file' || { cat work/project/README.md; exit 1; }
 
+# Two documents, for the pictures: this system's web view isn't the one of Windows.
+eval "$(xdotool getwindowgeometry --shell "$window")"
+xdotool mousemove $((X + 134)) $((Y + 156)) click 1; sleep 8; import -window root out/word.png
+xdotool mousemove $((X + 134)) $((Y + 178)) click 1; sleep 8; import -window root out/powerpoint.png
+
 size() { xdotool getwindowgeometry --shell "$window" | grep -E 'WIDTH|HEIGHT' | tr '\n' ' '; }
 eval "$(xdotool getwindowgeometry --shell "$window")"; before=$(size)
 press() { xdotool mousemove $((X + WIDTH - $1)) $((Y + 16)) click 1; sleep 3; }

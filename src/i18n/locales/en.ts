@@ -389,7 +389,9 @@ export const enUi = {
   'window.minimize': 'Minimize',
   'window.maximize': 'Maximize',
   'window.restore': 'Restore',
-  'window.close': 'Close'
+  'window.close': 'Close',
+  'editor.present': 'Present',
+  'editor.previewPartial': 'This old file is only partly understood: some texts or drawings may be missing.'
 }
 
 const en: Locale = {
@@ -416,7 +418,7 @@ const en: Locale = {
         'Powered by Monaco (the engine behind VS Code) with syntax highlighting for every supported language.',
         'Press Ctrl+S to save. When you close a tab with unsaved changes you will be asked to save.',
         'Images, video and audio open as a native preview.',
-        'PDF, Word (.docx), Excel (.xlsx/.xls/.ods) and PowerPoint (.pptx) open as a read-only preview — PDFs render page by page, Word shows its pages with their fonts, tables and pictures, Excel its sheets with their colours, borders and charts, and PowerPoint the slides as designed. Legacy binary formats (.doc, .ppt, .odt, .odp) and other unrecognized binaries show a "can\'t open" placeholder instead.',
+        'PDF, Word (.docx), Excel (.xlsx/.xls/.ods) and PowerPoint (.pptx) open as a read-only preview — PDFs render page by page, Word shows its pages with their fonts, tables and pictures, Excel its sheets with their colours, borders and charts, and PowerPoint the slides as designed. The Present button plays a .pptx on the whole screen with its transitions and animations: click or → to go on, ← to go back, Esc to leave. The older .doc, .ppt and .xls, OpenDocument (.odt, .odp, .ods) and .emf/.wmf drawings open too. Other binaries show a "can\'t open" placeholder.',
         'Split the editor right (Ctrl+L) or down (Ctrl+Alt+L) — or use the split icon / "…" menu in the tab bar. Each half keeps its own tabs; the "…" menu also has Close All and Close Saved for whichever pane you\'re in.',
         'Closing the window with unsaved files asks you first, too.',
         'Select some code and press Ctrl+K (or Ctrl+I, which also works on the current line) to say in words what to change. The change appears in place, new lines in green and old ones in red: Accept or Reject it.'

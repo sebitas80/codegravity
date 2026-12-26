@@ -390,7 +390,9 @@ const id: Locale = {
     'window.minimize': 'Kecilkan',
     'window.maximize': 'Besarkan',
     'window.restore': 'Pulihkan',
-    'window.close': 'Tutup'
+    'window.close': 'Tutup',
+    'editor.present': 'Presentasikan',
+    'editor.previewPartial': 'File lama ini hanya dipahami sebagian: beberapa teks atau gambar mungkin hilang.'
   },
   docs: {
     title: 'Dokumentasi',
@@ -413,7 +415,7 @@ const id: Locale = {
         'Ditenagai Monaco (mesin di balik VS Code) dengan penyorotan sintaks untuk setiap bahasa yang didukung.',
         'Tekan Ctrl+S untuk menyimpan. Saat menutup tab dengan perubahan yang belum disimpan, Anda akan ditanya apakah ingin menyimpan.',
         'Gambar, video, dan audio dibuka sebagai pratinjau bawaan.',
-        'PDF, Word (.docx), Excel (.xlsx/.xls/.ods), dan PowerPoint (.pptx) dibuka sebagai pratinjau baca-saja — PDF per halaman, Word dengan halaman, font, tabel, dan gambarnya, Excel dengan sheet, warna, garis tepi, dan grafiknya, dan PowerPoint menampilkan slide sesuai desainnya. Format biner lama (.doc, .ppt, .odt, .odp) dan file biner lain yang tidak dikenal menampilkan pesan "tidak dapat dibuka".',
+        'PDF, Word (.docx), Excel (.xlsx/.xls/.ods), dan PowerPoint (.pptx) dibuka sebagai pratinjau baca-saja — PDF per halaman, Word dengan halaman, font, tabel, dan gambarnya, Excel dengan sheet, warna, garis tepi, dan grafiknya, dan PowerPoint menampilkan slide sesuai desainnya. Tombol Presentasikan memutar .pptx satu layar penuh dengan transisi dan animasinya: klik atau → untuk maju, ← untuk mundur, Esc untuk keluar. File lama .doc, .ppt, .xls, OpenDocument (.odt, .odp, .ods), dan gambar .emf/.wmf juga terbuka. File biner lain menampilkan pesan "tidak dapat dibuka".',
         'Bagi editor ke kanan (Ctrl+L) atau ke bawah (Ctrl+Alt+L) — atau gunakan ikon bagi / menu "…" di bilah tab. Setiap bagian punya tabnya sendiri; menu "…" juga berisi Tutup Semua dan Tutup yang Tersimpan untuk panel tempat Anda berada.',
         'Menutup jendela dengan file yang belum disimpan juga akan bertanya dulu.',
         'Pilih kode lalu tekan Ctrl+K (atau Ctrl+I, yang juga berlaku untuk baris saat ini) untuk menjelaskan dengan kata-kata apa yang diubah. Perubahan muncul di tempatnya, baris baru hijau dan yang lama merah: terima atau tolak.'

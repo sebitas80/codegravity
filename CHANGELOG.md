@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.10.0 — 2026-12-26
+
+### Added
+- Previews of `.doc`, `.ppt`, `.odt` and `.odp` files, and of `.emf` and `.wmf` drawings.
+- **Present** plays a PowerPoint file on the whole screen, with its transitions and animations.
+- Excel previews show conditional formatting, and `.xls` and `.ods` files their colours, fonts and charts.
+- Word previews show charts, and the old Windows drawings (EMF, WMF).
+- PowerPoint previews show the pictures inside SmartArt and the old Windows drawings.
+
+### Changed
+- The installer takes 17.8 MB instead of 8.3: the rest is what reads and draws these files.
+
 ## 0.9.0 — 2026-12-26
 
 ### Added

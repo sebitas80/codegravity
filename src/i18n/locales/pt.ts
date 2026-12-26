@@ -390,7 +390,9 @@ const pt: Locale = {
     'window.minimize': 'Minimizar',
     'window.maximize': 'Maximizar',
     'window.restore': 'Restaurar',
-    'window.close': 'Fechar'
+    'window.close': 'Fechar',
+    'editor.present': 'Apresentar',
+    'editor.previewPartial': 'Este arquivo antigo é entendido só em parte: podem faltar textos ou desenhos.'
   },
   docs: {
     title: 'Documentação',
@@ -413,7 +415,7 @@ const pt: Locale = {
         'Movido pelo Monaco (o motor do VS Code) com realce de sintaxe para todas as linguagens suportadas.',
         'Pressione Ctrl+S para salvar. Ao fechar uma aba com alterações não salvas, será perguntado se deseja salvar.',
         'Imagens, vídeo e áudio abrem com pré-visualização nativa.',
-        'PDF, Word (.docx), Excel (.xlsx/.xls/.ods) e PowerPoint (.pptx) abrem em pré-visualização somente leitura — PDFs são renderizados página por página, Word mostra as páginas com suas fontes, tabelas e imagens, Excel as planilhas com suas cores, bordas e gráficos, e PowerPoint os slides com seu design. Formatos binários antigos (.doc, .ppt, .odt, .odp) e outros binários não reconhecidos mostram a tela de "não é possível abrir".',
+        'PDF, Word (.docx), Excel (.xlsx/.xls/.ods) e PowerPoint (.pptx) abrem em pré-visualização somente leitura — PDFs são renderizados página por página, Word mostra as páginas com suas fontes, tabelas e imagens, Excel as planilhas com suas cores, bordas e gráficos, e PowerPoint os slides com seu design. O botão Apresentar passa um .pptx em tela cheia com suas transições e animações: clique ou → para avançar, ← para voltar, Esc para sair. Também abrem os antigos .doc, .ppt e .xls, os OpenDocument (.odt, .odp, .ods) e os desenhos .emf/.wmf. Outros binários mostram a tela de "não é possível abrir".',
         'Divida o editor à direita (Ctrl+L) ou abaixo (Ctrl+Alt+L) — ou use o ícone de dividir / o menu "…" na barra de abas. Cada metade mantém suas próprias abas; o menu "…" também tem Fechar Tudo e Fechar Salvos para o painel em que você estiver.',
         'Fechar a janela com arquivos não salvos também pergunta antes.',
         'Selecione código e pressione Ctrl+K (ou Ctrl+I, que também vale para a linha atual) para dizer com palavras o que mudar. A mudança aparece ali mesmo, com linhas novas em verde e antigas em vermelho: aceite ou rejeite.'

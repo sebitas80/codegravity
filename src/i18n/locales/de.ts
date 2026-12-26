@@ -390,7 +390,9 @@ const de: Locale = {
     'window.minimize': 'Minimieren',
     'window.maximize': 'Maximieren',
     'window.restore': 'Wiederherstellen',
-    'window.close': 'Schließen'
+    'window.close': 'Schließen',
+    'editor.present': 'Präsentieren',
+    'editor.previewPartial': 'Diese alte Datei wird nur teilweise verstanden: Texte oder Zeichnungen können fehlen.'
   },
   docs: {
     title: 'Dokumentation',
@@ -413,7 +415,7 @@ const de: Locale = {
         'Angetrieben von Monaco (der Engine hinter VS Code) mit Syntaxhervorhebung für jede unterstützte Sprache.',
         'Drücken Sie Ctrl+S zum Speichern. Beim Schließen eines Tabs mit ungespeicherten Änderungen werden Sie gefragt.',
         'Bilder, Video und Audio öffnen sich als native Vorschau.',
-        'PDF, Word (.docx), Excel (.xlsx/.xls/.ods) und PowerPoint (.pptx) öffnen sich als schreibgeschützte Vorschau — PDFs werden Seite für Seite gerendert, Word zeigt seine Seiten mit Schriften, Tabellen und Bildern, Excel die Blätter mit Farben, Rahmen und Diagrammen, und PowerPoint die Folien mit ihrem Design. Alte Binärformate (.doc, .ppt, .odt, .odp) und andere unbekannte Binärdateien zeigen stattdessen den „kann nicht geöffnet werden"-Platzhalter.',
+        'PDF, Word (.docx), Excel (.xlsx/.xls/.ods) und PowerPoint (.pptx) öffnen sich als schreibgeschützte Vorschau — PDFs werden Seite für Seite gerendert, Word zeigt seine Seiten mit Schriften, Tabellen und Bildern, Excel die Blätter mit Farben, Rahmen und Diagrammen, und PowerPoint die Folien mit ihrem Design. Die Schaltfläche Präsentieren zeigt eine .pptx im Vollbild mit Übergängen und Animationen: Klick oder → weiter, ← zurück, Esc beendet. Auch die älteren .doc, .ppt und .xls, OpenDocument (.odt, .odp, .ods) und .emf/.wmf-Zeichnungen öffnen sich. Andere Binärdateien zeigen den „kann nicht geöffnet werden"-Platzhalter.',
         'Teilen Sie den Editor rechts (Ctrl+L) oder unten (Ctrl+Alt+L) — oder nutzen Sie das Teilen-Symbol / das „…"-Menü in der Tab-Leiste. Jede Hälfte behält ihre eigenen Tabs; das „…"-Menü bietet außerdem Alle Schließen und Gespeicherte Schließen für den jeweils aktiven Bereich.',
         'Auch beim Schließen des Fensters mit ungespeicherten Dateien wirst du vorher gefragt.',
         'Wähle Code aus und drücke Strg+K (oder Strg+I, das auch für die aktuelle Zeile gilt), um in Worten zu sagen, was sich ändern soll. Die Änderung erscheint an Ort und Stelle, neue Zeilen grün und alte rot: Nimm sie an oder lehne sie ab.'

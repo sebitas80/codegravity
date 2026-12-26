@@ -93,7 +93,7 @@ export async function launch(name, port, config, prepare) {
     fs.writeFileSync(path.resolve(RUN, file), Buffer.from(r.result.data, 'base64'))
   }
   function stop() { try { ws.close() } catch {} if (!exited) try { execFileSync('taskkill', ['/PID', String(child.pid), '/T', '/F'], { stdio: 'ignore' }) } catch {} }
-  return { js, until, key, type, click, clickAt, shot, stop, cfg, errors, isExited: () => exited, log: () => log }
+  return { js, until, key, type, click, clickAt, shot, stop, send, cfg, errors, isExited: () => exited, log: () => log }
 }
 
 export function summary(app) {

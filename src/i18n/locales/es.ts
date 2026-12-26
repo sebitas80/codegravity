@@ -390,7 +390,9 @@ const es: Locale = {
     'window.minimize': 'Minimizar',
     'window.maximize': 'Maximizar',
     'window.restore': 'Restaurar',
-    'window.close': 'Cerrar'
+    'window.close': 'Cerrar',
+    'editor.present': 'Presentar',
+    'editor.previewPartial': 'Este archivo viejo se entiende solo en parte: pueden faltar textos o dibujos.'
   },
   docs: {
     title: 'Documentación',
@@ -413,7 +415,7 @@ const es: Locale = {
         'Usa Monaco (el motor de VS Code) con resaltado de sintaxis para todos los lenguajes soportados.',
         'Presioná Ctrl+S para guardar. Al cerrar una pestaña con cambios sin guardar, te pregunta si querés guardar.',
         'Las imágenes, video y audio se abren con vista previa nativa.',
-        'PDF, Word (.docx), Excel (.xlsx/.xls/.ods) y PowerPoint (.pptx) se abren en vista previa de solo lectura — los PDF se renderizan página por página, Word muestra sus páginas con sus letras, tablas e imágenes, Excel sus hojas con sus colores, bordes y gráficos, y PowerPoint las diapositivas con su diseño. Los formatos binarios antiguos (.doc, .ppt, .odt, .odp) y otros binarios no reconocidos muestran la pantalla de "no se puede abrir".',
+        'PDF, Word (.docx), Excel (.xlsx/.xls/.ods) y PowerPoint (.pptx) se abren en vista previa de solo lectura — los PDF se renderizan página por página, Word muestra sus páginas con sus letras, tablas e imágenes, Excel sus hojas con sus colores, bordes y gráficos, y PowerPoint las diapositivas con su diseño. El botón Presentar pasa un .pptx a pantalla completa con sus transiciones y animaciones: clic o → para avanzar, ← para volver, Esc para salir. También se abren los viejos .doc, .ppt y .xls, los de OpenDocument (.odt, .odp, .ods) y los dibujos .emf/.wmf. Los demás binarios muestran la pantalla de "no se puede abrir".',
         'Dividí el editor a la derecha (Ctrl+L) o abajo (Ctrl+Alt+L) — o usá el ícono de dividir / el menú "…" de la barra de pestañas. Cada mitad tiene sus propias pestañas; el menú "…" también tiene Cerrar Todo y Cerrar Guardados para el panel en el que estés.',
         'Al cerrar la ventana con archivos sin guardar también te pregunta antes.',
         'Seleccioná código y presioná Ctrl+K (o Ctrl+I, que también sirve para la línea actual) para decir con palabras qué cambiar. El cambio aparece ahí mismo, con las líneas nuevas en verde y las viejas en rojo: Aceptalo o Rechazalo.'

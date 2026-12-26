@@ -390,7 +390,9 @@ const it: Locale = {
     'window.minimize': 'Riduci a icona',
     'window.maximize': 'Ingrandisci',
     'window.restore': 'Ripristina',
-    'window.close': 'Chiudi'
+    'window.close': 'Chiudi',
+    'editor.present': 'Presenta',
+    'editor.previewPartial': 'Questo vecchio file è compreso solo in parte: possono mancare testi o disegni.'
   },
   docs: {
     title: 'Documentazione',
@@ -413,7 +415,7 @@ const it: Locale = {
         'Basato su Monaco (il motore di VS Code) con evidenziazione della sintassi per ogni linguaggio supportato.',
         'Premi Ctrl+S per salvare. Quando chiudi una scheda con modifiche non salvate, ti verrà chiesto se salvare.',
         'Immagini, video e audio si aprono in un\'anteprima nativa.',
-        'PDF, Word (.docx), Excel (.xlsx/.xls/.ods) e PowerPoint (.pptx) si aprono in anteprima di sola lettura — i PDF pagina per pagina, Word con le sue pagine, caratteri, tabelle e immagini, Excel con i suoi fogli, colori, bordi e grafici, e PowerPoint mostra le diapositive con il loro design. I vecchi formati binari (.doc, .ppt, .odt, .odp) e gli altri binari non riconosciuti mostrano invece un avviso "impossibile aprire".',
+        'PDF, Word (.docx), Excel (.xlsx/.xls/.ods) e PowerPoint (.pptx) si aprono in anteprima di sola lettura — i PDF pagina per pagina, Word con le sue pagine, caratteri, tabelle e immagini, Excel con i suoi fogli, colori, bordi e grafici, e PowerPoint mostra le diapositive con il loro design. Il pulsante Presenta mostra un .pptx a tutto schermo con transizioni e animazioni: clic o → per avanzare, ← per tornare, Esc per uscire. Si aprono anche i vecchi .doc, .ppt e .xls, OpenDocument (.odt, .odp, .ods) e i disegni .emf/.wmf. Gli altri binari mostrano un avviso "impossibile aprire".',
         'Dividi l\'editor a destra (Ctrl+L) o in basso (Ctrl+Alt+L) — oppure usa l\'icona di divisione / il menu "…" nella barra delle schede. Ogni metà ha le sue schede; il menu "…" offre anche Chiudi tutto e Chiudi salvati per il riquadro in cui ti trovi.',
         'Anche chiudendo la finestra con file non salvati ti viene chiesto prima.',
         'Seleziona del codice e premi Ctrl+K (o Ctrl+I, che vale anche per la riga corrente) per dire a parole cosa cambiare. La modifica appare sul posto, righe nuove in verde e vecchie in rosso: accettala o rifiutala.'

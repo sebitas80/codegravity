@@ -49,6 +49,9 @@ export default defineConfig({
   define: { __APP_VERSION__: JSON.stringify(process.env.npm_package_version ?? JSON.parse(readFileSync(root('./package.json'), 'utf-8')).version) },
   clearScreen: false,
   server: { port: 5173, strictPort: true, watch: { ignored: ['**/src-tauri/**'] } },
+  // The document viewer finds its own workers and WebAssembly by address, which bundling ahead breaks.
+  optimizeDeps: { exclude: ['@silurus/ooxml', '@silurus/ooxml-opendocument', '@silurus/ooxml-legacy-office'] },
+  worker: { format: 'es' },
   // The system's web view is always a current Chromium.
   build: { target: 'chrome120', chunkSizeWarningLimit: 8000 }
 })

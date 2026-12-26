@@ -35,3 +35,14 @@ export function removeUnsafeLinks(root: ParentNode) {
     if (!/^(https?:|mailto:|#)/i.test(href)) a.removeAttribute('href')
   }
 }
+
+/** Takes out of a document anything that runs or that would be loaded from elsewhere. Use it before the page is shown. */
+export function removeActive(root: ParentNode) {
+  for (const el of root.querySelectorAll('*')) {
+    if (/^(script|iframe|object|embed|link|meta|base|form|animate|set)$/i.test(el.localName)) { el.remove(); continue }
+    for (const { name, value } of [...el.attributes]) {
+      const loads = /^(src|srcset|poster|data|(xlink:)?href)$/i.test(name) && !(el.localName === 'a' ? /^(https?:|mailto:|#)/i : /^(data:|blob:|#)/i).test(value)
+      if (/^on/i.test(name) || loads || (name === 'style' && /url\(\s*["']?(?!data:|blob:|#)/i.test(value))) el.removeAttribute(name)
+    }
+  }
+}

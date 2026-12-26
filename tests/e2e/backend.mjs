@@ -180,7 +180,10 @@ try {
     reply = ['<<<FILE: solo.txt>>>\nhola\n<<<END_FILE>>>\n<<<RUN: type solo.txt>>>', 'Hecho sin preguntar.']
     await send('hacelo solo')
     check('with the switches off it asks nothing', await until(`document.body.innerText.includes('Hecho sin preguntar.')`, 8000) && /hola[^]*Exit code: 0/.test(lastUser()), lastUser())
-    check('the switches are saved', JSON.stringify((await api('loadConfig')).config.agentAsk) === '{"read":false,"write":false,"run":false,"mcp":true}')
+    // An antivirus can hold the file, and the app then insists for up to five seconds.
+    let asks
+    for (let i = 0; i < 14 && asks !== '{"read":false,"write":false,"run":false,"mcp":true}'; i++) { if (i) await sleep(500); asks = JSON.stringify((await api('loadConfig')).config.agentAsk) }
+    check('the switches are saved', asks === '{"read":false,"write":false,"run":false,"mcp":true}', asks)
 
     reply = ['<<<RUN: ping -n 5 127.0.0.1 >nul & echo tarde> tarde.txt>>>', 'NO DEBERÍA SEGUIR']
     await send('algo largo'); await until(`!!document.querySelector('.animate-spin')`, 5000); await sleep(400)

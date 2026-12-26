@@ -1,5 +1,6 @@
 import { useEditorStore } from '@/stores/editorStore'
 import { customEditorsOf, openCustomEditor } from '@/extensions/host'
+import { base64ToBytes } from './base64'
 import { getFileKind } from './fileKind'
 
 /**
@@ -47,6 +48,10 @@ export async function openFileInEditor(path: string, name: string) {
   const res = await window.codegravity.fsReadFileBinary(path)
   if (!res.success) {
     openFile({ path, name, content: '', isDirty: false, kind: 'binary' })
+  } else if (/\.(emf|wmf)$/i.test(name)) {
+    const { metafileToDataUrl } = await import('@/office/metafile')
+    const png = await metafileToDataUrl(base64ToBytes(res.base64))
+    openFile({ path, name, content: png ?? '', isDirty: false, kind: png ? 'image' : 'binary' })
   } else {
     openFile({ path, name, content: `data:${mime};base64,${res.base64}`, isDirty: false, kind })
   }

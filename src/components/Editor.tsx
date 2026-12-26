@@ -25,6 +25,9 @@ const PdfPreview  = lazy(() => import('./PdfPreview'))
 const DocxPreview = lazy(() => import('./DocxPreview'))
 const XlsxPreview = lazy(() => import('./XlsxPreview'))
 const PptxPreview = lazy(() => import('./PptxPreview'))
+const OfficePreview = lazy(() => import('./OfficePreview'))
+const DocPreview = lazy(() => import('./DocPreview'))
+const OldPptPreview = lazy(() => import('./OldPptPreview'))
 
 function PreviewFallback() {
   return (
@@ -76,9 +79,25 @@ function FileContent({ file, pane }: { file: OpenFile; pane: PaneId }) {
   }
 
   if (file.kind === 'pdf') return <Suspense fallback={<PreviewFallback />}><PdfPreview base64={file.content} /></Suspense>
-  if (file.kind === 'docx') return <Suspense fallback={<PreviewFallback />}><DocxPreview base64={file.content} /></Suspense>
-  if (file.kind === 'xlsx') return <Suspense fallback={<PreviewFallback />}><XlsxPreview base64={file.content} /></Suspense>
-  if (file.kind === 'pptx') return <Suspense fallback={<PreviewFallback />}><PptxPreview base64={file.content} /></Suspense>
+  if (file.kind === 'docx' || file.kind === 'xlsx' || file.kind === 'pptx') {
+    const base64 = file.content
+    // A Word document saved with the old name, or the other way round: what's inside decides.
+    const zip = base64.startsWith('UEsD')
+    let ext = file.name.split('.').pop()?.toLowerCase() ?? ''
+    if (zip && /^(doc|ppt|xls)$/.test(ext)) ext += 'x'
+    if (file.kind === 'pptx' && ext !== 'ppt' && ext !== 'odp') return <Suspense fallback={<PreviewFallback />}><PptxPreview base64={base64} /></Suspense>
+    if (ext === 'xlsb') return <Suspense fallback={<PreviewFallback />}><XlsxPreview base64={base64} /></Suspense>
+    return (
+      <Suspense fallback={<PreviewFallback />}>
+        <OfficePreview base64={base64} ext={ext} fallback={error => (
+          ext === 'ppt' ? <OldPptPreview base64={base64} />
+            : /^(doc|dot)$/.test(ext) ? <DocPreview base64={base64} />
+            : ext === 'odt' || ext === 'odp' ? <p className="p-6 text-xs text-error">{t('editor.previewFailed')}: {error}</p>
+              : file.kind === 'docx' ? <DocxPreview base64={base64} /> : <XlsxPreview base64={base64} />
+        )} />
+      </Suspense>
+    )
+  }
 
   if (file.kind === 'diff') return <Suspense fallback={<PreviewFallback />}><DiffPane file={file} /></Suspense>
 

@@ -390,7 +390,9 @@ const ko: Locale = {
     'window.minimize': '최소화',
     'window.maximize': '최대화',
     'window.restore': '이전 크기로 복원',
-    'window.close': '닫기'
+    'window.close': '닫기',
+    'editor.present': '슬라이드 쇼',
+    'editor.previewPartial': '이 오래된 파일은 일부만 해석됩니다. 글이나 그림이 빠져 있을 수 있습니다.'
   },
   docs: {
     title: '문서',
@@ -413,7 +415,7 @@ const ko: Locale = {
         'Monaco (VS Code의 엔진) 기반으로, 지원하는 모든 언어에 구문 강조가 적용됩니다.',
         'Ctrl+S로 저장합니다. 저장하지 않은 변경 사항이 있는 탭을 닫으면 저장할지 묻습니다.',
         '이미지, 동영상, 오디오는 기본 미리 보기로 열립니다.',
-        'PDF, Word (.docx), Excel (.xlsx/.xls/.ods), PowerPoint (.pptx)는 읽기 전용 미리 보기로 열립니다 — PDF는 페이지별로, Word는 글꼴, 표, 그림이 있는 페이지 그대로, Excel은 색, 테두리, 차트가 있는 시트로, PowerPoint는 슬라이드를 디자인 그대로 보여 줍니다. 오래된 바이너리 형식 (.doc, .ppt, .odt, .odp)과 그 밖의 알 수 없는 바이너리 파일은 "열 수 없음" 안내가 표시됩니다.',
+        'PDF, Word (.docx), Excel (.xlsx/.xls/.ods), PowerPoint (.pptx)는 읽기 전용 미리 보기로 열립니다 — PDF는 페이지별로, Word는 글꼴, 표, 그림이 있는 페이지 그대로, Excel은 색, 테두리, 차트가 있는 시트로, PowerPoint는 슬라이드를 디자인 그대로 보여 줍니다. "슬라이드 쇼" 버튼은 .pptx를 전환 효과와 애니메이션과 함께 전체 화면으로 보여 줍니다. 클릭이나 →는 다음, ←는 이전, Esc는 종료입니다. 오래된 .doc, .ppt, .xls, OpenDocument (.odt, .odp, .ods), .emf/.wmf 그림도 열립니다. 그 밖의 바이너리 파일은 "열 수 없음" 안내가 표시됩니다.',
         '편집기를 오른쪽 (Ctrl+L) 또는 아래 (Ctrl+Alt+L)로 분할하거나 탭 표시줄의 분할 아이콘 / "…" 메뉴를 사용하세요. 각 영역은 자체 탭을 가지며, "…" 메뉴에는 현재 영역용 "모두 닫기"와 "저장된 항목 닫기"도 있습니다.',
         '저장하지 않은 파일이 있는 상태로 창을 닫을 때도 먼저 물어봅니다.',
         '코드를 선택하고 Ctrl+K(현재 줄에도 쓸 수 있는 Ctrl+I도 가능)를 눌러 무엇을 바꿀지 말로 설명하세요. 변경은 그 자리에 새 줄은 초록색, 이전 줄은 빨간색으로 나타납니다. 수락하거나 거부하세요.'

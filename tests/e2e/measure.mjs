@@ -1,12 +1,13 @@
 // Start-up time and memory of the built app: npm run measure
 // "Usable" means the workspace's file is listed in the explorer. Memory is the private memory of
-// every process of the app, nine seconds later. The first run creates the browser profile, so it is slower.
+// every process of the app, nine seconds later. The first run creates the browser profile, so it is slower:
+// it is shown apart and left out of the medians.
 import { execFileSync, spawn } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 import { EXE, freshDir, sleep } from './lib.mjs'
 
-const RUNS = 5
+const RUNS = 6
 const base = freshDir('measure')
 const ws = path.join(base, 'workspace')
 const cfg = path.join(base, 'cfg')
@@ -64,5 +65,7 @@ for (let run = 0; run < RUNS; run++) {
   execFileSync('taskkill', ['/PID', String(child.pid), '/T', '/F'], { stdio: 'ignore' })
   await sleep(1000)
 }
-const median = key => results.map(r => r[key]).sort((a, b) => a - b)[Math.floor(RUNS / 2)]
-console.log(`median: usable in ${median('usable')} ms, ${median('mb')} MB`)
+const later = results.slice(1)
+const median = key => later.map(r => r[key]).sort((a, b) => a - b)[Math.floor(later.length / 2)]
+console.log(`first launch: usable in ${results[0].usable} ms`)
+console.log(`median of the other ${later.length}: usable in ${median('usable')} ms, ${median('mb')} MB`)

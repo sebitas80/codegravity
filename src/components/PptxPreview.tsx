@@ -1,16 +1,25 @@
-import { RECOMMENDED_ZIP_LIMITS, buildPresentation, parseZip, renderSlide, type SlideHandle } from '@aiden0z/pptx-renderer'
+import { lazy, Suspense, useRef, useState } from 'react'
+import { Play } from 'lucide-react'
+import { renderSlide, type PresentationData, type SlideHandle } from '@aiden0z/pptx-renderer'
 import { base64ToBytes } from '@/utils/base64'
+import { openDeck } from '@/office/deck'
 import { useDocument } from '@/office/shadow'
 import { useT } from '@/i18n/useT'
+
+const SlideShow = lazy(() => import('./SlideShow'))
 
 /** The slides as designed, one below the other. Only the ones near the view are kept drawn. */
 export default function PptxPreview({ base64 }: { base64: string }) {
   const t = useT()
+  const [open, setOpen] = useState<PresentationData>()
+  const [showFrom, setShowFrom] = useState<number>()
+  const scroller = useRef<HTMLDivElement>(null)
   // The library has a list of its own, but it starts over with every change of width and can be left blank.
   const { host, error } = useDocument(async (root, signal) => {
-    const deck = buildPresentation(await parseZip(base64ToBytes(base64).buffer as ArrayBuffer, RECOMMENDED_ZIP_LIMITS))
+    const deck = await openDeck(base64ToBytes(base64))
     if (signal.aborted) return
     if (deck.slides.length === 0) throw new Error('0')
+    setOpen(deck)
     const media = new Map<string, string>()
     const drawn = new Map<number, SlideHandle>()
 
@@ -62,9 +71,28 @@ export default function PptxPreview({ base64 }: { base64: string }) {
   }, base64)
 
   if (error) return <p className="p-6 text-xs text-error">{t('editor.previewFailed')}: {error}</p>
+  // The show starts on the slide being looked at.
+  const play = () => {
+    const top = scroller.current!.getBoundingClientRect().top
+    const pages = [...host.current!.shadowRoot!.querySelectorAll('[data-slide]')]
+    setShowFrom(Math.max(0, pages.findIndex(p => p.getBoundingClientRect().bottom > top + 80)))
+  }
   return (
-    <div className="h-full overflow-auto bg-bg-primary p-4">
-      <div ref={host} data-preview="pptx" className="max-w-5xl mx-auto" />
+    <div className="h-full relative">
+      <div ref={scroller} className="h-full overflow-auto bg-bg-primary p-4">
+        <div ref={host} data-preview="pptx" className="max-w-5xl mx-auto" />
+      </div>
+      {open && (
+        <button
+          onClick={play}
+          className="absolute bottom-4 right-6 flex items-center gap-2 px-3 py-1.5 rounded bg-accent-blue text-white text-xs shadow-lg hover:bg-accent-blue-hover"
+        >
+          <Play size={13} /> {t('editor.present')}
+        </button>
+      )}
+      {open && showFrom !== undefined && (
+        <Suspense fallback={null}><SlideShow deck={open} base64={base64} from={showFrom} onClose={() => setShowFrom(undefined)} /></Suspense>
+      )}
     </div>
   )
 }
