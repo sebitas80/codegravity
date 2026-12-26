@@ -3,6 +3,7 @@ import { math } from '@silurus/ooxml/math'
 import { chartEx } from '@silurus/ooxml/chart-ex'
 import { threeD } from '@silurus/ooxml/three-d'
 import { tiff } from '@silurus/ooxml/tiff'
+import '@/office/moduleWorkers'
 import * as readers from '@/office/readers'
 import { base64ToBytes } from '@/utils/base64'
 

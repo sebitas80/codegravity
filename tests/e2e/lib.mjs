@@ -55,6 +55,8 @@ export async function launch(name, port, config, prepare) {
   }
   const send = (method, params = {}) => new Promise(res => { const n = ++id; waiting.set(n, res); ws.send(JSON.stringify({ id: n, method, params })) })
   await send('Runtime.enable'); await send('Page.enable')
+  // Another program taking the focus of the screen must not take the keys of the test.
+  await send('Emulation.setFocusEmulationEnabled', { enabled: true })
 
   async function js(expression) {
     const r = await send('Runtime.evaluate', { expression: `(async () => { ${expression} })()`, awaitPromise: true, returnByValue: true, userGesture: true })

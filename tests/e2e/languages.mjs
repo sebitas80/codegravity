@@ -68,6 +68,7 @@ try {
   await key('f', 'alt shift')
   check('format document', !!await until(`document.querySelector('.view-lines').textContent.includes('formateado')`, 5000))
 
+  await sleep(500) // the editor puts the caret back after it formats
   await goTo(3, 17); await key('F12')
   check('go to a definition in a file that was closed', !!await until(`document.querySelector('.view-lines').textContent.replace(/\\u00a0/g, ' ').includes('def otro')`, 6000), await code())
   await app.shot(path.join(RUN, 'shot-lsp.png'))

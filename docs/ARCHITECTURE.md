@@ -143,6 +143,7 @@ PDF, Office and OpenDocument files are drawn in the page, by `src/components/*Pr
   `DocPreview.tsx` (`@file-viewer/doc`) for `.doc` and `OldPptPreview.tsx` (`@web-ppt/core`) for `.ppt`. These two say
   that something may be missing. `src/office/readers.ts` hands the add-ons for old and OpenDocument files their pieces;
   on macOS and Linux it does so from memory, because they turn down the app's own `tauri://` addresses.
+  `src/office/moduleWorkers.ts` makes the reader's workers start from a file of the app there, or WebKit stops them.
 - `.pptx` files are drawn by `@aiden0z/pptx-renderer`. `src/office/deck.ts` adds to it the pictures inside SmartArt and
   the old Windows drawings. Only the slides near the view are kept drawn.
 - `SlideShow.tsx` plays them: `@web-ppt/core` reads the transitions and animations, and its player moves the elements that
