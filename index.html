@@ -13,6 +13,9 @@
 <meta property="og:type" content="website">
 <!-- These need the page's whole address: change it in all of them, and in sitemap.xml, if it is published elsewhere. -->
 <link rel="canonical" href="https://sebitas80.github.io/codegravity/">
+<link rel="alternate" hreflang="en" href="https://sebitas80.github.io/codegravity/">
+<link rel="alternate" hreflang="es" href="https://sebitas80.github.io/codegravity/es/">
+<link rel="alternate" hreflang="x-default" href="https://sebitas80.github.io/codegravity/">
 <meta property="og:url" content="https://sebitas80.github.io/codegravity/">
 <meta property="og:image" content="https://sebitas80.github.io/codegravity/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -53,7 +56,7 @@
       <a href="#speed" data-es="Rendimiento">Performance</a>
       <a href="#more" data-es="Funciones">Features</a>
     </div>
-    <button id="lang" type="button" aria-label="Cambiar a español">ES</button>
+    <a id="lang" href="es/" hreflang="es" lang="es" aria-label="Español">ES</a>
     <a class="btn small" data-download href="https://github.com/sebitas80/codegravity/releases/latest" data-es="Descargar">Download</a>
   </nav>
 </header>
@@ -94,7 +97,7 @@
   <section class="window" id="window">
     <h2 data-es="Todo en una sola ventana.">Everything in one window.</h2>
     <p class="lead" data-es="Archivos, código, terminal y agente. Sin saltar de una aplicación a otra.">Files, code, terminal and agent. No jumping between apps.</p>
-    <div class="tilt" id="tilt"><picture><source media="(max-width:900px)" srcset="img/editor-phone.webp" width="432" height="640"><img src="img/editor.webp" width="1240" height="780" alt="CodeGravity with the file explorer, the code, the terminal and the agent panel"></picture></div>
+    <div class="tilt" id="tilt"><picture><source media="(max-width:900px)" srcset="img/editor-phone.webp" width="432" height="640"><img src="img/editor.webp" width="1240" height="780" alt="CodeGravity with the file explorer, the code, the terminal and the agent panel" data-alt-es="CodeGravity con el explorador de archivos, el código, la terminal y el panel del agente"></picture></div>
   </section>
 
   <section class="pin agent" id="agent">
@@ -109,10 +112,10 @@
         </ol>
       </div>
       <div class="shots">
-        <picture><source media="(max-width:900px)" srcset="img/agent-steps-phone.webp" width="350" height="464"><img src="img/agent-steps.webp" width="620" height="584" alt="The agent reading files, searching the project and running it"></picture>
-        <picture><source media="(max-width:900px)" srcset="img/agent-ask-phone.webp" width="350" height="464"><img src="img/agent-ask.webp" width="620" height="584" alt="The agent asking: May I run this command?"></picture>
-        <picture><source media="(max-width:900px)" srcset="img/agent-diff-phone.webp" width="405" height="528"><img src="img/agent-diff.webp" width="699" height="560" alt="A proposed change shown line by line, with Reject and Accept buttons"></picture>
-        <picture><source media="(max-width:900px)" srcset="img/before-after-phone.webp" width="432" height="563"><img src="img/before-after.webp" width="752" height="633" alt="A web page before and after the change, side by side"></picture>
+        <picture><source media="(max-width:900px)" srcset="img/agent-steps-phone.webp" width="350" height="464"><img src="img/agent-steps.webp" width="620" height="584" alt="The agent reading files, searching the project and running it" data-alt-es="El agente lee archivos, busca en el proyecto y lo ejecuta"></picture>
+        <picture><source media="(max-width:900px)" srcset="img/agent-ask-phone.webp" width="350" height="464"><img src="img/agent-ask.webp" width="620" height="584" alt="The agent asking: May I run this command?" data-alt-es="El agente pregunta si puede ejecutar un comando"></picture>
+        <picture><source media="(max-width:900px)" srcset="img/agent-diff-phone.webp" width="405" height="528"><img src="img/agent-diff.webp" width="699" height="560" alt="A proposed change shown line by line, with Reject and Accept buttons" data-alt-es="Un cambio propuesto, línea por línea, con botones para rechazarlo o aceptarlo"></picture>
+        <picture><source media="(max-width:900px)" srcset="img/before-after-phone.webp" width="432" height="563"><img src="img/before-after.webp" width="752" height="633" alt="A web page before and after the change, side by side" data-alt-es="Una página web antes y después del cambio, lado a lado"></picture>
       </div>
     </div>
   </section>
@@ -147,7 +150,7 @@
       <article class="wide tall git">
         <h3 data-es="Git sin salir de la ventana">Git, without leaving the window</h3>
         <p data-es="Prepara, confirma, sube y cambia de rama. La IA puede escribir el mensaje.">Stage, commit, push and switch branches. The AI can write the message.</p>
-        <div class="crop"><img loading="lazy" src="img/source-control.webp" width="1100" height="800" alt="The source control panel with a side by side comparison"></div>
+        <div class="crop"><img loading="lazy" src="img/source-control.webp" width="1100" height="800" alt="The source control panel with a side by side comparison" data-alt-es="El panel de control de versiones con una comparación lado a lado"></div>
       </article>
       <article class="lang">
         <h3 data-es="Habla 14 idiomas">Speaks 14 languages</h3>
@@ -168,9 +171,18 @@ Wed  <i style="width:48%"></i> 24°</pre>
       <article class="wide light">
         <div><h3 data-es="Siempre el modelo más nuevo">Always the newest model</h3>
         <p data-es="Las listas llegan de cada proveedor, ordenadas de más nuevo a más antiguo. En tema oscuro o claro.">Lists come from each provider, newest first. In dark or light.</p></div>
-        <div class="crop"><img loading="lazy" src="img/models-light.webp" width="1100" height="700" alt="The model list in the light theme"></div>
+        <div class="crop"><img loading="lazy" src="img/models-light.webp" width="1100" height="700" alt="The model list in the light theme" data-alt-es="La lista de modelos en el tema claro"></div>
       </article>
     </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <h2 data-es="Preguntas frecuentes.">Questions, answered.</h2>
+    <details><summary data-es="¿CodeGravity es gratis?">Is CodeGravity free?</summary><p data-es="Sí. Es software libre y gratuito. Solo pagas a tu proveedor de IA lo que uses, y nada si usas modelos locales.">Yes. It is free, open-source software. You only pay your AI provider for what you use, and nothing at all with local models.</p></details>
+    <details><summary data-es="¿Con qué modelos de IA funciona?">Which AI models does it work with?</summary><p data-es="Claude, OpenAI, Gemini, DeepSeek y diez proveedores más, con tus propias claves, o modelos que corren en tu ordenador con Ollama.">Claude, OpenAI, Gemini, DeepSeek and ten more providers, with your own keys, or models that run on your computer through Ollama.</p></details>
+    <details><summary data-es="¿Es una copia de VS Code?">Is it a copy of VS Code?</summary><p data-es="No. Usa Monaco, el editor de texto que lleva VS Code, así que escribir código resulta familiar. El resto es propio, escrito en Rust con Tauri.">No. It uses Monaco, the text editor inside VS Code, so writing code feels familiar. The rest is its own, written in Rust with Tauri.</p></details>
+    <details><summary data-es="¿Mi código sale de mi ordenador?">Does my code leave my computer?</summary><p data-es="Solo cuando usas el agente, y solo hacia el proveedor que elegiste. Con un modelo local se queda contigo.">Only when you use the agent, and only to the provider you chose. With a local model it stays with you.</p></details>
+    <details><summary data-es="¿Abre archivos de Word, Excel y PowerPoint?">Can it open Word, Excel and PowerPoint files?</summary><p data-es="Los muestra, igual que los PDF y los de OpenDocument, sin instalar nada más. No los edita.">It shows them, along with PDF and OpenDocument files, without installing anything else. It does not edit them.</p></details>
   </section>
 
   <section class="final" id="download">

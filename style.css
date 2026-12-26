@@ -26,7 +26,7 @@ main,footer{position:relative;z-index:1}
 .brand{display:flex;align-items:center;gap:8px;font-weight:600;font-size:16px;letter-spacing:-.01em;margin-right:auto}
 .links{display:flex;gap:26px;margin-right:12px;color:#d2d2d7}
 .links a{padding:12px 0}.links a:hover{color:#fff}
-#lang{font:600 13px/1 inherit;font-family:inherit;color:#d2d2d7;background:none;border:0;min-width:44px;height:44px;cursor:pointer}
+#lang{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font:600 13px/1 inherit;font-family:inherit;color:#d2d2d7;background:none;border:0;min-width:44px;height:44px;cursor:pointer}
 #lang:hover{color:#fff}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:99px;background:var(--blue);background:#1f6bff;color:#fff;font-weight:600;font-size:17px;white-space:nowrap;transition:background .2s}
 .btn:hover{background:#3b7fff}
@@ -151,3 +151,12 @@ footer a{padding:11px 0}footer a:hover{color:#fff}
 .calm .parts,.calm .models{height:100svh}
 .calm .final{height:100svh}
 .calm *{transition:none!important}
+.faq{position:relative;background:#000;padding:40px max(20px,calc(50% - 380px)) 100px}
+.faq h2{margin-bottom:32px;font-size:clamp(34px,5vw,56px)}
+.faq details{border-top:1px solid #2c2c33}
+.faq details:last-child{border-bottom:1px solid #2c2c33}
+.faq summary{cursor:pointer;padding:20px 0;font-size:19px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:#8a8a96;font-weight:400}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:0;padding:0 40px 22px 0;font-size:17px;line-height:1.5;color:#b0b0bb;text-align:left}
