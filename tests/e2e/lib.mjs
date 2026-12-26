@@ -4,7 +4,7 @@ import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
 
-const ROOT = fileURLToPath(new URL('../..', import.meta.url))
+export const ROOT = fileURLToPath(new URL('../..', import.meta.url))
 export const EXE = process.env.CODEGRAVITY_EXE ?? path.join(ROOT, 'src-tauri', 'target', 'release', 'CodeGravity.exe')
 /** Everything the tests create; ignored by git. */
 export const RUN = path.join(ROOT, 'tests', 'e2e', '.run')

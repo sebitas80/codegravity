@@ -3,6 +3,7 @@ import { math } from '@silurus/ooxml/math'
 import { chartEx } from '@silurus/ooxml/chart-ex'
 import { threeD } from '@silurus/ooxml/three-d'
 import { tiff } from '@silurus/ooxml/tiff'
+import * as readers from '@/office/readers'
 import { base64ToBytes } from '@/utils/base64'
 
 const DESK = { background: 'transparent', gap: 16, enableTextSelection: true, pageShadow: '0 1px 6px rgb(0 0 0 / .4)' } as const
@@ -14,23 +15,23 @@ async function open(ext: string, el: HTMLElement) {
     const { XlsxViewer } = await import('@silurus/ooxml/xlsx')
     return new XlsxViewer(el, {
       ...extras,
-      ...(ext === 'xls' && { legacyXls: (await import('@silurus/ooxml-legacy-office/xls')).legacyXls }),
-      ...(ext === 'ods' && { ods: (await import('@silurus/ooxml-opendocument/ods')).ods })
+      ...(ext === 'xls' && await readers.xls()),
+      ...(ext === 'ods' && await readers.ods())
     })
   }
   if (/^(ppt|odp)/.test(ext)) {
     const { PptxScrollViewer } = await import('@silurus/ooxml/pptx')
     return new PptxScrollViewer(el, {
       ...extras, ...DESK,
-      ...(ext === 'ppt' && { legacyPpt: (await import('@silurus/ooxml-legacy-office/ppt')).legacyPpt }),
-      ...(ext === 'odp' && { odp: (await import('@silurus/ooxml-opendocument/odp')).odp })
+      ...(ext === 'ppt' && await readers.ppt()),
+      ...(ext === 'odp' && await readers.odp())
     })
   }
   const { DocxScrollViewer } = await import('@silurus/ooxml/docx')
   return new DocxScrollViewer(el, {
     ...extras, ...DESK,
-    ...(/^(doc|dot)$/.test(ext) && { legacyDoc: (await import('@silurus/ooxml-legacy-office/doc')).legacyDoc }),
-    ...(ext === 'odt' && { odt: (await import('@silurus/ooxml-opendocument/odt')).odt })
+    ...(/^(doc|dot)$/.test(ext) && await readers.doc()),
+    ...(ext === 'odt' && await readers.odt())
   })
 }
 

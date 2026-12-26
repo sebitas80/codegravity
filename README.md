@@ -14,7 +14,7 @@
 ![macOS](https://img.shields.io/badge/macOS-12%2B-555555?logo=apple)
 ![Linux](https://img.shields.io/badge/Linux-x86__64-555555?logo=linux&logoColor=white)
 
-[**Download**](https://github.com/sebitas80/codegravity/releases/latest) ·
+[**Website**](https://sebitas80.github.io/codegravity/) · [**Download**](https://github.com/sebitas80/codegravity/releases/latest) ·
 [Features](#features) · [Getting started](#getting-started) · [Shortcuts](#keyboard-shortcuts) ·
 [Build it yourself](#build-it-yourself) · [Español](README.es.md)
 

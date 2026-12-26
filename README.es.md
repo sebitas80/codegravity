@@ -6,7 +6,7 @@
 
 **Un editor de código rápido y open source, con un agente de IA que funciona con 14 proveedores y con tus modelos locales.**
 
-[**Descargar**](https://github.com/sebitas80/codegravity/releases/latest) ·
+[**Sitio web**](https://sebitas80.github.io/codegravity/) · [**Descargar**](https://github.com/sebitas80/codegravity/releases/latest) ·
 [Funciones](#funciones) · [Primeros pasos](#primeros-pasos) · [Atajos](#atajos-de-teclado) ·
 [Compilarlo](#compilarlo-vos) · [English](README.md)
 

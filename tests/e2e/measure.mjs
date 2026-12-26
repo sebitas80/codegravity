@@ -5,7 +5,7 @@
 import { execFileSync, spawn } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
-import { EXE, freshDir, sleep } from './lib.mjs'
+import { EXE, ROOT, freshDir, sleep } from './lib.mjs'
 
 const RUNS = 6
 const base = freshDir('measure')
@@ -69,3 +69,11 @@ const later = results.slice(1)
 const median = key => later.map(r => r[key]).sort((a, b) => a - b)[Math.floor(later.length / 2)]
 console.log(`first launch: usable in ${results[0].usable} ms`)
 console.log(`median of the other ${later.length}: usable in ${median('usable')} ms, ${median('mb')} MB`)
+
+// scripts/publish.mjs sends these with the release, and the web page shows them.
+const { version } = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'))
+const size = file => +(fs.statSync(file).size / 1048576).toFixed(1)
+fs.writeFileSync(path.join(ROOT, 'app', 'figures.json'), JSON.stringify({
+  version, installer: size(path.join(ROOT, 'app', `CodeGravity-Setup-${version}.exe`)), disk: size(EXE),
+  start: +(median('usable') / 1000).toFixed(2), first: +(results[0].usable / 1000).toFixed(1), memory: median('mb')
+}))

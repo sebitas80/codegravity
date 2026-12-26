@@ -109,10 +109,12 @@ first. If you never picked a model by hand, the app follows the newest release o
 
 ## A release
 
-1. `npm run build` on Windows, with the signing key, makes the installer and `app/latest.json`.
+1. `npm run build` on Windows, with the signing key, makes the installer and `app/latest.json`. Then `npm run measure`
+   writes `app/figures.json`.
 2. Pushing makes GitHub build and check the macOS and Linux versions (`.github/workflows/build.yml`). It has no key.
 3. `node scripts/release.mjs <run id>` downloads them, signs them and adds them to `latest.json`.
-4. Everything in `app/` of that version goes to the GitHub release, `latest.json` included.
+4. `node scripts/publish.mjs` makes the GitHub release: the notes of `CHANGELOG.md`, every installer, `latest.json` and,
+   hidden in the notes, what was measured. The web page reads its figures from there.
 
 ## The agent
 
@@ -139,7 +141,8 @@ PDF, Office and OpenDocument files are drawn in the page, by `src/components/*Pr
   WebAssembly in a worker and draws them on a canvas. When it refuses a file, `Editor.tsx` puts another reader in its place:
   `docx-preview` for Word, `src/office/workbook.ts` (SheetJS, plus the styles of the file's XML) for sheets, and
   `DocPreview.tsx` (`@file-viewer/doc`) for `.doc` and `OldPptPreview.tsx` (`@web-ppt/core`) for `.ppt`. These two say
-  that something may be missing.
+  that something may be missing. `src/office/readers.ts` hands the add-ons for old and OpenDocument files their pieces;
+  on macOS and Linux it does so from memory, because they turn down the app's own `tauri://` addresses.
 - `.pptx` files are drawn by `@aiden0z/pptx-renderer`. `src/office/deck.ts` adds to it the pictures inside SmartArt and
   the old Windows drawings. Only the slides near the view are kept drawn.
 - `SlideShow.tsx` plays them: `@web-ppt/core` reads the transitions and animations, and its player moves the elements that
